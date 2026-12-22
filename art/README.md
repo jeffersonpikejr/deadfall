@@ -9,7 +9,7 @@ Every sprite in the game is baked from a 3D model. The models are 3D Builds (Par
 | `build.mjs` | Exports changed models to `mesh/NAME.stl` (git-ignored). Needs `CAD`, the 3D Builds command. |
 | `bake.mjs`, `bake.html`, `baker.js`, `rig.js` | Renders the scenes in headless Chrome to `out/` (git-ignored). No packages to install. |
 | `embed.mjs` | Writes the baked sheets into `index.html`, between the `ART` markers. |
-| `assembly.mjs` | Writes a sprite as a 3D Builds assembly, to open, turn or change it there. |
+| `assembly.mjs` | Sets out one or more sprites in rows as a 3D Builds assembly, to open, turn or change them there. |
 
 ## Changing a sprite
 
@@ -19,6 +19,17 @@ Every sprite in the game is baked from a 3D model. The models are 3D Builds (Par
 4. `node art/bake.mjs <job>` bakes the final sheet to `out/`, and `node art/embed.mjs` puts everything in `out/` into the game. After a fresh clone, build and bake every group first, since `mesh/` and `out/` are not in git.
 
 The game looks sprites up by name and frame, so keep both. A missing sprite is drawn in code instead.
+
+## Opening sprites in 3D Builds
+
+`node art/assembly.mjs OUT_DIR NAME WIDTH SCENE/SPRITE[:FRAME] ...` writes `NAME.asm.txt` and every part it uses to `OUT_DIR`, with the sprites in rows up to `WIDTH` mm long. For example:
+
+    node art/assembly.mjs /tmp/set main 900 furniture/furn.sofa furniture/furn.counter:2
+
+- It spaces the rows by the real size of each mesh, so build the group first.
+- A figure's `.torso` or `.w` sprite gives the whole standing figure.
+- Resized or recolored copies become `<part>_vN.part.txt`. A sculpted part takes only an even scale, so one stretched a lot is written as `<part>_vN.stl.txt` instead.
+- `OUT_DIR.variants.json`, beside the folder, says which copy came from what. It is not part of the design.
 
 ## Conventions
 
