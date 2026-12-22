@@ -42,7 +42,20 @@ const pyre=[[...FOOT,{m:'r_pyre_ash',c:'#7e7a72',grime:.3},{m:'r_pyre_stubs',c:'
   [...FOOT,{m:'r_pyre_sticks',c:'#9a8260',c2:'#786244',pat:'wood',grime:.3,at:[0,-2,4],rot:[0,0,29]},...STACK,{m:'r_pyre_rag',c:'#8c4a40',c2:'#6c3a34',pat:'cloth',at:[-12,-31,5],rot:[14,0,8]},{m:'r_pyre_rag',c:'#4c6a78',c2:'#3c545f',pat:'cloth',at:[22,-24,5],rot:[10,0,48],sc:.9},{m:'r_pyre_rag',c:'#a89c80',c2:'#8c8068',pat:'cloth',at:[-33,-6,5],rot:[0,-10,-70],sc:.85}],
   [...FOOT,{m:'r_pyre_embers',c:'#b8380c',c2:'#f09030',pat:'skin',...FIRE},...FALLEN.flatMap((p,i)=>[{...p,...CHAR,seed:i*5+1},{...p,m:'r_pyre_cracks',c:'#e86a1c',c2:'#ffb84a',pat:'skin',...FIRE}]),{m:'r_pyre_flame',c:'#d04a10',c2:'#f49a2c',pat:'skin',sc:[1.15,1.12,1.05],...FIRE},{m:'r_pyre_core',c:'#fbb040',c2:'#ffe484',pat:'skin',psize:4,at:[0,-3,0],sc:[1.3,1.3,1.1],...FIRE}]];
 
-export default [{name:'routes',width:1024,sprites:[
+// ---------- the army column: plain cargo trucks, engines running. 0 the front one, its cover laced shut; 1 the last one, its cover rolled back and its tailgate down; 2 and 3 the same two on a road that runs down the map
+const DRAB=(c,rust=.22)=>({c,pat:'paint',rust,gloss:.25,metal:.1,grime:.6}), CLOTH=(c,c2)=>({c,c2,pat:'cloth',grime:.55}), RUBBER={c:'#2a2a2c',grime:.7}, LIT={c:'#ffeeb0',emit:true,gloss:.6,grime:0}, RED={c:'#e8362a',emit:true,gloss:.6,grime:0};
+const army=(last,paint=DRAB(last?'#59603a':'#525c3c',last?.16:.1),seed=last?20:3)=>[{m:'r_truck_cab',...paint,seed},{m:'r_truck_glass',...GLASS},{m:'r_truck_bed',...paint,seed:seed+4},{m:'r_truck_guard',...BLACK},{m:'r_truck_planks',c:'#8c7350',c2:'#6e5a3c',pat:'wood',grime:.5},
+  {m:last?'r_truck_no07':'r_truck_no12',c:'#c4bf9f',grime:.35,at:[43,0,125.6]},
+  ...[[118,-46],[118,46],[-74,-46],[-74,46],[-124,-46],[-124,46]].flatMap(([x,y])=>[{m:'v_wheel',...RUBBER,at:[x,y,27],sc:[1.6,1.5,1.6]},{m:'v_hub',c:'#5b6142',grime:.6,at:[x,y,27],sc:[1.6,1.5,1.6]}]),
+  {m:'v_grille',...BLACK,at:[160,0,56],rot:[0,-8,0],sc:[1,1,2]},...[-43,43].flatMap(y=>[{m:'v_lamp_round',...LIT,at:[163,y,60],rot:[0,-30,0],sc:1.5},{m:'v_lamp_round',...RED,at:[-167,y*1.2,50],rot:[0,-20,180],sc:.9}]),
+  ...(last?[{m:'r_truck_canvas_b',...CLOTH('#6c7450','#59613f'),seed:7},{m:'r_truck_bows',c:'#9a8058',c2:'#7c6644',pat:'wood',grime:.4},{m:'r_truck_patch',...CLOTH('#84805a','#726e4c'),at:[-55,-17,136.5],rot:[-4,0,9]},{m:'r_truck_patch',...CLOTH('#4f5a3e','#424c33'),at:[-13,24,137],rot:[10,0,84],sc:.9},
+      {m:'r_truck_gate',...paint,seed:31,at:[-167,0,56],rot:[0,-96,0]},{m:'v_bundle',c:'#6e6a48',c2:'#5a563a',pat:'cloth',grime:.5,at:[-112,20,60],rot:[0,0,70],sc:.8},{...LITTER,at:[-30,30,140],rot:[0,0,30],sc:.8},{...LITTER,at:[112,16,87],rot:[0,7,120],sc:.7}]
+    :[{m:'r_truck_canvas_a',...CLOTH('#7a7650','#666341'),seed:2},{m:'r_truck_gate',...paint,seed:31,at:[-168,0,57]},{m:'v_bundle',...CLOTH('#5c5f46','#4a4d38'),at:[-8,0,142],rot:[0,0,90],sc:.9},{...LITTER,at:[-100,-20,140],rot:[0,0,60],sc:.9},{...LITTER,at:[-140,26,139],rot:[0,0,150],sc:.8}])];
+const DOWN=[0,0,-90];
+
+export default [{name:'convoy',width:1024,sprites:[
+ {name:'fx.army',s:S,cell:[124,124],ground:true,frames:[{parts:army(false)},{parts:army(true)},{parts:grp(army(false),[0,0,0],DOWN)},{parts:grp(army(true),[0,0,0],DOWN)}]},
+]},{name:'routes',width:1024,sprites:[
  {name:'fx.bus',s:S,cell:[140,120],ground:true,frames:[{parts:bus(false)},{parts:bus(true)}]},
  {name:'fx.pyre',s:S,cell:[72,84],org:[34,48],ground:true,frames:pyre.map(parts=>({parts}))},
 ]}];

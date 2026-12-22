@@ -1,0 +1,13 @@
+partdown 2
+part "Cargo truck cover patch" {
+  material "PLA"
+  made by print
+  color "#4f5a3e"
+  // A square of newer cloth sewn over a tear. The origin is its middle, on the tarp
+  patches = sculpt([
+    slab(rect(27, 22, corner: 2), 5, on: xy, round: 2),
+    raise(limb([[-10, -11, 2.5], [10, -11, 2.5]], d: 2), by: -0.8, blend: 0.8),
+    raise(limb([[-10, 11, 2.5], [10, 11, 2.5]], d: 2), by: -0.8, blend: 0.8)
+  ], blend: 1, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

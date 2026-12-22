@@ -1,0 +1,15 @@
+partdown 2
+part "Cargo truck tailgate" {
+  material "PLA"
+  made by print
+  color "#565e40"
+  // Stands up from its hinge at the origin and faces -X. Lay it back to open it
+  sketch gate_plan on yz { gate = rect(108, 25, center: [0, 12.5], corner: 2) }
+  gate = extrude(gate_plan, 4, both: true)
+  sketch rib_plan on yz(-2) {
+    ribs = repeat(rect(6, 21, center: [0, 12.5]), at: row(from: [-44, 0], to: [44, 0], count: 5))
+    rail = rect(108, 5, center: [0, 21])
+  }
+  ribs = extrude(rib_plan, 3, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

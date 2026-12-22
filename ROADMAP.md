@@ -79,7 +79,7 @@ Ships most of candidate **F (more ways out)** with pieces of **H** and **I**. Th
 - **The Howler** — from day 3. Everything near it moves a third faster while it stands; killing it staggers the pack.
 - **The Brood Mother** — a second boss that takes turns with the Alpha: slow, births crawlers and spits in threes.
 - **Also** — two origins (Bus Driver, Sentry) unlocked by escaping on the new routes; the hold/siege banner no longer overlaps the clock.
-- **Modeled** — the Howler, the Brood Mother, the school bus (parked, then running with its door open) and the signal pyre (the ring, the stack, the fire) are 3D models like the rest. The army column carries a gun, so it is still drawn in code.
+- **Modeled** — the Howler, the Brood Mother, the school bus (parked, then running with its door open), the signal pyre (the ring, the stack, the fire) and the army column's cargo trucks are 3D models like the rest.
 
 ---
 

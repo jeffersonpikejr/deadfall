@@ -1,0 +1,30 @@
+partdown 2
+part "Cargo truck cover, closed" {
+  material "PLA"
+  made by print
+  color "#7b7754"
+  // Same origin as the cab: a tarp laced down over five wooden bows, with its rear flap shut
+  let sec = formula(is: polygon([[-59, 74], [-57.5, 114], [-47, 130], [-22, 139], [22, 139], [47, 130], [57.5, 114], [59, 74]], corner: 9))
+  let bow = formula(x, is: slab(polygon([[-59.5, 76], [-58.5, 116], [-48, 134], [-22, 143.5], [22, 143.5], [48, 134], [58.5, 116], [59.5, 76]], corner: 9), 5, on: yz, round: 4, at: [x, 0, 0]))
+  let fold = formula(x, s, is: raise(limb([[x, 60 * s, 78], [x + 3, 60 * s, 96], [x + 1, 58 * s, 112]], d: [7, 5, 3]), by: -2.4, blend: 3))
+  body = sculpt([
+    slab(sec(), 179, on: yz, round: 7, at: [-77, 0, 0]),
+    bow(-163),
+    bow(-120),
+    bow(-77),
+    bow(-34),
+    bow(9),
+    // The cloth sags between the bows
+    raise(limb([[-141, -34, 138], [-141, 0, 141], [-141, 34, 138]], d: [26, 30, 26]), by: -3, blend: 10),
+    raise(limb([[-98, -34, 138], [-98, 0, 141], [-98, 34, 138]], d: [26, 30, 26]), by: -3.4, blend: 10),
+    raise(limb([[-55, -34, 138], [-55, 0, 141], [-55, 34, 138]], d: [26, 30, 26]), by: -2.8, blend: 10),
+    raise(limb([[-12, -34, 138], [-12, 0, 141], [-12, 34, 138]], d: [26, 30, 26]), by: -3.2, blend: 10),
+    // Folds where it is laced to the bed
+    fold(-150, 1), fold(-134, 1), fold(-108, 1), fold(-90, 1), fold(-62, 1), fold(-46, 1), fold(-20, 1), fold(-4, 1),
+    fold(-150, -1), fold(-134, -1), fold(-108, -1), fold(-90, -1), fold(-62, -1), fold(-46, -1), fold(-20, -1), fold(-4, -1),
+    // The slit of the rear flap
+    raise(limb([[-168, 2, 78], [-168, 0, 134]], d: 6), by: -3.4, blend: 2),
+    raise(ball([-77, 0, 110], d: [500, 400, 300]), by: 0.7, rough: 13)
+  ], blend: 4, detail: 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

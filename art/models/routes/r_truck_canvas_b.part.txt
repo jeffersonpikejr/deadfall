@@ -1,0 +1,27 @@
+partdown 2
+part "Cargo truck cover, rolled back" {
+  material "PLA"
+  made by print
+  color "#667050"
+  // Same origin as the cab: an older, slacker tarp over the front of the bed, its back third rolled up onto the third bow
+  let sec = formula(is: polygon([[-59, 74], [-57.5, 114], [-47, 130], [-22, 138], [22, 138], [47, 130], [57.5, 114], [59, 74]], corner: 9))
+  let bow = formula(x, is: slab(polygon([[-59.5, 76], [-58.5, 116], [-48, 134], [-22, 143.5], [22, 143.5], [48, 134], [58.5, 116], [59.5, 76]], corner: 9), 5, on: yz, round: 4, at: [x, 0, 0]))
+  let fold = formula(x, s, is: raise(limb([[x, 60 * s, 78], [x + 3, 60 * s, 96], [x + 1, 58 * s, 112]], d: [7, 5, 3]), by: -2.4, blend: 3))
+  body = sculpt([
+    slab(sec(), 100, on: yz, round: 7, at: [-38, 0, 0]),
+    bow(-77),
+    bow(-34),
+    bow(9),
+    // The roll across the top and down both sides
+    limb([[-90, -61, 82], [-90, -60, 114], [-91, -46, 135], [-90, 0, 145], [-91, 46, 135], [-90, 60, 114], [-90, 61, 82]], d: [13, 15, 17, 18, 17, 15, 13], blend: 2),
+    raise(limb([[-96, -30, 150], [-84, -30, 150]], d: [10, 10]), by: -2.6, blend: 2.4),
+    raise(limb([[-96, 30, 150], [-84, 30, 150]], d: [10, 10]), by: -2.6, blend: 2.4),
+    // Deeper sags, with a pool mark in one
+    raise(limb([[-56, -36, 137], [-55, -4, 140], [-56, 30, 138]], d: [26, 34, 24]), by: -4.6, blend: 11),
+    raise(limb([[-12, -30, 138], [-13, 8, 140], [-12, 36, 137]], d: [24, 34, 26]), by: -4.2, blend: 11),
+    fold(-66, 1), fold(-47, 1), fold(-22, 1), fold(-4, 1),
+    fold(-66, -1), fold(-47, -1), fold(-22, -1), fold(-4, -1),
+    raise(ball([-40, 0, 110], d: [400, 400, 300]), by: 0.8, rough: 12)
+  ], blend: 4, detail: 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
