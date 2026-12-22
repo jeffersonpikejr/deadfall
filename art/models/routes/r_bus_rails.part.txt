@@ -1,0 +1,20 @@
+partdown 2
+part "School bus rub rails" {
+  material "PLA"
+  made by print
+  color "#5a5854"
+  // Same origin as the bus body: two rails a side, the lower one broken by the rear wheel arch and the door
+  sketch near_plan on xz(69) {
+    belt = rect(222, 5.4, center: [-61, 77], corner: 1.5)
+    mid_a = rect(35, 5.4, center: [-156, 46], corner: 1.5)
+    mid_b = rect(114, 5.4, center: [-7, 46], corner: 1.5)
+  }
+  near_rails = extrude(near_plan, 6)
+  sketch far_plan on xz(-75) {
+    belt = rect(272, 5.4, center: [-36, 77], corner: 1.5)
+    mid_a = rect(35, 5.4, center: [-156, 46], corner: 1.5)
+    mid_b = rect(158, 5.4, center: [15, 46], corner: 1.5)
+  }
+  far_rails = extrude(far_plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

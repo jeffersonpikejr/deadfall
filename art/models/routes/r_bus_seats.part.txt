@@ -1,0 +1,12 @@
+partdown 2
+part "Seat backs behind the glass" {
+  material "PLA"
+  made by print
+  color "#6a5a48"
+  // Same origin as the bus body: the tops of the bench seats, seen low in each side window
+  sketch side_view on yz(-172) { back = polygon([[-68.4, 80], [-63.2, 99], [-61, 99], [-61, 80]], corner: 0.6) }
+  backs = extrude(side_view, 218)
+  sketch gaps_plan on xz { keepers = repeat(rect(15, 19.4, center: [0, 88.6], corner: 4), at: row(from: [-150, 0], to: [30, 0], count: 7)) }
+  gaps = cut(gaps_plan, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

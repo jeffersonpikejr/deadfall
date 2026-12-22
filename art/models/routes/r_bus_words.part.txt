@@ -1,0 +1,13 @@
+partdown 2
+part "School bus lettering" {
+  material "PLA"
+  made by print
+  color "#5a5854"
+  // Plain dark bars where the two words would be, on the cap over the windscreen. They read along Y; the origin is their middle, on the surface
+  sketch bars_plan on xy(-1) {
+    word_a = repeat(rect(12, 3.2, corner: 0.5), at: row(from: [0, -24], to: [0, 1.5], count: 6))
+    word_b = repeat(rect(12, 3.2, corner: 0.5), at: row(from: [0, 13.5], to: [0, 23.7], count: 3))
+  }
+  bars = extrude(bars_plan, 2.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

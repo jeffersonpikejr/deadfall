@@ -1,0 +1,16 @@
+partdown 2
+part "Trodden house slipper" {
+  material "PLA"
+  made by print
+  color "#a08088"
+  // Fits the foot of the leg, sole up; the origin is the knee
+  slipper = sculpt([
+    limb([[0, 2, -24], [0.2, 1.2, -31], [0.4, 0.6, -37]], d: [[12, 10, 9], [15, 10.4, 9], [15.4, 9, 9]]),
+    cut(ball([0, -4, -22], d: [10, 12, 12]), blend: 0.8),
+    slab(polygon([[-5, -20.4], [5, -20.4], [6.4, -26], [7, -33], [6.6, -39], [3, -42.4], [-3, -42.4], [-6.6, -39], [-7, -33], [-5.8, -26]], corner: 3), 3.4, on: xz, round: 1.6, at: [0.2, 6.2, 0], blend: 0.8),
+    raise(limb([[-4, 8, -37], [4, 8, -37]], d: 1.6), by: -0.7, blend: 0.8),
+    raise(limb([[-4.4, 8, -33.6], [4.4, 8, -33.6]], d: 1.6), by: -0.7, blend: 0.8),
+    raise(limb([[-3.6, 8, -24.6], [3.6, 8, -24.6]], d: 1.6), by: -0.7, blend: 0.8),
+    raise(ball([0, 0, 20], d: [200, 200, 200]), by: 0.4, rough: 3)
+  ], blend: 1.6, detail: 0.42)
+}

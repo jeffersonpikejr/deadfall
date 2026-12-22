@@ -1,0 +1,10 @@
+partdown 2
+part "Small milky eyes" {
+  material "PLA"
+  made by print
+  color "#d8d4b8"
+  // The origin is the base of the neck
+  eyes = sculpt([
+    ball([5.8, -9.8, 15.8], d: [4.2, 4, 3.2], pair: true)
+  ], blend: 0.2, detail: 0.3)
+}

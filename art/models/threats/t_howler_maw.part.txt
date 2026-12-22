@@ -1,0 +1,12 @@
+partdown 2
+part "Inside of the mouth, howling" {
+  material "PLA"
+  made by print
+  color "#8c4442"
+  // The dark lining and the tongue; the origin is the base of the neck
+  maw = sculpt([
+    limb([[0, -7.13, 2.38], [0, -3.06, 3.87], [0, 1, 5.36]], d: [[15.6, 15.63, 15.63], [14.4, 13.18, 13.18], [10.4, 10.4, 10.4]]),
+    cut(limb([[0, -13.45, 0.06], [0, -7.13, 2.38], [0, -2.43, 4.1]], d: [[14.4, 14.4, 14.4], [12.6, 12.26, 12.26], [7, 7, 7]]), blend: 0.6),
+    keep(ball([0, 1, 5.36], d: [60, 15.78, 15.78]), blend: 0.5)
+  ], blend: 0.6, detail: 0.4)
+}

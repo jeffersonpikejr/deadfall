@@ -1,0 +1,16 @@
+partdown 2
+part "Scrap of cloth" {
+  material "PLA"
+  made by print
+  color "#9a7468"
+  // A crumpled rag about 30 long. The origin is the middle of its foot
+  body = sculpt([
+    slab(polygon([[-15, -5], [-10, 7], [2, 6], [15, 9], [13, -4], [3, -8]], corner: 2.5), 5, on: xy, round: 4, at: [0, 0, 3]),
+    limb([[-12, -2, 5], [-2, 2, 8], [10, 4, 6]], d: [6, 8, 5]),
+    limb([[-6, -5, 5], [4, -3, 7.4], [11, 0, 5]], d: [4, 5.4, 4]),
+    raise(limb([[-10, 3, 7], [0, 5, 8], [10, 7, 6]], d: 2.4), by: -1.6, blend: 1.6),
+    raise(limb([[-8, -2, 8], [3, 0, 9], [12, 2, 7]], d: 2.2), by: -1.6, blend: 1.6),
+    raise(ball([0, 0, 5], d: [60, 60, 30]), by: 0.8, rough: 4)
+  ], blend: 1.6, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

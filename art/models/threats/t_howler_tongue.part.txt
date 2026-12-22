@@ -1,0 +1,10 @@
+partdown 2
+part "Tongue, mouth howling" {
+  material "PLA"
+  made by print
+  color "#a05a58"
+  // The origin is the base of the neck
+  tongue = sculpt([
+    limb([[0, -2.21, 7.45], [0.4, -6.11, 4.16], [1, -7.17, -0.45]], d: [[6.6, 4.4, 4.4], [6.6, 3.8, 3.8], [4, 3, 3]])
+  ], blend: 0.6, detail: 0.35)
+}

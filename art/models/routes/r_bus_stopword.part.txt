@@ -1,0 +1,10 @@
+partdown 2
+part "Stop sign word" {
+  material "PLA"
+  made by print
+  color "#d8d4c6"
+  // The word alone. The origin is its middle, on the blade; it reads along X
+  sketch word_plan on xy { word = text("STOP", height: 7.8, font: bold, at: [0, -3.9], align: center) }
+  word = extrude(word_plan, 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

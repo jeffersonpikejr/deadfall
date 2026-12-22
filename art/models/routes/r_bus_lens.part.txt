@@ -1,0 +1,12 @@
+partdown 2
+part "Warning lamp lens" {
+  material "PLA"
+  made by print
+  color "#c04a38"
+  // A round domed lens facing +Z. The origin is the middle of its foot
+  lens = sculpt([
+    ball([0, 0, 1.5], d: [15, 15, 9]),
+    slab(circle(d: 15), 3, on: xy, at: [0, 0, 1.5])
+  ], blend: 0.6, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

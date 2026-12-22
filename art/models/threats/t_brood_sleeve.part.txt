@@ -1,0 +1,16 @@
+partdown 2
+part "Torn sleeve of the housecoat" {
+  material "PLA"
+  made by print
+  color "#a0aeb0"
+  // Origin at the shoulder
+  sleeve = sculpt([
+    limb([[0, 0, 2], [1.4, 0, -10], [0, 0, -23]], d: [[29, 29, 27], [28, 28, 25], [22, 22, 20]]),
+    ball([5, 0, -13], d: [23, 20, 23], blend: 4),
+    ball([-3, -5, -11], d: [20, 17, 21], blend: 3),
+    cut(slab(polygon([[-30, -60], [-30, -12], [-12, -17], [-8, -11], [-4, -19], [1, -12], [5, -21], [9, -13], [13, -18], [30, -12], [30, -60]]), 80, on: xz), blend: 0.5),
+    raise(limb([[-8, -12, 2], [-3, -14, -6], [-6, -14, -14]], d: 2.8), by: -1.2, blend: 2),
+    raise(limb([[8, -10, 0], [7, -14, -8], [9, -12, -16]], d: 2.8), by: -1.2, blend: 2),
+    raise(ball([0, 0, 20], d: [200, 200, 200]), by: 0.6, rough: 4)
+  ], blend: 4, detail: 0.55)
+}

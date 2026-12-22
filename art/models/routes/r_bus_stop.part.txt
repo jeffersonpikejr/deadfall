@@ -1,0 +1,10 @@
+partdown 2
+part "Stop sign blade" {
+  material "PLA"
+  made by print
+  color "#a83228"
+  // Lies in the xy plane facing +Z. The arm hinges at the origin and runs along +X; the octagon's middle is at x 27
+  sketch blade_plan on xy { blade = ngon(8, across: 35, center: [27, 0]) }
+  blade = extrude(blade_plan, 2.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

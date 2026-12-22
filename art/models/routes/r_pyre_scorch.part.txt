@@ -1,0 +1,13 @@
+partdown 2
+part "Scorched ground" {
+  material "PLA"
+  made by print
+  color "#6a625a"
+  // Origin: the ground, in the middle of the fire. An uneven burnt patch
+  body = sculpt([
+    slab(spline([[42, 3], [35, 22], [20, 36], [-3, 40], [-24, 35], [-38, 19], [-43, -2], [-34, -24], [-17, -37], [6, -40], [27, -33], [38, -18]]), 2.4, on: xy, round: 1.6, at: [0, 0, 0.8]),
+    ball([4, 2, 0.5], d: [58, 50, 6]),
+    raise(ball([0, 0, 2], d: [100, 100, 14]), by: 0.9, rough: 7)
+  ], blend: 2, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,24 @@
+partdown 2
+part "Hair rollers" {
+  material "PLA"
+  made by print
+  color "#9ab0b8"
+  // Still pinned in from some morning long ago. The origin is the base of the neck
+  rollers = sculpt([
+    limb([[-4.6, -3.4, 24.6], [4, -1.4, 26]], d: 5.8),
+    raise(ball([-3.4, -3.12, 24.8], d: [1.2, 9, 9]), by: -0.8, blend: 0.6),
+    raise(ball([-1.33, -2.64, 25.13], d: [1.2, 9, 9]), by: -0.8, blend: 0.6),
+    raise(ball([0.73, -2.16, 25.47], d: [1.2, 9, 9]), by: -0.8, blend: 0.6),
+    raise(ball([2.8, -1.68, 25.8], d: [1.2, 9, 9]), by: -0.8, blend: 0.6),
+    limb([[7.4, -1, 23.4], [12, 4.4, 21]], d: 5.2),
+    raise(ball([8.04, -0.24, 23.06], d: [9, 1.2, 9]), by: -0.8, blend: 0.6),
+    raise(ball([9.15, 1.05, 22.49], d: [9, 1.2, 9]), by: -0.8, blend: 0.6),
+    raise(ball([10.25, 2.35, 21.91], d: [9, 1.2, 9]), by: -0.8, blend: 0.6),
+    raise(ball([11.36, 3.64, 21.34], d: [9, 1.2, 9]), by: -0.8, blend: 0.6),
+    limb([[-11.4, 1.6, 22.4], [-7.4, 8.6, 24.6]], d: 5.2),
+    raise(ball([-10.84, 2.58, 22.71], d: [9, 1.2, 9]), by: -0.8, blend: 0.6),
+    raise(ball([-9.88, 4.26, 23.24], d: [9, 1.2, 9]), by: -0.8, blend: 0.6),
+    raise(ball([-8.92, 5.94, 23.76], d: [9, 1.2, 9]), by: -0.8, blend: 0.6),
+    raise(ball([-7.96, 7.62, 24.29], d: [9, 1.2, 9]), by: -0.8, blend: 0.6)
+  ], blend: 0.4, detail: 0.34)
+}

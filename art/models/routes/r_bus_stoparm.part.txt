@@ -1,0 +1,12 @@
+partdown 2
+part "Stop sign arm" {
+  material "PLA"
+  made by print
+  color "#5a5854"
+  // Fits r_bus_stop, with the same origin: the hinge post and two arms behind the blade
+  sketch arm_plan on xy(-3) { arms = repeat(rect(30, 4, center: [13, 0]), at: [[0, 7], [0, -7]]) }
+  arms = extrude(arm_plan, 3.4)
+  sketch post_plan on xz { post = circle(d: 7, center: [0, 0]) }
+  post = extrude(post_plan, 24, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

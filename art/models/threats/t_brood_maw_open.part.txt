@@ -1,0 +1,11 @@
+partdown 2
+part "Inside of the mouth, wide open" {
+  material "PLA"
+  made by print
+  color "#8c4442"
+  // The origin is the base of the neck
+  maw = sculpt([
+    ball([0, -8.4, 2.5], d: [26, 21, 17.5]),
+    cut(ball([0, -11.6, 3.5], d: [25, 22.6, 14.5]), blend: 0.5)
+  ], blend: 0.5, detail: 0.42)
+}

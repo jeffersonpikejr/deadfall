@@ -1,0 +1,10 @@
+partdown 2
+part "Stop sign border" {
+  material "PLA"
+  made by print
+  color "#d8d4c6"
+  // Fits r_bus_stop, with the same origin: the pale rim. The word is r_bus_stopword
+  sketch rim_plan on xy(2.2) { rim = ngon(8, across: 35.6, center: [27, 0]) - ngon(8, across: 29.4, center: [27, 0]) }
+  rim = extrude(rim_plan, 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

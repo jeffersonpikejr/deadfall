@@ -1,0 +1,18 @@
+partdown 2
+part "Folding door leaf" {
+  material "PLA"
+  made by print
+  color "#a8a498"
+  // One of the two leaves. The hinge is the Z axis; the leaf runs along +X and its outside faces -Y. Floor at z 0
+  sketch leaf_plan on xz(-1) {
+    leaf = rect(18.4, 86, center: [9.2, 70], corner: 2)
+    pane_a = rect(11.4, 33, center: [9.2, 91], corner: 2)
+    pane_b = rect(11.4, 29, center: [9.2, 54], corner: 2)
+    outline = leaf - pane_a - pane_b
+  }
+  leaf = extrude(leaf_plan, 4.5)
+  // The rubber edge and the hinge pin
+  sketch pin_plan on xy(27) { pin = circle(d: 5) }
+  pin = extrude(pin_plan, 86)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

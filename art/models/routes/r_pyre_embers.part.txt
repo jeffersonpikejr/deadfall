@@ -1,0 +1,13 @@
+partdown 2
+part "Ember bed" {
+  material "PLA"
+  made by print
+  color "#c87838"
+  // Origin: the ground, in the middle of the fire. A heap of glowing coals inside the ring
+  body = sculpt([
+    ball([0, 0, 3], d: [66, 60, 16]),
+    ball(placed(spread(ellipse(66, 58), step: 11, jitter: 3), on: xy(7)), d: [11, 10, 8]),
+    raise(ball([0, 0, 6], d: [100, 100, 30]), by: 1.6, rough: 5)
+  ], blend: 0.6, detail: 1.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
