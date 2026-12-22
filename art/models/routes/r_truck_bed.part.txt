@@ -1,0 +1,28 @@
+partdown 2
+part "Cargo truck bed" {
+  material "PLA"
+  made by print
+  color "#565e40"
+  // Same origin as the cab: the steel cargo bed from x -166 to 14, its floor at z 58, open at the tail. The gate is a part of its own
+  sketch floor_plan on xy(50) { floor = rect(180, 116, center: [-76, 0], corner: 2) }
+  floor = extrude(floor_plan, 8)
+  sketch wall_plan on floor.top {
+    near_wall = rect(180, 5, center: [-76, -55.5])
+    far_wall = rect(180, 5, center: [-76, 55.5])
+    head_wall = rect(5, 116, center: [11.5, 0])
+  }
+  walls = extrude(wall_plan, 22)
+  // Stake pockets outside the walls
+  sketch stake_plan on xy(50) {
+    near_stakes = repeat(rect(8, 5, center: [0, -60]), at: row(from: [-160, 0], to: [8, 0], count: 7))
+    far_stakes = repeat(rect(8, 5, center: [0, 60]), at: row(from: [-160, 0], to: [8, 0], count: 7))
+  }
+  stakes = extrude(stake_plan, 31)
+  // Chassis rails, and mud flaps behind the rear wheels
+  sketch frame_plan on xy(32) {
+    beams = rect(322, 34, center: [-6, 0])
+    flaps = repeat(rect(4, 26), at: [[-163, -44], [-163, 44]])
+  }
+  beams = extrude(frame_plan, 19)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

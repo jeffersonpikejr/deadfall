@@ -1,0 +1,13 @@
+partdown 2
+part "Cargo truck bows" {
+  material "PLA"
+  made by print
+  color "#9a8058"
+  // Same origin as the cab: the two bare wooden hoops over the back of the bed, and the ridge pole that joins them
+  sketch hoop on yz(-163) { band = stroke([-55, 76], line([-55, 112]), arc([-42, 130], radius: 22, way: cw), line([-20, 138]), line([20, 138]), line([42, 130]), arc([55, 112], radius: 22, way: cw), line([55, 76]), width: 5) }
+  last_bow = extrude(hoop, 6, both: true)
+  next_bow = repeat(last_bow, count: 2, by: [42, 0, 0])
+  sketch poles on xy(136) { poles = repeat(rect(82, 5), at: [[-127, 0], [-127, -30], [-127, 30]]) }
+  ridge = extrude(poles, 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

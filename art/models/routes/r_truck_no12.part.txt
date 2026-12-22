@@ -1,0 +1,13 @@
+partdown 2
+part "Cargo truck number 12" {
+  material "PLA"
+  made by print
+  color "#cfcab4"
+  // A stencilled number for the cab roof, read with the nose to the right. The origin is its middle
+  sketch word on xy { word = text("12", height: 27, font: bold, at: [0, -13.5], align: center) }
+  number = extrude(word, 1.2)
+  // The bar under it
+  sketch bar_plan on xy { bar = rect(40, 4, center: [0, -14.5]) }
+  bar = extrude(bar_plan, 1.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

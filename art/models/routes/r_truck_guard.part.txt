@@ -1,0 +1,15 @@
+partdown 2
+part "Cargo truck front guard" {
+  material "PLA"
+  made by print
+  color "#5b5b55"
+  // Same origin as the cab: a flat steel bumper, and bars that keep branches off the lamps and the grille
+  sketch bumper_plan on xy(30) { bumper = polygon([[163, -57], [171, -50], [171, 50], [163, 57]], corner: 2) }
+  bumper = extrude(bumper_plan, 15)
+  uprights = tube(along: [[167, -26, 40], [167, -26, 78], [167, 26, 78], [167, 26, 40]], d: 4, bend: 6)
+  middle = tube(along: [[167, -26, 60], [167, 26, 60]], d: 3.4)
+  // Tow eyes
+  sketch eye_plan on xy(35) { eyes = repeat(circle(d: 9) - circle(d: 4), at: [[173, -34], [173, 34]]) }
+  eyes = extrude(eye_plan, 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

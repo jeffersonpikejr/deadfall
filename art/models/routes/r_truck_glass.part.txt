@@ -1,0 +1,11 @@
+partdown 2
+part "Cargo truck windows" {
+  material "PLA"
+  made by print
+  color "#5a6a74"
+  // Same origin as the cab. The windscreen leans back
+  sketch s0 on xy(84) { outline = rect(57, 102, center: [55, 0], corner: 5) }
+  sketch s1 on xy(119) { outline = rect(41, 96, center: [46.5, 0], corner: 5) }
+  glass = loft([s0, s1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

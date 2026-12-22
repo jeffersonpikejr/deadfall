@@ -1,0 +1,16 @@
+partdown 2
+part "Cargo truck floor and benches" {
+  material "PLA"
+  made by print
+  color "#8c7350"
+  // Same origin as the cab: floor boards, and a slatted bench down each side
+  sketch board_plan on xy(57) { boards = repeat(rect(176, 13), at: row(from: [-77, -45], to: [-77, 45], count: 7)) }
+  boards = extrude(board_plan, 2.6)
+  sketch batten_plan on xy(57) { battens = repeat(rect(8, 100), at: row(from: [-150, 0], to: [-4, 0], count: 3)) }
+  battens = extrude(batten_plan, 0.8)
+  sketch leg_plan on xy(57) { legs = repeat(rect(5, 16), at: grid(center: [-77, 0], count: [4, 2], step: [54, 84])) }
+  legs = extrude(leg_plan, 16)
+  sketch bench_plan on xy(72) { slats = repeat(rect(172, 7), at: [[-77, -47], [-77, -38], [-77, 38], [-77, 47]]) }
+  benches = extrude(bench_plan, 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
