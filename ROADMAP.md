@@ -83,6 +83,17 @@ Ships most of candidate **F (more ways out)** with pieces of **H** and **I**. Th
 
 ---
 
+## ✅ Phase 7.1 — Lighter kit (2026-12-22)
+A balance fix from play: late in a run, good armor made you slow enough for the dead to catch.
+
+- **The cause** — armor, a broken leg and a reload each cut your speed, and the cuts multiplied. In full riot gear on a splinted leg you sprinted at two thirds of normal, no faster than a late-game runner; on an unsplinted one, slower.
+- **Armor weighs about half as much**, and Fitness carries part of it (5% per level). Pack Mule carries a quarter per rank. Sprint drain and footstep noise from armor fall with it.
+- **Slowdowns no longer multiply** — only the worse of a bad leg and a reload counts on top of armor, and nothing takes you below 75% of full speed.
+- **Broken legs** — milder, easing to nothing as a splinted leg mends, healed in one day instead of two, and sleep counts. Leg armor makes a break less likely, and a leg that has just mended holds for a day.
+- **You can see it** — armor lists its weight, and the pack shows your pace and what is taking from it.
+
+---
+
 ## 🔜 Phase 8 — candidate directions (pick one to focus)
 
 **E2. Safehouse network** — claim **multiple** safehouses and **fast-travel** between them when the coast is clear; sieges that probe your weakest wall; more stations (garden, radio, watch post).
