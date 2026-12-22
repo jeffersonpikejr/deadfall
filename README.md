@@ -38,16 +38,17 @@ The game **auto-detects your device** and swaps controls + UI to match, live.
 | `H` | Quick heal — treats your worst wound with what you carry |
 | `G` | Throw (lands at the cursor) |
 | `F` | Flashlight on/off (off = harder to see, and to be seen) |
+| `T` | Orders for whoever is with you — follow · hold · guard · search this building |
 | `Shift` | Sprint (loud) |
 | `Tab` / `I` / `B` · `C` · `J` | Pack · Craft · Journal |
 | `M` | Map — click it to drop a waypoint |
 | `Esc` / `P` | Pause — volume, screen shake, damage numbers, save & quit |
 
 ### 📱 Mobile (touch, landscape)
-Left thumb drives a floating stick. Right pad: **Attack** (hold to keep swinging, **drag to aim**; otherwise it auto-faces the nearest threat) · **💨 Dodge** · **✋ Search/Use** · **🏃 Sprint** · **🎒 Pack**, with a quick row for **swap · heal · throw · reload · light** and a contextual **🔨 Build** button. Tap the minimap for the full map.
+Left thumb drives a floating stick. Right pad: **Attack** (hold to keep swinging, **drag to aim**; otherwise it auto-faces the nearest threat) · **💨 Dodge** · **✋ Search/Use** · **🏃 Sprint** · **🎒 Pack**, with a quick row for **swap · heal · throw · reload · light**, **📣 orders** when someone is with you, and a contextual **🔨 Build** button. Tap the minimap for the full map.
 
 ### 🎮 Gamepad
-Left stick move · right stick aim · `RT` attack · `A` use · `B` dodge · `X` reload · `Y` pack · `LB` heal · `RB` swap · `LT` sprint · d-pad: map / build / throw / light · `Start` pause. Menus are fully navigable (d-pad + `A`/`B`, bumpers switch tabs).
+Left stick move · right stick aim · `RT` attack · `A` use · `B` dodge · `X` reload · `Y` pack · `LB` heal · `RB` swap · `LT` sprint · d-pad: map / build / throw / light · right stick click: orders · `Start` pause. Menus are fully navigable (d-pad + `A`/`B`, bumpers switch tabs).
 
 ## Systems
 
@@ -59,6 +60,7 @@ Left stick move · right stick aim · `RT` attack · `A` use · `B` dodge · `X`
 - **Crafting.** Rags, tape, scrap, nails, powder and parts become bandages, molotovs, pipe bombs, noisemakers, spike traps, ammunition and repair kits. Some recipes need a workbench (hardware stores, garages, or your own).
 - **Progression.** Skills grow with use; character levels grant a **perk draft** (pick 1 of 3, 25 perks). Meta-progression unlocks new origins across runs.
 - **Survivors.** Three or four people are hiding in every town — some call out as you pass, some fire a distress flare. Help them (a few need water, food or a bandage first), then take one along as a fighting companion or settle them at your safehouse, where each role earns its keep: the **medic** patches you up, the **mechanic** repairs your weapon and counts as a workbench, the **lookout** weakens sieges, the **cook**, **hunter** and **scavenger** stock the stash every morning. Settled survivors fight for the house when the dead get in. Survivors who are with you or at home when you escape leave with you.
+- **Companions.** Tell whoever is with you to follow, **hold** (stay put and quiet), **guard** (keep a spot clear; the dead they meet turn on them) or **search the building** and bring back what they find — keys and notes are left for you. Give them weapons, armor and ammunition; it shows on them and wears out. They learn from fights, searches and every morning they survive: up to five times, you choose one of three things they have picked up. If they go down you have 45 seconds to help them up.
 - **The Peddler.** An armoured van parked somewhere in town buys almost anything and sells ammunition, medicine, gear, a town map and tips. His stock changes every morning.
 - **Marauders.** One building is held by armed people. They aim before they fire — break line of sight or dodge the shot — and they are sitting on military-grade loot. Leave them alone for long enough and they send a party looking for you.
 - **Town events.** Herds migrate along the main roads (tracked on your map), buildings catch fire and pull the dead toward the smoke, and survivors send up flares.
