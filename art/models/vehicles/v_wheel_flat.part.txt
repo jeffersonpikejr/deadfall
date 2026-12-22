@@ -1,0 +1,14 @@
+partdown 2
+part "Flat tire" {
+  material "PLA"
+  made by print
+  color "#5a5a5c"
+  // The axle runs along Y; the origin is the hub, which sits 12 above the ground instead of 17
+  tire = sculpt([
+    limb([[14, 0, 0], [0, 0, 14], [-14, 0, 0], [-10, 0, -8], [0, 0, -9], [10, 0, -8], [14, 0, 0]], d: [[7, 13, 7]]),
+    limb([[-15, 0, -7], [0, 0, -9], [15, 0, -7]], d: [[8, 20, 7]], blend: 3),
+    cut(slab(circle(d: 19), 40, on: xz), blend: 0.6),
+    keep(slab(rect(80, 80, center: [0, 28]), 60, on: xz))
+  ], blend: 2, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

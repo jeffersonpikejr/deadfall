@@ -1,0 +1,12 @@
+partdown 2
+part "Fleece collar" {
+  material "PLA"
+  made by print
+  color "#d6c8a8"
+  // The origin is the middle of the hips; the neck is at z 41
+  solid = sculpt([
+    limb([[2.6, -9, 36.6], [6.6, -6.4, 40.2], [9.4, 0, 42.2], [7.4, 6.6, 43], [0, 10, 43]], d: [[5.28, 5.28, 4], [6.6, 6.6, 4], [6.6, 6.6, 4], [6.6, 6.6, 4], [6.6, 6.6, 4]], pair: true, blend: 0.6),
+    limb([[2.6, -9.4, 36.6], [2, -11.4, 31]], d: [5.6, 3], pair: true, blend: 0.8),
+    raise(ball([0, 0, 40], d: [50, 50, 40]), by: 1, rough: 1.7)
+  ], blend: 1, detail: 0.34)
+}

@@ -1,0 +1,19 @@
+partdown 2
+part "Locker body" {
+  material "PLA"
+  made by print
+  color "#6e8090"
+  // Origin: floor, middle. Two tall bays, open toward -Y, with a low sloped top
+  body = sculpt([
+    slab(rect(84, 44, corner: 1.5), 158, on: xy, round: 1.5, at: [0, 3, 85]),
+    cut(slab(rect(35.5, 143, corner: 1), 60, on: xz, at: [-20, -14, 86]), blend: 0.4),
+    cut(slab(rect(35.5, 143, corner: 1), 60, on: xz, at: [20, -14, 86]), blend: 0.4),
+    slab(rect(78, 38, corner: 1), 10, on: xy, round: 1, at: [0, 4, 5]),
+    slab(rect(37, 34), 2.6, on: xy, round: 0.4, at: [-20, 5, 132]),
+    slab(rect(37, 34), 2.6, on: xy, round: 0.4, at: [20, 5, 132]),
+    raise(slab(rect(34, 34, corner: 2), 3, on: xy, at: [-20, 3, 164]), by: -1.2, blend: 1.6),
+    raise(slab(rect(34, 34, corner: 2), 3, on: xy, at: [20, 3, 164]), by: -1.2, blend: 1.6),
+    raise(ball([26, -8, 164], d: [24, 20, 8]), by: -1.4, blend: 8)
+  ], blend: 0.8, detail: 1.05)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

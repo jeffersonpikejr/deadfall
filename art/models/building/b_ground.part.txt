@@ -1,0 +1,13 @@
+partdown 2
+part "Rough ground" {
+  material "PLA"
+  made by print
+  color "#7a7a76"
+  // A square of uneven ground, 460 mm; its surface is about z 0
+  body = sculpt([
+    slab(rect(460, 460), 14, on: xy, at: [0, 0, -7]),
+    raise(ball([0, 0, 0], d: [900, 900, 60]), by: 1.6, rough: 22),
+    raise(ball([0, 0, 0], d: [900, 900, 60]), by: 1.1, rough: 7)
+  ], blend: 1, detail: 4.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

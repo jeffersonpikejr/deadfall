@@ -1,0 +1,11 @@
+partdown 2
+part "Glint on a visor" {
+  material "PLA"
+  made by print
+  color "#dcecf4"
+  // Origin at the middle of the base, front toward -y
+  glint = sculpt([
+    group([ball([0, 0, 38], d: [68.6, 81.6, 71.6]), keep(slab(polygon([[-9, -9], [0, -9], [6, 9], [-3, 9]]) + polygon([[5, -9], [8, -9], [14, 9], [11, 9]]), 60, on: xz, at: [0, -50, 39]), blend: 0.3)])
+  ], blend: 0.5, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

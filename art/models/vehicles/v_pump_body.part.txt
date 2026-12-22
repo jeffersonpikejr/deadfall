@@ -1,0 +1,24 @@
+partdown 2
+part "Gas pump" {
+  material "PLA"
+  made by print
+  color "#a8574a"
+  // An old gas pump. It stands on the island: the origin is the middle of the island, and its base is at z 12
+  body = sculpt([
+    slab(polygon([[-22, 12], [-22, 76], [-17, 92], [17, 92], [22, 76], [22, 12]], corner: 6), 28, on: xz, round: 7, at: [0, 5, 0]),
+    // A raised cap and the plinth band
+    slab(rect(34, 20, corner: 6), 7, on: xy, round: 4, at: [0, 5, 94]),
+    slab(rect(47, 31, corner: 3), 8, on: xy, round: 2.5, at: [0, 5, 16]),
+    // Recess for the face, and the seams of the lower door
+    cut(slab(rect(33, 28, corner: 3), 8, on: xz, at: [0, -10, 73]), blend: 0.5),
+    raise(limb([[-17, -9, 54], [17, -9, 54]], d: 2.2), by: -1.6, blend: 1.3),
+    raise(limb([[-17, -9, 24], [-17, -9, 54]], d: 2.2), by: -1.6, blend: 1.3),
+    raise(limb([[17, -9, 24], [17, -9, 54]], d: 2.2), by: -1.6, blend: 1.3),
+    limb([[10, -10, 36], [10, -10, 42]], d: 3),
+    // Hose holster on the right side
+    slab(rect(10, 12, corner: 3), 18, on: xy, round: 3, at: [25, 3, 54]),
+    raise(limb([[-12, -9, 34], [-2, -9, 30]], d: [12, 12]), by: -2.4, blend: 7),
+    raise(limb([[14, 14, 96], [20, 6, 86]], d: [8, 8]), by: -2, blend: 6)
+  ], blend: 1.4, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

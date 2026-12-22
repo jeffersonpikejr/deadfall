@@ -1,0 +1,12 @@
+partdown 2
+part "Cooking pot" {
+  material "PLA"
+  made by print
+  color "#9a9a94"
+  // A steel pot with two lugs and its lid set askew; the origin is the middle of its foot
+  sketch half on xz { profile = polygon([[0, 0], [13, 0], [14, 1], [14, 17], [15, 18], [13, 18], [12.6, 3], [0, 3]]) }
+  kettle = revolve(half, axis: y)
+  lug_a = tube(along: [[12, -5, 14], [19, -5, 14], [19, 5, 14], [12, 5, 14]], d: 2.6, bend: 3)
+  lug_b = tube(along: [[-12, -5, 14], [-19, -5, 14], [-19, 5, 14], [-12, 5, 14]], d: 2.6, bend: 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

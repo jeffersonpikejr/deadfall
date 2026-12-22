@@ -1,0 +1,10 @@
+partdown 2
+part "Wine bottle" {
+  material "PLA"
+  made by print
+  color "#5f7a58"
+  // Stands on the origin, 40 mm tall
+  sketch half on xz { profile = path([0, 0], line([5.6, 0]), line([5.8, 1]), line([5.8, 21]), arc([2.4, 29], radius: 7, way: cw), line([2.2, 37]), line([2.9, 37.4]), line([2.9, 40]), line([0, 40])) }
+  glass = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

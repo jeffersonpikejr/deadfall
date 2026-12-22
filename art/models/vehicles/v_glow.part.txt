@@ -1,0 +1,10 @@
+partdown 2
+part "Pool of lamplight" {
+  material "PLA"
+  made by print
+  color "#d8a850"
+  // A thin disc for lamplight on the counter. The origin is its middle
+  sketch disc_plan on xy { disc = circle(d: 24) }
+  disc = extrude(disc_plan, 0.3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

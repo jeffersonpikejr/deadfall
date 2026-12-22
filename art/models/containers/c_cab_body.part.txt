@@ -1,0 +1,14 @@
+partdown 2
+part "Cabinet carcass" {
+  material "PLA"
+  made by print
+  color "#7a5a3c"
+  // Origin: floor, middle. Open toward -Y, with one shelf
+  body = sculpt([
+    slab(rect(102, 50, corner: 2), 76, on: xy, round: 1.5, at: [0, 3, 48]),
+    slab(rect(94, 42, corner: 1), 12, on: xy, round: 1, at: [0, 4, 6]),
+    cut(slab(rect(92, 64, corner: 1), 50, on: xz, round: 0.5, at: [0, -10, 51])),
+    slab(rect(94, 30), 4, on: xy, round: 1, at: [0, 0, 52])
+  ], blend: 0.8, detail: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

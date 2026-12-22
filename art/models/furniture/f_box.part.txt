@@ -1,0 +1,15 @@
+partdown 2
+part "Cardboard box" {
+  material "PLA"
+  made by print
+  color "#a88458"
+  // The origin is the middle of its underside; 50 wide, 42 deep, 36 tall; the top flaps meet along X
+  carton = sculpt([
+    slab(rect(50, 42, corner: 1.4), 36, on: xy, round: 1.4, at: [0, 0, 18]),
+    cut(limb([[-30, 0.4, 36.6], [0, -0.3, 36.4], [30, 0.3, 36.6]], d: 1.8), blend: 0.6),
+    raise(ball([14, 8, 36], d: [24, 16, 8]), by: -1.6, blend: 8),
+    raise(ball([-20, -22, 30], d: [14, 10, 14]), by: -1.8, blend: 6),
+    raise(ball([0, 0, 18], d: [100, 100, 100]), by: 0.4, rough: 11)
+  ], blend: 0.4, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

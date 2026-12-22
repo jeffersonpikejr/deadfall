@@ -1,0 +1,22 @@
+partdown 2
+part "Fridge door racks" {
+  material "PLA"
+  made by print
+  color "#b8bcb8"
+  // Origin: the door hinge. Three empty bottle racks on the inner side
+  body = sculpt([
+    slab(rect(50, 9, corner: 1), 3, on: xy, round: 1, at: [33.5, 7, -40]),
+    slab(rect(50, 9, corner: 1), 3, on: xy, round: 1, at: [33.5, 7, -10]),
+    slab(rect(50, 9, corner: 1), 3, on: xy, round: 1, at: [33.5, 7, 20]),
+    slab(rect(50, 8, corner: 1), 2.4, on: xz, round: 1, at: [33.5, 11, -36]),
+    slab(rect(50, 8, corner: 1), 2.4, on: xz, round: 1, at: [33.5, 11, -6]),
+    slab(rect(50, 8, corner: 1), 2.4, on: xz, round: 1, at: [33.5, 11, 24]),
+    slab(rect(9, 10, corner: 1), 3, on: yz, round: 1, at: [9.5, 7, -37]),
+    slab(rect(9, 10, corner: 1), 3, on: yz, round: 1, at: [57.5, 7, -37]),
+    slab(rect(9, 10, corner: 1), 3, on: yz, round: 1, at: [9.5, 7, -7]),
+    slab(rect(9, 10, corner: 1), 3, on: yz, round: 1, at: [57.5, 7, -7]),
+    slab(rect(9, 10, corner: 1), 3, on: yz, round: 1, at: [9.5, 7, 23]),
+    slab(rect(9, 10, corner: 1), 3, on: yz, round: 1, at: [57.5, 7, 23])
+  ], blend: 0.8, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

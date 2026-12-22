@@ -1,0 +1,12 @@
+partdown 2
+part "Sleeve rolled to the elbow" {
+  material "PLA"
+  made by print
+  color "#b8b4a4"
+  // The origin is the elbow; the wrist is at z -16
+  shape = sculpt([
+    limb([[0, 0, 1], [0, 0, -2]], d: [10.6, 10.8]),
+    limb([[0, 0.2, -2], [0, 0.2, -4.6]], d: [[11.8, 11.4, 4], [11.4, 11, 4]], blend: 0.6),
+    raise(ball([0, 0, -2], d: [24, 24, 20]), by: 0.4, rough: 2.4)
+  ], blend: 1, detail: 0.35)
+}

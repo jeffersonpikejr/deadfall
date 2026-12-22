@@ -1,0 +1,17 @@
+partdown 2
+part "Altar table" {
+  material "PLA"
+  made by print
+  color "#7a5a3a"
+  // 104 wide, 52 deep, top at z 82; the origin is the floor under its middle; the front faces -Y
+  sketch body_plan on xy(6) { body_shape = rect(94, 42) }
+  altar_body = extrude(body_plan, 72)
+  sketch base_plan on xy { plinth = rect(102, 50, corner: 1) }
+  plinth = extrude(base_plan, 9)
+  sketch top_plan on xy(76) { top_board = rect(106, 53, corner: 1) }
+  top_board = extrude(top_plan, 6)
+  sketch panel_plan on xz(21) { panels = repeat(rect(25, 50, center: [0, 42], corner: 1), at: [[-31, 0], [0, 0], [31, 0]]) }
+  panels = extrude(panel_plan, 3)
+  plinth_edge = chamfer(edges(plinth.top, plinth.sides), 1.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

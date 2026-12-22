@@ -1,0 +1,17 @@
+partdown 2
+part "Open-ended wrench" {
+  material "PLA"
+  made by print
+  color "#b9c0c6"
+  // Origin at the wrench's middle, long side along x
+  sketch plan on xy {
+    shaft = rect(66, 10)
+    head = circle(d: 27, center: [38, 0])
+    jaw = polygon([[34, -5], [58, -13], [60, 2], [38, 7]])
+    ring_end = circle(d: 23, center: [-36, 0])
+    ring_hole = ngon(6, across: 12)
+    outline = shaft + head + ring_end - jaw - move(ring_hole, by: [-36, 0])
+  }
+  wrench = extrude(plan, 7, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

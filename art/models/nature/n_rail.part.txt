@@ -1,0 +1,12 @@
+partdown 2
+part "Fence rail" {
+  material "PLA"
+  made by print
+  color "#8a7460"
+  // A worn board along X from the tile middle to just past its edge
+  rail = sculpt([
+    slab(polygon([[-2, -4.6], [16, -5], [40, -4.4], [66, -4.8], [66, 4.8], [44, 4.4], [22, 5.1], [-2, 4.6]], corner: 0.6), 4.6, on: xz, round: 1.4),
+    raise(limb([[2, -2.4, 1], [30, -2.4, 0], [64, -2.4, 1.4]], d: 1.2), by: -0.8, blend: 0.8)
+  ], blend: 0.5, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

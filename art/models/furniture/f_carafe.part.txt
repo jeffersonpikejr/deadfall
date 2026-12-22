@@ -1,0 +1,13 @@
+partdown 2
+part "Coffee carafe" {
+  material "PLA"
+  made by print
+  color "#6a5a50"
+  // The glass jug on the coffee maker's plate; the handle points -Y and +X
+  sketch half on xz { profile = path([0, 0], line([7, 0]), arc([7.5, 14], through: [10.4, 6]), line([8, 18]), line([0, 18])) }
+  jug = revolve(half, axis: y)
+  sketch bore_plan on xy(18) { bore = circle(d: 12.6) }
+  bore = cut(bore_plan, depth: 6)
+  ear = tube(along: [[6, -4, 16], [13.4, -9, 16], [13.4, -9, 5], [7, -4.6, 5]], d: 3.4, bend: 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

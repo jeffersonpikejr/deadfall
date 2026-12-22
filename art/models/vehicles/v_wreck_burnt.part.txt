@@ -1,0 +1,34 @@
+partdown 2
+part "Burnt car front" {
+  material "PLA"
+  made by print
+  color "#6a5548"
+  // A burnt-out car end, 110 long, nose toward +X, torn off behind the dashboard. Its open engine bay holds v_engine
+  body = sculpt([
+    slab(polygon([[-54, 10], [-55, 40], [-50, 46], [-18, 46], [42, 40], [53, 32], [55, 10]], corner: 4), 84, on: xz, round: 10),
+    keep(slab(polygon([[-60, -43], [34, -43], [55, -33], [55, 33], [34, 43], [-60, 43]], corner: 9), 300, on: xy), blend: 4),
+    // Flared wheel arches
+    raise(slab(circle(d: 49), 12, on: xz, at: [20, -42, 17]), by: 1.2, blend: 2.5),
+    raise(slab(circle(d: 49), 12, on: xz, at: [20, 42, 17]), by: 1.2, blend: 2.5),
+    cut(slab(circle(d: 40), 26, on: xz, at: [20, -45, 16]), blend: 0.8),
+    cut(slab(circle(d: 40), 26, on: xz, at: [20, 45, 16]), blend: 0.8),
+    // Empty engine bay and the gutted cabin
+    cut(slab(rect(56, 58, corner: 5), 40, on: xy, at: [20, 0, 42]), blend: 0.6),
+    cut(slab(rect(40, 70, corner: 4), 60, on: xy, at: [-50, 0, 48]), blend: 0.6),
+    // Dashboard, bare steering wheel, and the pillar stumps
+    limb([[-26, -34, 45], [-25, 0, 48], [-26, 34, 45]], d: [[9, 8, 9]], blend: 3),
+    limb([[-36, 17, 47], [-41, 10, 54], [-36, 3, 47], [-32, 10, 41], [-36, 17, 47]], d: 2.8, blend: 0.6),
+    limb([[-20, -38, 45], [-34, -35, 60], [-39, -33, 62]], d: 4.6),
+    limb([[-20, 38, 45], [-30, 36, 56]], d: 4.6),
+    // Seat frames
+    limb([[-52, -26, 20], [-54, -26, 46], [-54, -8, 46], [-52, -8, 20]], d: 3, blend: 0.6),
+    limb([[-54, -20, 24], [-54, -20, 46]], d: 2.4, blend: 0.6),
+    limb([[-54, -14, 24], [-54, -14, 46]], d: 2.4, blend: 0.6),
+    // Heat has buckled the skin
+    raise(limb([[40, -38, 40], [52, -26, 34]], d: [18, 14]), by: -4, blend: 8),
+    raise(limb([[-10, 42, 34], [10, 42, 38]], d: [12, 16]), by: -3, blend: 8),
+    raise(limb([[46, 14, 40], [52, 26, 36]], d: [12, 16]), by: -3, blend: 8),
+    raise(ball([0, 0, 40], d: [400, 400, 400]), by: 1, rough: 9)
+  ], blend: 2, detail: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

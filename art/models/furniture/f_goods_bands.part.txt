@@ -1,0 +1,20 @@
+partdown 2
+part "Carton labels" {
+  material "PLA"
+  made by print
+  color "#c0b48c"
+  // Pale bands across the fronts and tops of the row of cartons, in its place
+  sketch front_plan on xz(6.8) {
+    f1 = rect(5.6, 9, center: [-12.8, 14])
+    f2 = rect(5.6, 9, center: [-4.3, 14])
+    f3 = rect(5.6, 9, center: [4.3, 14])
+  }
+  fronts = extrude(front_plan, 0.8, both: true)
+  sketch top_plan on xy(23.6) {
+    t1 = rect(5.4, 5, center: [-12.8, 0])
+    t2 = rect(5.4, 5, center: [-4.3, 0])
+    t3 = rect(5.4, 5, center: [4.3, 0])
+  }
+  tops = extrude(top_plan, 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

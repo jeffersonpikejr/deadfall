@@ -1,0 +1,11 @@
+partdown 2
+part "Dark visor" {
+  material "PLA"
+  made by print
+  color "#5a6670"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    ball([0, 0.4, 16.4], d: [25.2, 28.4, 22]),
+    keep(ball([0, -15, 16.4], d: [25, 14, 10.4]), blend: 0.4)
+  ], blend: 0.6, detail: 0.38)
+}

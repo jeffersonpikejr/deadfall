@@ -1,0 +1,12 @@
+partdown 2
+part "Machine gear" {
+  material "PLA"
+  made by print
+  color "#b0683a"
+  // Origin at the gear's middle, on the floor
+  sketch plan on xy { outline = gear(11, module: 4.6) - circle(d: 13) }
+  gear_body = extrude(plan, 11)
+  sketch dish_plan on gear_body.top { dish = circle(d: 34) - circle(d: 21) }
+  dish = cut(dish_plan, depth: 3.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

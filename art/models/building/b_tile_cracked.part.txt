@@ -1,0 +1,15 @@
+partdown 2
+part "Cracked floor tile" {
+  material "PLA"
+  made by print
+  color "#a8b0ae"
+  // Origin at the middle of its underside
+  sketch plan on xy {
+    whole = rect(61, 61, corner: 1.5)
+    crack = stroke([[-32, 12], [-12, 6], [-2, -8], [16, -12], [22, -33]], width: 1.8)
+    branch = stroke([[-2, -8], [6, 10], [2, 33]], width: 1.5)
+    outline = whole - crack - branch
+  }
+  body = extrude(plan, 5.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

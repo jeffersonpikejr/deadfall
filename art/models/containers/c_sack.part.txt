@@ -1,0 +1,15 @@
+partdown 2
+part "Paper sack" {
+  material "PLA"
+  made by print
+  color "#b09a74"
+  // Origin: middle of its bottom. A full flour sack with a rolled top
+  body = sculpt([
+    slab(rect(27, 17, corner: 5), 27, on: xy, round: 6, at: [0, 0, 14]),
+    slab(rect(25, 7, corner: 3), 8, on: xy, round: 3, at: [0, 0, 29], turn: [8 deg, 0, 0]),
+    raise(limb([[-9, -9, 24], [-6, -9, 10]], d: 2), by: -1, blend: 2),
+    raise(limb([[7, -9, 25], [9, -9, 8]], d: 2), by: -1, blend: 2),
+    raise(ball([0, 0, 15], d: [60, 60, 60]), by: 0.8, rough: 7)
+  ], blend: 4, detail: 0.55)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

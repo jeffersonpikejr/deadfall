@@ -1,0 +1,11 @@
+partdown 2
+part "Gate leaf cap" {
+  material "PLA"
+  made by print
+  color "#b09a40"
+  // Origin: the leaf origin. A striped strip along the top rail
+  body = sculpt([
+    slab(rect(55, 10, corner: 0.6), 3, on: xy, round: 1, at: [27.75, 0, 78.4])
+  ], blend: 0.8, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

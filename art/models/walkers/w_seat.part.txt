@@ -1,0 +1,14 @@
+partdown 2
+part "Trouser seat and waistband" {
+  material "PLA"
+  made by print
+  color "#7a6e5c"
+  // The origin is the middle of the hips
+  shape = sculpt([
+    limb([[0, 0, -5], [0, 0.2, 5]], d: [[28, 19.6, 9], [28.6, 19.6, 5]]),
+    raise(slab(rect(60, 60), 3.6, on: xy, at: [0, 0, 5]), by: 0.8, blend: 0.6),
+    slab(rect(5, 4, corner: 0.8), 2, on: xz, round: 0.8, at: [0, -11, 5], blend: 0.4),
+    raise(limb([[0, 10, 4], [0, 10.4, -10]], d: 1.4), by: -0.8, blend: 1),
+    raise(slab(polygon([[4, -1], [11, 0], [10.6, -8], [4.6, -8]]), 12, on: xz, at: [0, 12, 0], pair: true), by: 0.7, blend: 0.6)
+  ], blend: 3, detail: 0.42)
+}

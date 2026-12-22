@@ -1,0 +1,19 @@
+partdown 2
+part "Feed cap crown" {
+  material "PLA"
+  made by print
+  color "#6f7d58"
+  // The origin is the neck joint; the crown is near z 26 and the face looks to -y
+  shape = sculpt([
+    ball([0, 1.8, 17.6], d: [24.8, 26.8, 23]),
+    ball([0, -3.4, 22], d: [19, 15, 12], blend: 4),
+    cut(slab(rect(60, 60), 20, on: xy, at: [0, 0, 6.4], turn: [3 deg, 0, 0]), blend: 0.6),
+    raise(limb([[0, 1.8, 31], [8, 1.8, 27], [13, 1.8, 17]], d: 1.2, spin: 1), by: -0.6, blend: 0.8),
+    raise(limb([[0, 1.8, 31], [0, 10, 28], [0, 16, 17]], d: 1.2), by: -0.6, blend: 0.8),
+    raise(limb([[0, 1.8, 31], [-8, 1.8, 27], [-13, 1.8, 17]], d: 1.2), by: -0.6, blend: 0.8),
+    raise(limb([[0, 1.8, 31], [6, -6, 28], [8.6, -11.4, 18]], d: 1.2, pair: true), by: -0.6, blend: 0.8),
+    ball([0, 1.8, 29], d: [3.4, 3.4, 2.2], blend: 0.4),
+    cut(ball([0, 16, 16], d: [9, 8, 6.4]), blend: 0.6),
+    raise(ball([-5, 5, 27], d: [9, 10, 8]), by: -1.1, blend: 3)
+  ], blend: 1.4, detail: 0.35)
+}

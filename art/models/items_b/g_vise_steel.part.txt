@@ -1,0 +1,12 @@
+partdown 2
+part "Vise jaw plates, screw and bar" {
+  material "PLA"
+  made by print
+  color "#c8d0d6"
+  // Origin on the bench top under the middle of the vise, jaws opening toward -y
+  sketch plan on xy(17) { plates = rect(31, 3, center: [0, -0.6]) + rect(31, 3, center: [0, -10.4]) }
+  plates = extrude(plan, 13)
+  screw = tube(along: [[0, -6, 13], [0, -32, 13]], d: 7)
+  bar = tube(along: [[-17, -29, 6], [17, -29, 20]], d: 4.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

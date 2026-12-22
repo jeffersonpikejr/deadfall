@@ -1,0 +1,11 @@
+partdown 2
+part "Hair tie" {
+  material "PLA"
+  made by print
+  color "#8d4a62"
+  // The origin is the neck joint; the crown is near z 26 and the face looks to -y
+  shape = sculpt([
+    limb([[-4.6, 10.6, 28.4], [0, 9.8, 30.6], [4.6, 10.6, 28.4], [5, 13.6, 22.4], [0, 14.4, 20], [-5, 13.6, 22.4], [-4.6, 10.6, 28.4]], d: [2.4, 2.4, 2.4, 2.4, 2.4, 2.4, 2.4]),
+    raise(ball([0, 10, 26], d: [40, 40, 40]), by: 0.4, rough: 1.4)
+  ], blend: 0.5, detail: 0.3)
+}

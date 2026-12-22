@@ -1,0 +1,10 @@
+partdown 2
+part "Golf club shaft" {
+  material "PLA"
+  made by print
+  color "#c3ccd2"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch half on xy { half = polygon([[10, 0], [10, 4], [74, 3.4], [74, 0]]) }
+  shaft = revolve(half, axis: x)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

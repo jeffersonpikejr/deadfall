@@ -1,0 +1,10 @@
+partdown 2
+part "Turnout coat clasps" {
+  material "PLA"
+  made by print
+  color "#e2e6e8"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  sketch plan on xy(15) { clasps = repeat(rect(12, 3.6, corner: 1) + rect(4.4, 7, corner: 1), at: [[3, 17], [3, -3], [3, -15.5], [3, -35]]) }
+  clasps = extrude(plan, 5.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

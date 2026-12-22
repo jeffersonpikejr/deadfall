@@ -1,0 +1,17 @@
+partdown 2
+part "Trimmed beard" {
+  material "PLA"
+  made by print
+  color "#a5a29a"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    ball([0, -4, 6.6], d: [15.8, 15.4, 12.4]),
+    ball([0, -9.4, 2.6], d: [9.6, 7.6, 9]),
+    limb([[7.8, -1.4, 12.6], [7.6, -4.6, 7]], d: [2.4, 4], pair: true, blend: 1.2),
+    limb([[-5, -8.8, 7.8], [-2.6, -11, 9.7], [0, -11.7, 9.8], [2.6, -11, 9.7], [5, -8.8, 7.8]], d: [1.4, 2.4, 2, 2.4, 1.4], blend: 0.7),
+    cut(ball([0, -3, 18.4], d: [30, 30, 15.8]), blend: 0.5),
+    cut(ball([0, -12.6, 7.2], d: [4.8, 5, 2.2]), blend: 0.3),
+    cut(ball([0, 8.6, 6], d: [34, 14, 34]), blend: 0.6),
+    raise(ball([0, -6, 4], d: [40, 44, 40]), by: 0.5, rough: 1.5)
+  ], blend: 1.6, detail: 0.33)
+}

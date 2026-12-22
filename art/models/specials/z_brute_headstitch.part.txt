@@ -1,0 +1,14 @@
+partdown 2
+part "Stitched scar, scalp" {
+  material "PLA"
+  made by print
+  color "#7f4a42"
+  // Runs over the skull, origin at the base of the neck
+  stitches = sculpt([
+    limb([[5.4, -6, 13.55], [1, -1, 17.8], [-3, 6, 15.3]], d: 1.8, blend: 0.4),
+    limb([[2.2, -6.6, 15.3], [4.3, -4.75, 16.25], [6.4, -2.9, 14.55]], d: 1.6, blend: 0.3),
+    limb([[0, -4.1, 17.05], [2.1, -2.25, 18], [4.2, -0.4, 16.8]], d: 1.6, blend: 0.3),
+    limb([[-2.43, -0.64, 17.55], [0, 0.75, 18.5], [2.43, 2.14, 17.3]], d: 1.6, blend: 0.3),
+    limb([[-4.43, 2.86, 16.3], [-2, 4.25, 17.5], [0.43, 5.64, 16.3]], d: 1.6, blend: 0.3)
+  ], blend: 0.3, detail: 0.35)
+}

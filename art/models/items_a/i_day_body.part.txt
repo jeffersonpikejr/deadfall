@@ -1,0 +1,13 @@
+partdown 2
+part "School backpack" {
+  material "PLA"
+  made by print
+  color "#3f72a8"
+  // Origin at the middle of the base
+  bag = sculpt([
+    slab(polygon([[-30, 0], [30, 0], [32, 40], [26, 70], [12, 80], [-12, 80], [-26, 70], [-32, 40]], corner: 9), 38, on: xz, round: 22),
+    raise(limb([[-24, -17, 50], [0, -19, 44], [24, -17, 50]], d: 4), by: -2, blend: 5),
+    raise(ball([0, 0, 40], d: [200, 200, 200]), by: 0.8, rough: 11)
+  ], blend: 2, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

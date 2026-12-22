@@ -1,0 +1,17 @@
+partdown 2
+part "Whip antenna" {
+  material "PLA"
+  made by print
+  color "#a8aaa8"
+  // Origin: its foot, on top of the set. A spring base and a leaning rod
+  body = sculpt([
+    slab(circle(d: 8), 5, on: xy, round: 1.5, at: [0, 0, 2.5]),
+    slab(circle(d: 6.4), 1.8, on: xy, round: 0.8, at: [0, 0, 6]),
+    slab(circle(d: 6.4), 1.8, on: xy, round: 0.8, at: [0, 0, 8.6]),
+    slab(circle(d: 6.4), 1.8, on: xy, round: 0.8, at: [0, 0, 11.2]),
+    limb([[0, 0, 3], [0, 0, 14]], d: 4),
+    limb([[0, 0, 12], [2, 2, 60], [7, 6, 112]], d: [3.2, 2.8, 2.4]),
+    ball([7, 6, 113], d: 5)
+  ], blend: 0.6, detail: 0.55)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

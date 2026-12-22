@@ -1,0 +1,13 @@
+partdown 2
+part "Four buttons" {
+  material "PLA"
+  made by print
+  color "#d8d0ba"
+  // The origin is the middle of the hips; the neck is at z 41
+  solid = sculpt([
+    ball([0, -9.4, 37], d: [2, 1.8, 2]),
+    ball([0, -11.2, 33.4], d: [2, 1.8, 2]),
+    ball([0, -12, 29.4], d: [2, 1.8, 2]),
+    ball([0, -12.1, 25.8], d: [2, 1.8, 2])
+  ], blend: 0.1, detail: 0.25)
+}

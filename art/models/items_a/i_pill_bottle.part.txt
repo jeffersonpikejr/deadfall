@@ -1,0 +1,10 @@
+partdown 2
+part "Pill bottle" {
+  material "PLA"
+  made by print
+  color "#e07a24"
+  // Origin at the middle of the base
+  sketch half on xz { half = polygon([[0, 0], [17, 0], [19, 2], [19, 47], [16, 50], [0, 50]]) }
+  body = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

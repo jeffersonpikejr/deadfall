@@ -1,0 +1,16 @@
+partdown 2
+part "Radiator grille" {
+  material "PLA"
+  made by print
+  color "#7c7c78"
+  // Faces +X. The origin is the middle of its outer face
+  param wide: length = 40 in 20..70 "Width"
+  param high: length = 11 in 6..24 "Height"
+  sketch frame_plan on yz(-5) { frame_ring = rect(wide, high, corner: 2) - rect(wide - 4, high - 4, corner: 1) }
+  surround = extrude(frame_plan, 5)
+  sketch back_plan on yz(-6) { back = rect(wide - 1, high - 1, corner: 1) }
+  back = extrude(back_plan, 2.5)
+  sketch bars_plan on yz(-5) { bars = repeat(rect(1.7, high - 2, center: [0, 0]), at: row(from: [-wide / 2 + 6, 0], to: [wide / 2 - 6, 0], count: 8)) }
+  bars = extrude(bars_plan, 4.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

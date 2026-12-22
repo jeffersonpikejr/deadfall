@@ -1,0 +1,12 @@
+partdown 2
+part "Chips on a circuit board" {
+  material "PLA"
+  made by print
+  color "#565a60"
+  // Origin at the board's middle, on the floor
+  sketch plan on xy(4) { chips = rect(28, 20, center: [-20, -5], corner: 1) + rect(14, 12, center: [30, -16], corner: 1) }
+  chips = extrude(plan, 10)
+  sketch notch_plan on chips.top { notch = circle(d: 5, center: [-29, -5]) }
+  notch = cut(notch_plan, depth: 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

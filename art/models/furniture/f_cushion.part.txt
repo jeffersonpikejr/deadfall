@@ -1,0 +1,14 @@
+partdown 2
+part "Throw cushion" {
+  material "PLA"
+  made by print
+  color "#b08a4a"
+  // The origin is its middle; it lies flat, 27 mm square
+  pad = sculpt([
+    slab(polygon([[-14, -14], [0, -11.8], [14, -14], [11.8, 0], [14, 14], [0, 11.8], [-14, 14], [-11.8, 0]], corner: 1.6), 11, on: xy, round: 11),
+    raise(ball([0, 0, 5], d: [5, 5, 6]), by: -1.8, blend: 5),
+    raise(limb([[-13, -13, 1], [-5, -5, 4]], d: 1.6), by: -0.8, blend: 2),
+    raise(limb([[13, 13, 1], [6, 4, 4]], d: 1.6), by: -0.8, blend: 2)
+  ], blend: 0.6, detail: 0.35)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

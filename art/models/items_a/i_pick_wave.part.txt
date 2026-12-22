@@ -1,0 +1,15 @@
+partdown 2
+part "Thin pick with a wavy tip" {
+  material "PLA"
+  made by print
+  color "#b4bbc2"
+  // Origin at the pick's hole; the tip points toward -y
+  sketch plan on xy {
+    handle = slot(from: [0, 2], to: [0, -34], width: 17, end_width: 12)
+    shaft = stroke([0, -30], line([0, -54]), spline([[5, -60], [-5, -67], [5, -75], [-2, -84]]), width: 7)
+    eye = circle(d: 7)
+    outline = handle + shaft - eye
+  }
+  pick = extrude(plan, 4, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

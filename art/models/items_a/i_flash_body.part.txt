@@ -1,0 +1,12 @@
+partdown 2
+part "Flashlight" {
+  material "PLA"
+  made by print
+  color "#5d7480"
+  // Origin at the flashlight's middle, lens toward +x
+  sketch half on xy { half = polygon([[-52, 0], [-52, 8], [-50, 10], [-42, 10], [-41, 9], [12, 9], [22, 15], [24, 17.5], [40, 18], [40, 0]]) }
+  body = revolve(half, axis: x)
+  sketch grip_plan on xy { grips = repeat(rect(2.4, 4, center: [0, 9.6]), at: row(from: [-36, 0], to: [-14, 0], count: 5)) }
+  grips = cut(grip_plan, axis: x)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

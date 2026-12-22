@@ -1,0 +1,17 @@
+partdown 2
+part "Long case base" {
+  material "PLA"
+  made by print
+  color "#6a6e6a"
+  // Origin: floor, middle. A shallow molded tray
+  body = sculpt([
+    slab(rect(118, 42, corner: 9), 12, on: xy, round: 4, at: [0, 0, 6]),
+    slab(rect(120, 44, corner: 9), 3, on: xy, round: 1.5, at: [0, 0, 10.6]),
+    cut(slab(rect(110, 34, corner: 6), 14, on: xy, round: 1, at: [0, 0, 11]), blend: 0.6),
+    cut(slab(rect(3, 60), 3, on: xy, round: 1, at: [-36, 0, 0]), blend: 1),
+    cut(slab(rect(3, 60), 3, on: xy, round: 1, at: [-12, 0, 0]), blend: 1),
+    cut(slab(rect(3, 60), 3, on: xy, round: 1, at: [12, 0, 0]), blend: 1),
+    cut(slab(rect(3, 60), 3, on: xy, round: 1, at: [36, 0, 0]), blend: 1)
+  ], blend: 0.8, detail: 0.95)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Door handle" {
+  material "PLA"
+  made by print
+  color "#c0a864"
+  // Sits on the door front, to the right
+  knob = sculpt([
+    ball([40, -13, 48], d: [9, 9, 9]), limb([[40, -13, 48], [40, 0, 48], [40, 13, 48]], d: 4), ball([40, 13, 48], d: [9, 9, 9]),
+    slab(rect(9, 20, corner: 2), 17, on: xz, at: [40, 0, 48])
+  ], blend: 1, detail: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

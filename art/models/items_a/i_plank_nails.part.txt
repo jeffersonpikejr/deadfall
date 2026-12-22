@@ -1,0 +1,10 @@
+partdown 2
+part "Nail heads on a board" {
+  material "PLA"
+  made by print
+  color "#7a7f84"
+  // Origin at the board's middle, as for the rough board
+  sketch plan on xy(3) { heads = repeat(circle(d: 5), at: [[-46, -5], [-46, 6], [46, -6], [46, 6]]) }
+  heads = extrude(plan, 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

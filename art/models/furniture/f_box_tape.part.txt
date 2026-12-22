@@ -1,0 +1,10 @@
+partdown 2
+part "Packing tape" {
+  material "PLA"
+  made by print
+  color "#b8a988"
+  // A strip along the top seam of the box and down both ends; in the box's place
+  sketch band_plan on xz(-3) { band = polygon([[-25.8, 24], [-25, 24], [-25, 36.2], [25, 36.2], [25, 24], [25.8, 24], [25.8, 37], [-25.8, 37]]) }
+  band = extrude(band_plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Gate post" {
+  material "PLA"
+  made by print
+  color "#7a8084"
+  // Origin: floor, middle. 8 mm wide, so posts of neighboring gates stand side by side
+  body = sculpt([
+    slab(rect(8, 86, corner: 0.4), 14, on: xz, round: 1.2, at: [0, 0, 43]),
+    slab(rect(8, 5, corner: 0.4), 20, on: xz, round: 1, at: [0, 0, 2.5]),
+    slab(rect(8, 6, corner: 0.4), 17, on: xz, round: 2, at: [0, 0, 87]),
+    slab(circle(d: 5), 3, on: xy, round: 1, at: [0, -8, 5]),
+    slab(circle(d: 5), 3, on: xy, round: 1, at: [0, 8, 5])
+  ], blend: 0.6, detail: 0.55)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

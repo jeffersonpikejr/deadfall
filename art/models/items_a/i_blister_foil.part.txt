@@ -1,0 +1,13 @@
+partdown 2
+part "Blister strip" {
+  material "PLA"
+  made by print
+  color "#b4bbc2"
+  // Origin at the strip's middle, face toward -y
+  sketch plan on xz { card = rect(36, 66, corner: 4) }
+  card = extrude(plan, 3.5, both: true)
+  wells = sculpt([
+    slab(circle(d: 15), 6, on: xz, round: 2, at: [[-8.5, -2, 22], [8.5, -2, 22], [-8.5, -2, 7.5], [8.5, -2, 7.5], [-8.5, -2, -7.5], [8.5, -2, -7.5], [-8.5, -2, -22], [8.5, -2, -22]])
+  ], blend: 1, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

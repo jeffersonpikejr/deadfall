@@ -1,0 +1,11 @@
+partdown 2
+part "Terracotta pot" {
+  material "PLA"
+  made by print
+  color "#a86a4c"
+  // The origin is the middle of its foot; 36 mm tall
+  sketch half on xz { profile = polygon([[0, 0], [14, 0], [19, 27], [22, 27], [22.6, 36], [19, 36], [18.6, 31], [0, 31]]) }
+  pot = revolve(half, axis: y)
+  soft_rim = fillet(edges(near: [22.6, 0, 36]), 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

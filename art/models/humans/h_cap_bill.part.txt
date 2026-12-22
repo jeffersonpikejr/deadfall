@@ -1,0 +1,12 @@
+partdown 2
+part "Bill of the ball cap" {
+  material "PLA"
+  made by print
+  color "#9a5a34"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    limb([[-6.6, -9.4, 17], [0, -11.6, 19.4], [6.6, -9.4, 17]], d: [[5, 10, 1.8], [8, 16.6, 1.8], [5, 10, 1.8]]),
+    cut(ball([0, 1.4, 18], d: [20.2, 22.2, 24]), blend: 0.2),
+    raise(limb([[-6.8, -12.8, 17.8], [0, -17.6, 20], [6.8, -12.8, 17.8]], d: 0.9), by: -0.5, blend: 0.6)
+  ], blend: 0.8, detail: 0.33)
+}

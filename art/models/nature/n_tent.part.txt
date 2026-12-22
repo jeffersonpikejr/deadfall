@@ -1,0 +1,21 @@
+partdown 2
+part "Army tent canvas" {
+  material "PLA"
+  made by print
+  color "#6e7048"
+  // The ridge runs along Y and the open end faces -Y. The ground is z 0
+  canvas = sculpt([
+    slab(polygon([[-57, -3], [-55, 13], [0, 74], [55, 13], [57, -3]], corner: 2), 110, on: xz, round: 3, at: [0, 2, 0]),
+    cut(slab(rect(180, 180), 60, on: xz, at: [0, -62.5, 52], turn: [-30 deg, 0, 0]), blend: 1.5),
+    raise(ball([32, 6, 42], d: [50, 78, 60], pair: true), by: -5.5, blend: 16),
+    raise(limb([[0, -14, 75], [0, 14, 75], [0, 58, 75]], d: 5), by: 1.6, blend: 1.6),
+    raise(limb([[2, 6, 74], [28, 4, 44], [56, 2, 12]], d: 3.4, pair: true), by: 1.5, blend: 1.4),
+    raise(limb([[2, 32, 74], [28, 32, 44], [56, 32, 12]], d: 3.4, pair: true), by: 1.5, blend: 1.4),
+    raise(limb([[5, -12, 69], [28, -10, 42], [54, -14, 14]], d: 5, pair: true), by: -2.4, blend: 4),
+    raise(limb([[4, 54, 70], [24, 44, 46], [53, 34, 16]], d: 5, pair: true), by: -2.4, blend: 4),
+    raise(limb([[54, -44, 13], [55, 4, 13], [54, 54, 13]], d: 3, pair: true), by: -1.6, blend: 2),
+    cut(slab(polygon([[-26, -14], [-1.5, 70], [1.5, 70], [26, -14]]), 56, on: xz, at: [0, -58, 0], turn: [-30 deg, 0, 0]), blend: 0.8),
+    raise(ball([0, 0, 40], d: [200, 200, 200]), by: 0.7, rough: 10)
+  ], blend: 3, detail: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

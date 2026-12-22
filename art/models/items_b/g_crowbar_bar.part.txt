@@ -1,0 +1,10 @@
+partdown 2
+part "Crowbar" {
+  material "PLA"
+  made by print
+  color "#3f78ac"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch section on yz(-8) { hex = ngon(6, across: 11) }
+  bar = sweep(section, along: [[-8, 0, 0], [95, 0, 0], [95, 27, 0], [80, 27, 0]], bend: 12.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

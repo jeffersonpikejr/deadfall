@@ -1,0 +1,13 @@
+partdown 2
+part "Screen glare" {
+  material "PLA"
+  made by print
+  color "#8a9a9c"
+  // Two slanting streaks of light on the dead screen, in the front's place
+  sketch streak_plan on xz(-1.4) {
+    wide_streak = polygon([[-27, 32], [-13, 47], [-7, 47], [-27, 25]])
+    thin_streak = polygon([[-27, 22], [-3, 47], [-1, 47], [-27, 19]])
+  }
+  streaks = extrude(streak_plan, 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

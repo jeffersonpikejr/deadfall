@@ -1,0 +1,14 @@
+partdown 2
+part "Gold stitching, button and pockets of the jeans" {
+  material "PLA"
+  made by print
+  color "#e8a840"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  stitch = sculpt([
+    ball([0, 41, 16], d: [6.4, 6.4, 4]),
+    limb([[-8.5, 36.6, 14.4], [-10, 28, 15], [-17, 24, 14.6], [-23, 24.5, 11.6]], d: 2.2),
+    limb([[8.5, 36.6, 14.4], [10, 28, 15], [17, 24, 14.6], [23, 24.5, 11.6]], d: 2.2),
+    limb([[4, 36.6, 14.6], [4.4, 26, 15], [0.6, 17, 14.6]], d: 2)
+  ], blend: 0.3, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

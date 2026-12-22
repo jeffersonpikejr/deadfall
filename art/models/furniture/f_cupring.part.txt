@@ -1,0 +1,15 @@
+partdown 2
+part "Cup stain" {
+  material "PLA"
+  made by print
+  color "#6a4a30"
+  // A thin ring that a wet cup left, 14 mm across
+  sketch ring_plan on xy {
+    outer = circle(d: 14)
+    inner = circle(d: 10.6, center: [0.3, 0.2])
+    gap = rect(4, 3, center: [6, -3], turn: 30 deg)
+    ring_shape = outer - inner - gap
+  }
+  stain = extrude(ring_plan, 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

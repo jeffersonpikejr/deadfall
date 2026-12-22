@@ -1,0 +1,11 @@
+partdown 2
+part "Plastic bottles" {
+  material "PLA"
+  made by print
+  color "#6a8f98"
+  // Five bottles in a staggered group, 34 wide, 26 tall; the origin is the middle underneath
+  sketch half on xz { profile = path([0, 0], line([4.8, 0]), line([5, 1]), line([5, 14]), arc([2, 20], radius: 7, way: ccw), line([2, 22]), line([0, 22])) }
+  flask = revolve(half, axis: y)
+  flasks = repeat(flask, at: [[0, 0, 0], [-11, -3.4, 0], [11, -3, 0], [-5.6, 7, 0], [6, 7, 0]])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

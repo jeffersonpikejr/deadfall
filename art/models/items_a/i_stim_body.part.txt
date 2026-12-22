@@ -1,0 +1,12 @@
+partdown 2
+part "Medical auto-injector pen" {
+  material "PLA"
+  made by print
+  color "#e8bf28"
+  // Origin at the pen's middle, long side along x
+  sketch half on xy { half = polygon([[-46, 0], [-46, 9], [-43, 12], [30, 12], [34, 9], [34, 0]]) }
+  pen = revolve(half, axis: x)
+  sketch grip_plan on xy { grips = repeat(rect(2.6, 4, center: [0, 12.6]), at: row(from: [-40, 0], to: [-25, 0], count: 4)) }
+  grips = cut(grip_plan, axis: x)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

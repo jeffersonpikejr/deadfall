@@ -1,0 +1,12 @@
+partdown 2
+part "Baseball bat maker mark and ring" {
+  material "PLA"
+  made by print
+  color "#7c4a2c"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch plan on xy { mark = ellipse(17, 8.5, center: [70, 0]) - ellipse(12, 4.6, center: [70, 0]) + rect(8, 1.8, center: [70, 0]) }
+  mark = extrude(plan, 12.3)
+  sketch ring_plan on yz(47) { ring = circle(d: 20.6) }
+  ring = extrude(ring_plan, 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

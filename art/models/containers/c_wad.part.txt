@@ -1,0 +1,12 @@
+partdown 2
+part "Crumpled paper" {
+  material "PLA"
+  made by print
+  color "#c8c0a8"
+  // Origin: on the floor under it
+  body = sculpt([
+    ball([0, 0, 5.5], d: [13, 11, 11]),
+    raise(ball([0, 0, 5], d: [40, 40, 40]), by: 1.6, rough: 3.5)
+  ], blend: 0.8, detail: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

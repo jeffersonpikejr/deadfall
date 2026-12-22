@@ -1,0 +1,13 @@
+partdown 2
+part "Main rotor blades" {
+  material "PLA"
+  made by print
+  color "#5c5c5a"
+  // Four rotor blades, 464 across. The origin is the hub, the shaft runs along Z
+  sketch blade_plan on xy { blades = spin(polygon([[18, -5], [52, -11], [224, -11], [232, -6], [232, 7], [226, 9], [52, 9], [18, 5]], corner: 2), count: 4) }
+  blades = extrude(blade_plan, 3)
+  // A raised spar along each blade
+  sketch spar_plan on xy(2) { spars = spin(rect(196, 5, center: [126, -4]), count: 4) }
+  spars = extrude(spar_plan, 2.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

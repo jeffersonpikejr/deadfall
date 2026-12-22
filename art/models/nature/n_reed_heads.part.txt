@@ -1,0 +1,15 @@
+partdown 2
+part "Cattail heads" {
+  material "PLA"
+  made by print
+  color "#6b4a32"
+  // Brown seed heads; same origin as the stems
+  heads = sculpt([
+    limb([[20.6, 12, 15.6], [29.8, 17.4, 17]], d: 5.4),
+    limb([[-16.3, 14.6, 16.6], [-23.6, 21.1, 18]], d: 5.4),
+    limb([[7.7, -21.5, 14.6], [11.2, -31, 16]], d: 5.4),
+    limb([[-20.6, -7.7, 15.6], [-29.8, -11.2, 17]], d: 5.4),
+    limb([[1.7, 24.9, 16.6], [2.5, 36, 18]], d: 5.4)
+  ], blend: 0.3, detail: 0.42)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

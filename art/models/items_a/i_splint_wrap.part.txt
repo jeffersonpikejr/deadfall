@@ -1,0 +1,13 @@
+partdown 2
+part "Cloth tie round two slats" {
+  material "PLA"
+  made by print
+  color "#e6dcc4"
+  // Origin at the middle of the tie; the slats run along x
+  wrap = sculpt([
+    slab(rect(19, 50, corner: 3), 17, on: xy, round: 9),
+    raise(limb([[-5, -24, 6], [-4, 0, 9], [-6, 24, 6]], d: 2.4), by: -1.8, blend: 2),
+    raise(limb([[4, -24, 6], [5, 0, 9], [3, 24, 6]], d: 2.4), by: -1.8, blend: 2)
+  ], blend: 1, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

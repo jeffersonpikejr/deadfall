@@ -1,0 +1,17 @@
+partdown 2
+part "Tin can" {
+  material "PLA"
+  made by print
+  color "#a8a49a"
+  // Origin: middle of its bottom. A ribbed food tin with rolled rims
+  body = sculpt([
+    slab(circle(d: 19), 25, on: xy, round: 1, at: [0, 0, 12.5]),
+    cut(slab(circle(d: 16), 3, on: xy, round: 0.4, at: [0, 0, 25.4]), blend: 0.4),
+    raise(slab(circle(d: 22), 1.6, on: xy, at: [0, 0, 8]), by: -0.8, blend: 0.8),
+    raise(slab(circle(d: 22), 1.6, on: xy, at: [0, 0, 12.5]), by: -0.8, blend: 0.8),
+    raise(slab(circle(d: 22), 1.6, on: xy, at: [0, 0, 17]), by: -0.8, blend: 0.8),
+    raise(slab(circle(d: 22), 1.4, on: xy, at: [0, 0, 24.4]), by: 0.6, blend: 0.6),
+    raise(slab(circle(d: 22), 1.4, on: xy, at: [0, 0, 0.8]), by: 0.6, blend: 0.6)
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

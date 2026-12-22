@@ -1,0 +1,15 @@
+partdown 2
+part "Top flap of an army rucksack" {
+  material "PLA"
+  made by print
+  color "#8a9458"
+  // Origin at the middle of the rucksack's base
+  lid = sculpt([
+    slab(rect(64, 44, corner: 10), 14, on: xy, round: 12, at: [0, -2, 65]),
+    slab(rect(60, 26, corner: 8), 8, on: xz, round: 6, at: [0, -22, 55], turn: [-8 deg, 0, 0]),
+    slab(rect(40, 11, corner: 4), 7, on: xz, round: 5, at: [0, -29, 31]),
+    slab(rect(21, 10, corner: 4), 32, on: xz, round: 8, at: [35, -1, 39], pair: true),
+    raise(ball([0, 0, 60], d: [200, 200, 200]), by: 0.8, rough: 11)
+  ], blend: 3, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

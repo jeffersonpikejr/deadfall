@@ -1,0 +1,11 @@
+partdown 2
+part "Eyebrows and eyes" {
+  material "PLA"
+  made by print
+  color "#5a4030"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    limb([[1.6, -10.3, 16.2], [4.2, -9.8, 17.2], [6.8, -7.9, 16.2]], d: [1.4, 1.7, 1.1], pair: true),
+    ball([3.7, -9.6, 13.9], d: [2, 1.2, 1.8], pair: true)
+  ], blend: 0.3, detail: 0.25)
+}

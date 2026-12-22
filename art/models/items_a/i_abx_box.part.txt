@@ -1,0 +1,13 @@
+partdown 2
+part "Medicine box" {
+  material "PLA"
+  made by print
+  color "#eceae2"
+  // Origin at the middle of the base
+  sketch plan on xz { outline = rect(50, 72, center: [0, 36]) }
+  box = extrude(plan, 26, both: true)
+  soft = fillet(edges(box), 1.5)
+  sketch flap_plan on xy(72) { gap = rect(46, 1.8, center: [0, -7]) }
+  flap = cut(flap_plan, depth: 1.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

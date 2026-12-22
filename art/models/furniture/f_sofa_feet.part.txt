@@ -1,0 +1,12 @@
+partdown 2
+part "Sofa feet" {
+  material "PLA"
+  made by print
+  color "#6b5038"
+  // Four turned wooden feet, in the sofa's place
+  sketch feet_plan on xy {
+    feet = repeat(circle(d: 9), at: grid(center: [0, 0], count: [2, 2], step: [84, 54]))
+  }
+  feet = extrude(feet_plan, 10)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Rain barrel hoops" {
+  material "PLA"
+  made by print
+  color "#7f8c96"
+  // Origin at the middle of the barrel base, barrel axis along +x
+  sketch half on xy { hoops = polygon([[8, 20], [8, 28.8], [15, 30.4], [15, 20]]) + polygon([[55, 20], [55, 30.4], [62, 28.8], [62, 20]]) }
+  hoops = revolve(half, axis: x)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "Old monitor" {
+  material "PLA"
+  made by print
+  color "#a8a08a"
+  // Origin: middle of its base. A deep picture-tube monitor; the screen faces -Y
+  body = sculpt([
+    slab(rect(22, 20, corner: 5), 5, on: xy, round: 2, at: [0, 0, 2.5]),
+    slab(rect(40, 33, corner: 4), 13, on: xz, round: 3, at: [0, -8, 22]),
+    slab(rect(33, 27, corner: 5), 26, on: xz, round: 9, at: [0, 7, 23]),
+    cut(slab(rect(32, 25, corner: 4), 8, on: xz, round: 2, at: [0, -15, 23]), blend: 0.8),
+    cut(slab(rect(22, 1.4), 5, on: xy, at: [0, 5, 36.5]), blend: 0.4),
+    cut(slab(rect(22, 1.4), 5, on: xy, at: [0, 9, 36.5]), blend: 0.4),
+    cut(slab(rect(22, 1.4), 5, on: xy, at: [0, 13, 36.5]), blend: 0.4)
+  ], blend: 1.2, detail: 0.75)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

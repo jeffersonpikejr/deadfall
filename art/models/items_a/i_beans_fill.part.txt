@@ -1,0 +1,18 @@
+partdown 2
+part "Beans in a can" {
+  material "PLA"
+  made by print
+  color "#b5622c"
+  // Origin at the middle of the can's base
+  beans = sculpt([
+    slab(circle(d: 45), 12, on: xy, round: 2, at: [0, 0, 47]),
+    ball([-12, -10, 55], d: [14, 9, 9], turn: [0, 0, 30 deg]),
+    ball([3, -14, 55], d: [14, 9, 9], turn: [0, 10 deg, -20 deg]),
+    ball([14, -5, 55], d: [9, 14, 9], turn: [0, 0, 20 deg]),
+    ball([0, -2, 57], d: [14, 9, 10], turn: [0, 0, 60 deg]),
+    ball([-14, 4, 55], d: [9, 14, 9], turn: [0, 0, -20 deg]),
+    ball([-3, 11, 55], d: [14, 9, 9], turn: [0, 0, 15 deg]),
+    ball([11, 10, 55], d: [14, 9, 9], turn: [0, 0, -50 deg])
+  ], blend: 0.8, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

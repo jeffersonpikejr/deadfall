@@ -1,0 +1,12 @@
+partdown 2
+part "Lamp arm" {
+  material "PLA"
+  made by print
+  color "#6f7a74"
+  // A bracket from the post head toward +X
+  arm = sculpt([
+    limb([[1, 0, 86], [12, 0, 92], [24, 0, 94], [36, 0, 93.5]], d: [6, 5, 4.8, 4.8]),
+    limb([[2, 0, 74], [10, 0, 80], [18, 0, 91.5]], d: [4, 3.4, 3.4])
+  ], blend: 1.4, detail: 0.55)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

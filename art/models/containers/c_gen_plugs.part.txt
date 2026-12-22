@@ -1,0 +1,13 @@
+partdown 2
+part "Sockets" {
+  material "PLA"
+  made by print
+  color "#a8a496"
+  // Origin: floor, middle of the generator
+  body = sculpt([
+    slab(circle(d: 9), 3, on: xz, round: 0.8, at: [10, -33, 41], turn: [-20 deg, 0, 0]),
+    slab(circle(d: 9), 3, on: xz, round: 0.8, at: [23, -33, 41], turn: [-20 deg, 0, 0]),
+    slab(rect(5, 7, corner: 1), 4, on: xz, round: 0.8, at: [17, -34, 33], turn: [-20 deg, 0, 0])
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

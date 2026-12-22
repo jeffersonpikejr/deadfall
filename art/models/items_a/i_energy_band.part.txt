@@ -1,0 +1,13 @@
+partdown 2
+part "Silver rings on a slim can" {
+  material "PLA"
+  made by print
+  color "#c3c8cc"
+  // Origin at the middle of the base
+  sketch half on xz {
+    low = polygon([[15, 5], [17.8, 5], [17.8, 12], [15, 12]])
+    high = polygon([[15, 71], [17.8, 71], [17.8, 77], [15, 77]])
+  }
+  rings = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

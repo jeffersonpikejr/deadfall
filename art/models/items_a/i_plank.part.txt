@@ -1,0 +1,14 @@
+partdown 2
+part "Rough board" {
+  material "PLA"
+  made by print
+  color "#b58450"
+  // Origin at the board's middle, long side along x
+  board = sculpt([
+    slab(polygon([[-56, -11], [56, -12], [54, -4], [57, 2], [55, 12], [-54, 11], [-57, 5], [-54, -2]]), 9, on: xy, round: 2),
+    raise(limb([[-54, -4, 5], [-10, -5, 5], [54, -3, 5]], d: 2.2), by: -1.4, blend: 1.5),
+    raise(limb([[-40, 5, 5], [6, 3, 5], [50, 6, 5]], d: 2.2), by: -1.4, blend: 1.5),
+    raise(ball([-24, 1, 5], d: [9, 6, 6]), by: -1.4, blend: 1.5)
+  ], blend: 1, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Faded photograph" {
+  material "PLA"
+  made by print
+  color "#b0a488"
+  // The picture inside the frame, in the frame's place
+  sketch picture_plan on xz(0.8) { picture = rect(14.4, 18.4, center: [0, 12]) }
+  picture = extrude(picture_plan, 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

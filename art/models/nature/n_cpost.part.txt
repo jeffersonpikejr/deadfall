@@ -1,0 +1,10 @@
+partdown 2
+part "Chain-link post" {
+  material "PLA"
+  made by print
+  color "#9a9c9a"
+  // A steel tube with a cap and a concrete foot; the foot is at the origin
+  sketch half on xz { outline = polygon([[0, 0], [8.5, 0], [8, 2.5], [3.7, 4], [3.7, 58], [5.2, 58.5], [5.2, 62], [3, 64.5], [0, 65]]) }
+  post = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Drops" {
+  material "PLA"
+  made by print
+  color "#5a1418"
+  // Loose drops around a spill
+  drops = sculpt([
+    ball([44, 8, 0], d: [8, 7, 3]), ball([52, 20, 0], d: [5, 5, 3]), ball([-48, -6, 0], d: [8, 6, 3]), ball([-40, 40, 0], d: [7, 7, 3]), ball([30, -42, 0], d: [7, 6, 3]),
+    ball([-14, -44, 0], d: [6, 8, 3]), ball([12, 48, 0], d: [6, 7, 3]), ball([-56, 14, 0], d: [4, 4, 3]), ball([46, -28, 0], d: [5, 5, 3]), ball([-34, -46, 0], d: [4, 4, 3])
+  ], blend: 0.3, detail: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

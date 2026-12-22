@@ -1,0 +1,14 @@
+partdown 2
+part "Sparks" {
+  material "PLA"
+  made by print
+  color "#d8b860"
+  // Origin: floor, middle. A few embers in the air
+  body = sculpt([
+    ball([-10, 14, 140], d: 3.4),
+    ball([13, 20, 146], d: 3),
+    ball([2, 24, 156], d: 2.8),
+    ball([-18, 8, 124], d: 2.6)
+  ], blend: 0.8, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

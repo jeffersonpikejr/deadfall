@@ -1,0 +1,12 @@
+partdown 2
+part "Paint stripe on the shoulder pad" {
+  material "PLA"
+  made by print
+  color "#a03a32"
+  // The origin is the middle of the hips; the neck is at z 41. The left shoulder
+  solid = sculpt([
+    limb([[12, 1, 41], [24, 0.6, 38.4]], d: [[12.8, 21.8, 8.8], [14.8, 20.4, 10.8]]),
+    cut(limb([[8, 1, 36.6], [30, 0.6, 33.6]], d: [[12, 24, 9], [14, 22, 10]]), blend: 0.4),
+    keep(slab(rect(3.2, 80), 30, on: xy, at: [26, 0, 45]), blend: 0.3)
+  ], blend: 0.8, detail: 0.36)
+}

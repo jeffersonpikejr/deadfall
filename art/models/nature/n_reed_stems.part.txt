@@ -1,0 +1,15 @@
+partdown 2
+part "Cattail stems" {
+  material "PLA"
+  made by print
+  color "#9a8f5c"
+  // Stems from the middle of a reed clump to its seed heads
+  stems = sculpt([
+    limb([[1.9, 1.1, 0], [12, 7, 12], [34.1, 19.9, 17.5]], d: [2.4, 2.2, 1.2]),
+    limb([[-1.5, 1.4, 0], [-9.5, 8.5, 12], [-27, 24.1, 18.5]], d: [2.4, 2.2, 1.2]),
+    limb([[0.7, -2, 0], [4.5, -12.5, 12], [12.8, -35.5, 16.5]], d: [2.4, 2.2, 1.2]),
+    limb([[-1.9, -0.7, 0], [-12, -4.5, 12], [-34.1, -12.8, 17.5]], d: [2.4, 2.2, 1.2]),
+    limb([[0.2, 2.3, 0], [1, 14.5, 12], [2.8, 41.2, 18.5]], d: [2.4, 2.2, 1.2])
+  ], blend: 0.4, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

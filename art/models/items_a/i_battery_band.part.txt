@@ -1,0 +1,10 @@
+partdown 2
+part "Gold end of a battery" {
+  material "PLA"
+  made by print
+  color "#e0b040"
+  // Origin at the middle of the base
+  sketch half on xz { half = polygon([[12, 41], [15.8, 41], [15.8, 57], [13.8, 59], [0, 59], [0, 57], [12, 57]]) }
+  band = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

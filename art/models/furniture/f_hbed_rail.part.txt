@@ -1,0 +1,12 @@
+partdown 2
+part "Bed side rail" {
+  material "PLA"
+  made by print
+  color "#a6acb0"
+  // One folding side rail along Y, 58 mm long; the origin is the middle of its foot on the bed deck
+  hoop = tube(along: [[0, -29, 0], [0, -29, 24], [0, 29, 24], [0, 29, 0]], d: 4.4, bend: 8)
+  middle_bar = tube(along: [[0, -28, 12], [0, 28, 12]], d: 3)
+  post_a = tube(along: [[0, -10, 0], [0, -10, 24]], d: 3)
+  post_b = tube(along: [[0, 10, 0], [0, 10, 24]], d: 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

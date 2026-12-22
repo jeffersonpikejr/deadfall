@@ -1,0 +1,10 @@
+partdown 2
+part "Bottle caps" {
+  material "PLA"
+  made by print
+  color "#c0b8a4"
+  // Screw caps for the five bottles, in their place
+  sketch cap_plan on xy(21) { caps = repeat(circle(d: 6), at: [[0, 0], [-11, -3.4], [11, -3], [-5.6, 7], [6, 7]]) }
+  caps = extrude(cap_plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

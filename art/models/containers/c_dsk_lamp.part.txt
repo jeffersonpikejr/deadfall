@@ -1,0 +1,15 @@
+partdown 2
+part "Desk lamp" {
+  material "PLA"
+  made by print
+  color "#5e7a64"
+  // Origin: middle of its base. A cone shade on a bent arm, leaning toward -X
+  body = sculpt([
+    slab(circle(d: 18), 4, on: xy, round: 2, at: [0, 0, 2]),
+    limb([[0, 0, 4], [3, 2, 20], [-2, 0, 32]], d: 3.4),
+    limb([[-2, 0, 32], [-12, -5, 33]], d: 3.4),
+    limb([[-14, -6, 34], [-17, -8, 25]], d: [[10, 10, 8], [23, 23, 5]]),
+    slab(circle(d: 7), 5, on: xy, round: 2, at: [-13.4, -5.6, 37.6])
+  ], blend: 0.8, detail: 0.55)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

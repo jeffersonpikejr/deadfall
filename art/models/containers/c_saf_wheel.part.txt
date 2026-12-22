@@ -1,0 +1,18 @@
+partdown 2
+part "Safe wheel and dial" {
+  material "PLA"
+  made by print
+  color "#a8a290"
+  // Origin: on the door face, middle of the wheel. It sticks out toward -Y
+  body = sculpt([
+    limb([[0, 1, 0], [0, -7, 0]], d: 7),
+    limb([[0, -7, 0], [0, -8, 14]], d: 3.4),
+    limb([[0, -7, 0], [12.12, -8, -7]], d: 3.4),
+    limb([[0, -7, 0], [-12.12, -8, -7]], d: 3.4),
+    ball([0, -8, 15], d: 6.4),
+    ball([12.99, -8, -7.5], d: 6.4),
+    ball([-12.99, -8, -7.5], d: 6.4),
+    limb([[11.5, -7.5, 0], [0, -7.5, 11.5], [-11.5, -7.5, 0], [0, -7.5, -11.5], [11.5, -7.5, 0]], d: 3)
+  ], blend: 1, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

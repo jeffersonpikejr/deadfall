@@ -1,0 +1,14 @@
+partdown 2
+part "Bunk mattress" {
+  material "PLA"
+  made by print
+  color "#a39c86"
+  // A thin striped mattress, 80 by 100 mm; the origin is the middle of its underside; the top is at 11
+  pad = sculpt([
+    slab(rect(80, 100, corner: 4), 11, on: xy, round: 4, at: [0, 0, 5.5]),
+    limb([[-39, -48, 9.6], [-39, 48, 9.6]], d: 2, pair: true, blend: 0.5),
+    raise(ball([4, 6, 11], d: [40, 60, 8]), by: -1.2, blend: 14),
+    raise(ball([0, 0, 6], d: [200, 200, 60]), by: 0.5, rough: 9)
+  ], blend: 0.8, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

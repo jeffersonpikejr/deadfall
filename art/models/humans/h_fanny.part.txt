@@ -1,0 +1,13 @@
+partdown 2
+part "Fanny pack" {
+  material "PLA"
+  made by print
+  color "#5d8a86"
+  // The origin is the middle of the hips; the neck is at z 41
+  solid = sculpt([
+    slab(rect(17, 9, corner: 3.4), 8, on: xz, round: 5, turn: [-8 deg, 0 deg, 0 deg], at: [-1, -14.6, 1.6]),
+    slab(rect(10, 5.6, corner: 2), 4, on: xz, round: 2.4, turn: [-8 deg, 0 deg, 0 deg], at: [-1, -18.6, 0.2], blend: 0.6),
+    raise(limb([[-8, -15.4, 6.6], [-1, -17.6, 6.6], [6, -15.4, 6.6]], d: 1.1), by: -0.9, blend: 0.6),
+    raise(ball([0, -15, 2], d: [40, 30, 30]), by: 0.3, rough: 2.4)
+  ], blend: 0.8, detail: 0.34)
+}

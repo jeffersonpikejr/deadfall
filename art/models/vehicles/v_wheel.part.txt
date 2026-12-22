@@ -1,0 +1,16 @@
+partdown 2
+part "Road wheel tire" {
+  material "PLA"
+  made by print
+  color "#5a5a5c"
+  // The axle runs along Y and the origin is the middle of the hub
+  param size: length = 34 in 14..60 "Outside diameter"
+  param wide: length = 13 in 6..24 "Width"
+  let bore = size * 0.58
+  sketch tire_plan on xy { section = rect((size - bore) / 2, wide, center: [(size + bore) / 4, 0], corner: wide * 0.2) }
+  tire = revolve(tire_plan, axis: y)
+  // Tread blocks
+  sketch tread_plan on xz { cuts = spin(rect(2.4, 4, center: [size / 2, 0]), count: 18) }
+  tread = cut(tread_plan, both: true, depth: wide * 0.62)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

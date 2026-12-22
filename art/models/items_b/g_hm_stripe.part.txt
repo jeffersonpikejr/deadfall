@@ -1,0 +1,11 @@
+partdown 2
+part "Helmet racing stripes" {
+  material "PLA"
+  made by print
+  color "#f2ead4"
+  // Origin at the middle of the base, front toward -y
+  stripes = sculpt([
+    group([ball([0, 2, 36], d: [69.8, 81.8, 75.8]), keep(slab(rect(8, 200, center: [8.5, 40]) + rect(8, 200, center: [-8.5, 40]), 80, on: xy, at: [0, -26, 98]), blend: 0.3)])
+  ], blend: 0.5, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

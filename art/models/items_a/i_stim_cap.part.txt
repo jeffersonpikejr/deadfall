@@ -1,0 +1,10 @@
+partdown 2
+part "Safety cap of an auto-injector pen" {
+  material "PLA"
+  made by print
+  color "#d8582c"
+  // Origin at the pen's middle, long side along x
+  sketch half on xy { half = polygon([[29, 0], [29, 13.5], [33, 14.5], [37, 13.5], [46, 11], [50, 8], [50, 0]]) }
+  cap = revolve(half, axis: x)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

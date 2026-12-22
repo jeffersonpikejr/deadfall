@@ -1,0 +1,10 @@
+partdown 2
+part "Label of an auto-injector pen" {
+  material "PLA"
+  made by print
+  color "#f0ece2"
+  // Origin at the pen's middle, long side along x
+  sketch half on xy { half = polygon([[-18, 10], [-18, 12.7], [18, 12.7], [18, 10]]) }
+  label = revolve(half, axis: x)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Round table pedestal" {
+  material "PLA"
+  made by print
+  color "#6f5238"
+  // The turned column and its four feet
+  base = sculpt([
+    limb([[0, 0, 12], [0, 0, 28], [0, 0, 44], [0, 0, 60]], d: [20, 12, 15, 20]),
+    group([limb([[6, 0, 16], [22, 0, 10], [36, 0, 4]], d: [11, 9, 8])], spin: 4)
+  ], blend: 3, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

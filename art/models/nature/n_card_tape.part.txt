@@ -1,0 +1,12 @@
+partdown 2
+part "Parcel tape" {
+  material "PLA"
+  made by print
+  color "#c9b88c"
+  // A strip of tape along the card; same origin
+  tape = sculpt([
+    slab(rect(40, 5), 1.4, on: xy, at: [-1, 5, 3]),
+    slab(rect(9, 6), 1.4, on: xy, at: [-12, -9, 3])
+  ], blend: 0.2, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

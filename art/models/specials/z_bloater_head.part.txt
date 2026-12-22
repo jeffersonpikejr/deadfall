@@ -1,0 +1,23 @@
+partdown 2
+part "Bloated head" {
+  material "PLA"
+  made by print
+  color "#9a9a4e"
+  // Small above a roll of neck fat; the origin is the base of the neck
+  head = sculpt([
+    ball([0, 0, 11], d: [19.5, 21, 19]),
+    ball([0, -3, 4], d: [26, 22, 12], blend: 3),
+    limb([[0, 4, -4], [0, 2, 3]], d: [24, 22]),
+    ball([6.6, -6.6, 7], d: [10, 9, 9], pair: true, blend: 2.5),
+    limb([[-6.6, -8, 13.4], [0, -10.4, 13.8], [6.6, -8, 13.4]], d: 3.4, blend: 1.4),
+    limb([[0, -10.2, 12], [0, -12.6, 9.2]], d: [3, 4.4], blend: 1),
+    cut(ball([3.9, -10.2, 11], d: [4.4, 4.4, 3.2], pair: true), blend: 0.8),
+    cut(ball([0, -11.6, 4.4], d: [9, 8, 5]), blend: 0.8),
+    ball([9.9, 1.5, 10], d: [2.4, 5, 6], pair: true, blend: 0.8),
+    raise(limb([[-11, 6, 6], [0, 12.4, 6.6], [11, 6, 6]], d: 3), by: -1.2, blend: 2),
+    ball([-5, 3, 19], d: 4, blend: 1),
+    ball([3, 6, 18.8], d: 5, blend: 1),
+    ball([6.4, -2, 17], d: 3, blend: 0.8),
+    raise(ball([0, 0, 20], d: [200, 200, 200]), by: 0.4, rough: 3)
+  ], blend: 2.4, detail: 0.4)
+}

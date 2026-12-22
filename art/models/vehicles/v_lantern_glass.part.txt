@@ -1,0 +1,11 @@
+partdown 2
+part "Lantern glass" {
+  material "PLA"
+  made by print
+  color "#d8a850"
+  // The glowing globe of the lantern. The origin is the middle of the lantern foot
+  body = sculpt([
+    ball([0, 0, 9.8], d: [10.5, 10.5, 13])
+  ], blend: 0.5, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

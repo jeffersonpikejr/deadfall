@@ -1,0 +1,11 @@
+partdown 2
+part "Bottle label" {
+  material "PLA"
+  made by print
+  color "#cfc3a0"
+  // A paper label round the bottle; same origin
+  label = sculpt([
+    limb([[-10, 0, 6.4], [-0.5, 0, 6.4]], d: [[1.2, 13.6, 13.6], [1.2, 13.6, 13.6]])
+  ], blend: 0.3, detail: 0.36)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Picket, broken" {
+  material "PLA"
+  made by print
+  color "#8a7460"
+  // Lies along X, foot at the origin, a snapped end at +X
+  picket = sculpt([
+    slab(polygon([[0, -5.4], [31, -5.2], [37, -3.2], [34, -1], [44, 1.2], [38, 2.6], [46, 5.2], [0, 5.4]], corner: 0.3), 5.4, on: xz, round: 1.4)
+  ], blend: 0.5, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

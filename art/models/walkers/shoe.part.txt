@@ -1,0 +1,16 @@
+partdown 2
+part "Scuffed shoe" {
+  material "PLA"
+  made by print
+  color "#6b5a4a"
+  // The origin is the knee; the ankle is at z -22 and the ground at z -28
+  shape = sculpt([
+    limb([[0, 1, -20], [0, 1, -24]], d: [7.6, 9]),
+    limb([[0, 3, -25], [0, -4, -25.2], [0, -9.4, -26]], d: [[9.4, 10.4, 7], [10.4, 9, 6.4], [10.6, 8.4, 5.2]]),
+    cut(slab(rect(60, 60), 10, on: xy, at: [0, 0, -33]), blend: 0.2),
+    raise(slab(rect(60, 60), 2, on: xy, at: [0, 0, -27.4]), by: 0.6, blend: 0.5),
+    raise(limb([[-6, -2, -24.6], [0, -4.4, -21.6], [6, -2, -24.6]], d: 1.4), by: -0.5, blend: 0.8),
+    raise(limb([[-3, -5, -22], [3, -5.6, -22]], d: 1), by: 0.6, blend: 0.6),
+    raise(limb([[-3, -7, -22.6], [3, -7.4, -22.6]], d: 1), by: 0.6, blend: 0.6)
+  ], blend: 2, detail: 0.33)
+}

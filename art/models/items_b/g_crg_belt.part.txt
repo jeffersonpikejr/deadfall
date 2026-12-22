@@ -1,0 +1,12 @@
+partdown 2
+part "Webbing belt" {
+  material "PLA"
+  made by print
+  color "#b8764a"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  belt = sculpt([
+    slab(rect(44, 7.4, corner: 2.5), 17, on: xy, round: 5, at: [0, 40, 7.8]),
+    slab(rect(5, 9, corner: 2), 4, on: xy, round: 2, turn: [0, 0, -16 deg], at: [10, 34.6, 15])
+  ], blend: 0.6, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Book pages" {
+  material "PLA"
+  made by print
+  color "#c0b695"
+  // The block of pages inside the cover, in the book's place
+  sketch page_plan on xy(0.6) { pages = rect(17.6, 24.4, center: [-0.2, 0]) }
+  pages = extrude(page_plan, 4.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

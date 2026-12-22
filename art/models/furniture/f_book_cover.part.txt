@@ -1,0 +1,12 @@
+partdown 2
+part "Book cover" {
+  material "PLA"
+  made by print
+  color "#8a4a44"
+  // A closed hardback lying flat: 20 by 26 mm, 6 thick; the spine is at -X; the origin is the middle underneath
+  sketch cover_plan on xz(-13) { cover = polygon([[-10, 0], [10, 0], [10, 1.2], [-8.6, 1.2], [-8.6, 4.8], [10, 4.8], [10, 6], [-10, 6]]) }
+  cover = extrude(cover_plan, 26)
+  sketch title_plan on xy(6) { title_bar = rect(11, 2.6, center: [0.6, 5]) + rect(7, 1.6, center: [0.6, 0.6]) }
+  title = cut(title_plan, depth: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

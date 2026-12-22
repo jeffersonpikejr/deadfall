@@ -1,0 +1,13 @@
+partdown 2
+part "Wind-up alarm radio" {
+  material "PLA"
+  made by print
+  color "#6fae96"
+  // Origin at the middle of the base
+  sketch plan on xz { outline = rect(86, 54, center: [0, 27], corner: 10) }
+  box = extrude(plan, 32, both: true)
+  soft = fillet(edges(box.start + box.end, box.sides), 4)
+  sketch feet_plan on xz { feet = rect(12, 6, center: [-28, -1]) + rect(12, 6, center: [28, -1]) }
+  feet = extrude(feet_plan, 22, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

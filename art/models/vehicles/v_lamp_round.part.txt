@@ -1,0 +1,12 @@
+partdown 2
+part "Round lamp" {
+  material "PLA"
+  made by print
+  color "#d8d2b8"
+  // Faces +X. The origin is the middle of its lens
+  lens = sculpt([
+    ball([-3, 0, 0], d: [7, 10.5, 10.5]),
+    slab(circle(d: 12.5), 5, on: yz, round: 1.5, at: [-4.6, 0, 0], blend: 0.3)
+  ], blend: 0.5, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

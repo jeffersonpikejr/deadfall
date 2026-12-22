@@ -1,0 +1,17 @@
+partdown 2
+part "Tarp poles" {
+  material "PLA"
+  made by print
+  color "#8a7456"
+  // Origin: floor, middle of the barrel. Four sapling stakes at the corners of the tarp
+  body = sculpt([
+    limb([[-52.4, 8, 0], [-51.6, 8, 60], [-51, 8, 113]], d: [6, 5.6, 5]),
+    limb([[-52.4, 64, 0], [-51.6, 64, 60], [-51, 64, 122]], d: [6, 5.6, 5]),
+    limb([[52.4, 8, 0], [51.6, 8, 60], [51, 8, 113]], d: [6, 5.6, 5]),
+    limb([[52.4, 64, 0], [51.6, 64, 60], [51, 64, 122]], d: [6, 5.6, 5]),
+    raise(ball([-52, 8, 40], d: [8, 8, 6]), by: 0.8, blend: 3),
+    raise(ball([52, 8, 62], d: [8, 8, 6]), by: 0.8, blend: 3),
+    raise(ball([-52, 64, 70], d: [8, 8, 6]), by: 0.8, blend: 3)
+  ], blend: 0.8, detail: 0.75)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

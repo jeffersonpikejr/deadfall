@@ -1,0 +1,15 @@
+partdown 2
+part "Belt of a waist pouch" {
+  material "PLA"
+  made by print
+  color "#5a5f68"
+  // Origin at the middle of the pouch's base
+  sketch plan on xy(20) {
+    belt = ellipse(104, 62, center: [0, 26]) - ellipse(95, 53, center: [0, 26])
+    outline = belt
+  }
+  belt = extrude(plan, 13)
+  sketch buckle_plan on xy(18) { buckle = rect(22, 9, center: [4, 55], corner: 2) }
+  buckle = extrude(buckle_plan, 17)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

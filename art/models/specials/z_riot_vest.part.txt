@@ -1,0 +1,20 @@
+partdown 2
+part "Armored vest" {
+  material "PLA"
+  made by print
+  color "#606668"
+  // A padded carrier with raised plates, worn over the shirt; the origin is the middle of the hips
+  vest = sculpt([
+    limb([[0, 0, 6], [0, 0.5, 16], [0, 1, 29], [0, 1.4, 36]], d: [[33, 24, 9], [32.5, 24, 12], [35, 26, 16], [25, 21, 9]]),
+    cut(ball([0, -1, 45], d: [17, 15, 17]), blend: 0.8),
+    cut(ball([21, 1, 30], d: [13, 24, 26], pair: true), blend: 1),
+    limb([[8.4, -7.6, 34], [9.4, 1, 41.4], [8.4, 9.4, 34]], d: [[7, 4, 4], [7, 4, 4], [7, 4, 4]], pair: true, blend: 1.2),
+    slab(polygon([[-10.5, 14], [10.5, 14], [11.5, 30], [7, 36], [-7, 36], [-11.5, 30]], corner: 2), 6, on: xz, round: 2.4, at: [0, 11.4, 0], blend: 0.6),
+    slab(polygon([[-10.5, 16], [10.5, 16], [11.5, 29], [7, 34], [-7, 34], [-11.5, 29]], corner: 2), 6, on: xz, round: 2.4, at: [0, -10.6, 0], blend: 0.6),
+    slab(rect(24, 6.5, corner: 1.4), 5, on: xz, round: 2, at: [0, 11, 8], blend: 0.5),
+    raise(limb([[-17, 3, 11], [-15, 9.6, 11], [0, 14, 11.6], [15, 9.6, 11], [17, 3, 11]], d: 1.6), by: -0.9, blend: 1),
+    raise(limb([[-12, 14, 21.6], [12, 14, 22.4]], d: 1.6), by: -0.9, blend: 1),
+    raise(limb([[3, 16, 32], [-2, 15, 27], [1, 16, 24]], d: 1.4), by: -1, blend: 0.8),
+    raise(ball([0, 0, 20], d: [200, 200, 200]), by: 0.35, rough: 4)
+  ], blend: 1.4, detail: 0.4)
+}

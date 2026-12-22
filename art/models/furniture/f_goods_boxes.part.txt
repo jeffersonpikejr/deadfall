@@ -1,0 +1,18 @@
+partdown 2
+part "Row of cartons" {
+  material "PLA"
+  made by print
+  color "#a85a3c"
+  // Four cartons side by side along X, 34 wide, 13 deep, 24 tall; one leans; the origin is the middle underneath
+  sketch box_plan on xy {
+    b1 = rect(7.6, 13, center: [-12.8, 0])
+    b2 = rect(7.6, 12.4, center: [-4.3, 0.6])
+    b3 = rect(7.6, 13, center: [4.3, -0.4])
+  }
+  boxes = extrude(box_plan, 24)
+  sketch lean_plan on xz(6.4) { b4 = rect(7.6, 24, center: [14.8, 12], turn: 5 deg) }
+  lean_box = extrude(lean_plan, 12.8, down: true)
+  sketch floor_plan on xy { all = rect(60, 40) }
+  flat_foot = cut(floor_plan, depth: 8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

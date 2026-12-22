@@ -1,0 +1,10 @@
+partdown 2
+part "White cross" {
+  material "PLA"
+  made by print
+  color "#f0ece2"
+  // Origin at the middle of the case's base
+  sketch plan on xz(15.5) { cross = rect(42, 15, center: [0, 30], corner: 1.5) + rect(15, 42, center: [0, 30], corner: 1.5) }
+  cross = extrude(plan, 4.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

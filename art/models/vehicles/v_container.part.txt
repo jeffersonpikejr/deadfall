@@ -1,0 +1,25 @@
+partdown 2
+part "Shipping container section" {
+  material "PLA"
+  made by print
+  color "#8a5a4a"
+  // One section, exactly 128 wide (X) and 112 deep; sections side by side join into a longer container. The corrugations repeat every 16
+  // Roof sheet, its ribs running front to back
+  sketch roof_plan on xz(-52) {
+    sheet = polygon([[-64, 20], [-64, 82], [-62, 82], [-59.4, 87], [-52.6, 87], [-50, 82], [-46, 82], [-43.4, 87], [-36.6, 87], [-34, 82], [-30, 82], [-27.4, 87], [-20.6, 87], [-18, 82], [-14, 82], [-11.4, 87], [-4.6, 87], [-2, 82], [2, 82], [4.6, 87], [11.4, 87], [14, 82], [18, 82], [20.6, 87], [27.4, 87], [30, 82], [34, 82], [36.6, 87], [43.4, 87], [46, 82], [50, 82], [52.6, 87], [59.4, 87], [62, 82], [64, 82], [64, 20]])
+  }
+  roof = extrude(roof_plan, 104)
+  sketch core_plan on xy(6) { core = rect(128, 93, center: [0, 0]) }
+  core = extrude(core_plan, 78)
+  // Top and bottom rails run right through
+  sketch rails_plan on yz(-64) {
+    top_front = rect(9, 10, center: [-51.5, 85], corner: 1)
+    top_back = rect(9, 10, center: [51.5, 85], corner: 1)
+    bottom_front = rect(10, 12, center: [-51, 6], corner: 1)
+  }
+  rails = extrude(rails_plan, 128)
+  // Forklift pockets
+  sketch pocket_plan on xz(56) { pockets = repeat(rect(17, 6), at: [[-24, 5], [24, 5]]) }
+  pockets = cut(pocket_plan, depth: 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

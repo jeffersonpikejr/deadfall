@@ -1,0 +1,16 @@
+partdown 2
+part "Broad leaf" {
+  material "PLA"
+  made by print
+  color "#5f8a50"
+  // Grows from the origin along +X in an arch, 48 mm long
+  blade = sculpt([
+    limb([[0, 0, 0], [12, 0, 7], [28, 0, 9.5], [48, 0, 2]], d: [[2.6, 2.6, 2.6], [4, 15, 2.6], [4, 17.5, 2.6], [2, 2.4, 1.6]]),
+    raise(limb([[5, 0, 5], [16, 0, 10], [28, 0, 11], [39, 0, 8]], d: 1.6), by: -1.2, blend: 1.4),
+    raise(limb([[12, 1, 9], [20, 7, 10]], d: 1), by: -0.6, blend: 1),
+    raise(limb([[12, -1, 9], [20, -7, 10]], d: 1), by: -0.6, blend: 1),
+    raise(limb([[24, 1, 10], [32, 7, 9]], d: 1), by: -0.6, blend: 1),
+    raise(limb([[24, -1, 10], [32, -7, 9]], d: 1), by: -0.6, blend: 1)
+  ], blend: 0.6, detail: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

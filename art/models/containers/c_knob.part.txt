@@ -1,0 +1,12 @@
+partdown 2
+part "Round knob" {
+  material "PLA"
+  made by print
+  color "#a08a50"
+  // Origin: on the door face. It sticks out toward -Y
+  body = sculpt([
+    limb([[0, 1, 0], [0, -3, 0]], d: 3.4),
+    ball([0, -5.5, 0], d: [8, 6, 8])
+  ], blend: 1.2, detail: 0.35)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

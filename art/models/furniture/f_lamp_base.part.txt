@@ -1,0 +1,10 @@
+partdown 2
+part "Table lamp base" {
+  material "PLA"
+  made by print
+  color "#8a9488"
+  // A ceramic gourd; the origin is the middle of its foot
+  sketch half on xz { profile = path([0, 0], line([7, 0]), line([7, 2]), spline([[9, 9], [6, 16], [2.4, 19]]), line([2.4, 24]), line([0, 24])) }
+  gourd = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

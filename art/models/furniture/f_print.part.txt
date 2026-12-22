@@ -1,0 +1,17 @@
+partdown 2
+part "Newsprint" {
+  material "PLA"
+  made by print
+  color "#6a665c"
+  // The headline, the picture and the columns of the newspaper; sits on it
+  sketch ink_plan on xy(3.2) {
+    headline = rect(25, 2.8, center: [2.4, 6.6])
+    picture = rect(10.5, 9, center: [-5, -2.4])
+    c1 = rect(11.5, 1.2, center: [9, 1.4])
+    c2 = rect(11.5, 1.2, center: [9, -1.4])
+    c3 = rect(11.5, 1.2, center: [9, -4.2])
+    c4 = rect(8, 1.2, center: [7.3, -7])
+  }
+  print = extrude(ink_plan, 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

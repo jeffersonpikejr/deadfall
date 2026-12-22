@@ -1,0 +1,10 @@
+partdown 2
+part "Pill bottle label" {
+  material "PLA"
+  made by print
+  color "#eeebe2"
+  // Origin at the middle of the base
+  sketch half on xz { half = polygon([[17, 10], [20, 10], [20, 38], [17, 38]]) }
+  label = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

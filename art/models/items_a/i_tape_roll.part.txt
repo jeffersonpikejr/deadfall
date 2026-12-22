@@ -1,0 +1,20 @@
+partdown 2
+part "Duct tape roll" {
+  material "PLA"
+  made by print
+  color "#aab0b6"
+  // Origin at the roll's middle; its axis runs along y
+  sketch plan on xz {
+    ring = circle(d: 74) - circle(d: 40)
+    tail = polygon([[10, 30], [36, 20], [50, 31], [45, 34], [47, 38], [42, 40]])
+    strip = polygon([[0, 37], [36, 37], [47, 33], [47, 29], [34, 32], [20, 24]])
+    outline = ring + strip + tail
+  }
+  roll = extrude(plan, 30, both: true)
+  sketch turns_plan on roll.front {
+    a = circle(d: 64) - circle(d: 60)
+    b = circle(d: 52) - circle(d: 49)
+  }
+  turns = cut(turns_plan, depth: 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

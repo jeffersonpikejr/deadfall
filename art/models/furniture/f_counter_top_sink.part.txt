@@ -1,0 +1,14 @@
+partdown 2
+part "Counter worktop with a sink hole" {
+  material "PLA"
+  made by print
+  color "#b0a890"
+  // The same worktop with an opening for the basin
+  sketch side_plan on yz(-64) { side = polygon([[-40, 84], [38, 84], [38, 98], [33, 98], [33, 90], [-40, 90]]) }
+  slab_body = extrude(side_plan, 128)
+  nose = fillet(edges(near: [0, -40, 90]), 2)
+  rail_edge = fillet(edges(near: [0, 33, 98]), 1)
+  sketch hole_plan on xy(95) { hole_shape = rect(56, 44, center: [-19, -5], corner: 8) }
+  opening = cut(hole_plan, depth: 14)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "Pillow" {
+  material "PLA"
+  made by print
+  color "#b0aa96"
+  // Origin: middle of its underside
+  body = sculpt([
+    slab(rect(25, 38, corner: 7), 10, on: xy, round: 9, at: [0, 0, 5]),
+    raise(ball([1, 2, 11], d: [16, 22, 10]), by: -2.6, blend: 7),
+    raise(limb([[-12, -18, 6], [-5, -9, 10]], d: 2.4), by: -1, blend: 2.4),
+    raise(limb([[-12, 18, 6], [-5, 9, 10]], d: 2.4), by: -1, blend: 2.4),
+    raise(limb([[12, -18, 6], [5, -9, 10]], d: 2.4), by: -1, blend: 2.4),
+    raise(limb([[12, 18, 6], [5, 9, 10]], d: 2.4), by: -1, blend: 2.4),
+    raise(ball([0, 0, 5], d: [60, 60, 40]), by: 0.7, rough: 7)
+  ], blend: 2, detail: 0.65)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

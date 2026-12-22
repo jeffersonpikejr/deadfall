@@ -1,0 +1,18 @@
+partdown 2
+part "Alarm string" {
+  material "PLA"
+  made by print
+  color "#b8ac8c"
+  // Origin: floor, midway between the stakes. A sagging cord with short drops for five tins
+  body = sculpt([
+    limb([[-52, 0, 47], [-36, 0, 42.31], [-18, 0, 39.08], [0, 0, 38], [18, 0, 39.08], [36, 0, 42.31], [52, 0, 47]], d: 2.8),
+    limb([[-36, 0, 42.31], [-37, -1, 34.31]], d: 2.4),
+    limb([[-18, 0, 39.08], [-17, -1, 31.08]], d: 2.4),
+    limb([[0, 0, 38], [-0.6, -1, 30]], d: 2.4),
+    limb([[18, 0, 39.08], [18.8, -1, 31.08]], d: 2.4),
+    limb([[36, 0, 42.31], [35, -1, 34.31]], d: 2.4),
+    slab(circle(d: 11), 4, on: xy, round: 1.2, at: [-52, 0, 47]),
+    slab(circle(d: 11), 4, on: xy, round: 1.2, at: [52, 0, 47])
+  ], blend: 0.6, detail: 0.55)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

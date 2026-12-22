@@ -1,0 +1,12 @@
+partdown 2
+part "Tin label" {
+  material "PLA"
+  made by print
+  color "#a85a40"
+  // Origin: middle of the tin bottom. A paper sleeve round the tin
+  body = sculpt([
+    slab(circle(d: 20.6), 15, on: xy, round: 0.8, at: [0, 0, 12.6]),
+    cut(slab(circle(d: 17), 40, on: xy, at: [0, 0, 12]), blend: 0.2)
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Cracked face shield" {
+  material "PLA"
+  made by print
+  color "#7c93a0"
+  // A curved clear shield with one lower corner broken away; origin at the neck
+  visor = sculpt([
+    group([
+    ball([0, -0.4, 13], d: [29, 34, 27]),
+    cut(ball([0, -0.4, 13], d: [26, 31, 24]), blend: 0.1),
+    keep(slab(polygon([[-30, 17.6], [-12, 18.4], [-3.4, 16], [-3.4, 12], [-7, 5], [-12, 2], [-30, 1]]), 60, on: yz), blend: 0.3)
+  ], blend: 0.3),
+    cut(slab(polygon([[-20, -4], [-4, -4], [-5, 4], [-7.4, 3.4], [-7, 8], [-10.6, 7], [-11, 10.4], [-20, 11]]), 40, on: xz, at: [0, -18, 0]), blend: 0.1)
+  ], blend: 0.2, detail: 0.35)
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "String of bulbs" {
+  material "PLA"
+  made by print
+  color "#d8a850"
+  // Small bulbs along the hatch. The origin is the middle of the row
+  sketch bulbs_plan on xy { bulbs = repeat(circle(d: 3.6), at: row(from: [-28, 0], to: [28, 0], count: 7)) }
+  bulbs = extrude(bulbs_plan, 3.6, both: true)
+  wire = tube(along: [[-31, 0, 0], [31, 0, 0]], d: 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

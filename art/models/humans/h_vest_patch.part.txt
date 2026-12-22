@@ -1,0 +1,14 @@
+partdown 2
+part "Cloth name patches" {
+  material "PLA"
+  made by print
+  color "#c9ccc8"
+  // The origin is the middle of the hips; the neck is at z 41
+  solid = sculpt([
+    limb([[0, 0, -1], [0, 0.2, 12], [0, 0.8, 27], [0, 1.6, 36.4]], d: [[31.8, 23.4, 13.4], [30.8, 22.8, 12], [37.8, 26.4, 16], [29.4, 20.8, 13.4]]),
+    limb([[8, 2.2, 37.2], [18.4, 1, 34.4]], d: [14.8, 16.8], pair: true, blend: 3),
+    ball([0, 6.4, 29.6], d: [33.4, 18.8, 24.4], blend: 4),
+    ball([6, -6, 29], d: [18.4, 14.8, 17.4], pair: true, blend: 4),
+    keep(group([slab(rect(17, 5.4, corner: 0.6), 40, on: xz, at: [0, 24, 30.6]), slab(rect(6.4, 2.6, corner: 0.4), 40, on: xz, at: [7.6, -24, 34.6])]), blend: 0.2)
+  ], blend: 4, detail: 0.36)
+}

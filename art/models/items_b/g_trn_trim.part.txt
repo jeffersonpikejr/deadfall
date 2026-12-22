@@ -1,0 +1,13 @@
+partdown 2
+part "Turnout coat collar, cuffs and pocket flaps" {
+  material "PLA"
+  made by print
+  color "#6a5a48"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  trim = sculpt([
+    limb([[-9, 22, 18.5], [-15, 31, 18], [-11, 42, 15], [0, 45, 14], [11, 42, 15], [15, 31, 18], [9, 22, 18.5]], d: [[8, 8, 6], [11, 11, 9], [11, 10, 12], [11, 8, 13], [11, 10, 12], [11, 11, 9], [8, 8, 6]]),
+    slab(rect(17.5, 6.5, corner: 2.5), 15, on: xy, round: 5, turn: [0, 0, 5 deg], at: [-42, -35, 8]),
+    slab(rect(17.5, 6.5, corner: 2.5), 15, on: xy, round: 5, turn: [0, 0, 4 deg], at: [49, -31, 8])
+  ], blend: 1, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

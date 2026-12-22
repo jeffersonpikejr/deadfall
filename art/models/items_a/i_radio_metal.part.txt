@@ -1,0 +1,16 @@
+partdown 2
+part "Antenna, winder and carry bar of an alarm radio" {
+  material "PLA"
+  made by print
+  color "#c3c8cc"
+  // Origin at the middle of the radio's base
+  antenna = tube(along: [[34, 8, 48], [48, 8, 98]], d: 4.4)
+  tip = sculpt([ball([48.4, 8, 99], d: 8.5)], blend: 0.5, detail: 0.6)
+  sketch key_plan on xz(-2) {
+    stem = rect(16, 6, center: [-48, 27])
+    wing = circle(d: 15, center: [-57, 35]) + circle(d: 15, center: [-57, 19]) - circle(d: 6, center: [-57, 35]) - circle(d: 6, center: [-57, 19])
+    outline = stem + wing
+  }
+  key = extrude(key_plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

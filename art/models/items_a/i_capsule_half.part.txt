@@ -1,0 +1,10 @@
+partdown 2
+part "Half of a pill capsule" {
+  material "PLA"
+  made by print
+  color "#c8383a"
+  // Origin at the capsule's middle; this half points along +x
+  sketch half on xy { half = path([0, 0], line([8, 0]), arc([1, 7], center: [1, 0], way: ccw), line([0, 7])) }
+  half_shell = revolve(half, axis: x)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

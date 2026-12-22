@@ -1,0 +1,10 @@
+partdown 2
+part "Ember eyes" {
+  material "PLA"
+  made by print
+  color "#e07a30"
+  // Deep in the sockets; the origin is the base of the neck
+  eyes = sculpt([
+    ball([5.4, -14.2, 13.6], d: [5, 4.6, 3.4], turn: [0, -14 deg, 14 deg], pair: true)
+  ], blend: 0.2, detail: 0.3)
+}

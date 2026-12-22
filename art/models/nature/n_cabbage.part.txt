@@ -1,0 +1,29 @@
+partdown 2
+part "Cabbage" {
+  material "PLA"
+  made by print
+  color "#8fa070"
+  // A head with loose outer leaves; The ground is z 0
+  cabbage = sculpt([
+    ball([0, 0, 9], d: [21, 21, 18]),
+    group([ball([0, 0, 0], d: [17, 17, 2.6]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [-4 deg, -4 deg, 8 deg], at: [14.4, 2, 4.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [17, 17, 2.6]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [1 deg, -4 deg, 67 deg], at: [5.8, 13.3, 4.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [17, 17, 2.6]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [-2 deg, -4 deg, 128 deg], at: [-8.9, 11.5, 4.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [17, 17, 2.6]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [-2 deg, -4 deg, 182 deg], at: [-14.5, -0.6, 4.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [17, 17, 2.6]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [7 deg, -4 deg, 241 deg], at: [-6.9, -12.7, 4.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [17, 17, 2.6]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [5 deg, -4 deg, 306 deg], at: [8.5, -11.8, 4.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [14, 15, 2.4]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [-1 deg, -38 deg, 36 deg], at: [8.1, 5.9, 9.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [14, 15, 2.4]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [5 deg, -38 deg, 91 deg], at: [-0.1, 10, 9.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [14, 15, 2.4]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [1 deg, -38 deg, 158 deg], at: [-9.3, 3.8, 9.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [14, 15, 2.4]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [-1 deg, -38 deg, 215 deg], at: [-8.2, -5.7, 9.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [14, 15, 2.4]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [0 deg, -38 deg, 272 deg], at: [0.4, -10, 9.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [14, 15, 2.4]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [-7 deg, -38 deg, 339 deg], at: [9.4, -3.5, 9.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [9, 11, 2.2]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [1 deg, -24 deg, 62 deg], at: [2.6, 4.9, 15.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [9, 11, 2.2]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [4 deg, -24 deg, 121 deg], at: [-2.9, 4.7, 15.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [9, 11, 2.2]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [3 deg, -24 deg, 189 deg], at: [-5.4, -0.9, 15.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [9, 11, 2.2]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [-6 deg, -24 deg, 250 deg], at: [-1.8, -5.2, 15.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [9, 11, 2.2]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [-4 deg, -24 deg, 311 deg], at: [3.6, -4.2, 15.5], blend: 0.3),
+    group([ball([0, 0, 0], d: [9, 11, 2.2]), limb([[-7, 0, 0.8], [7, 0, 0.8]], d: [2, 1], blend: 0.5), raise(ball([0, 0, 0], d: [30, 30, 12]), by: 0.8, rough: 2.6)], turn: [8 deg, -24 deg, 360 deg], at: [5.5, 0, 15.5], blend: 0.3)
+  ], blend: 0.8, detail: 0.42)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

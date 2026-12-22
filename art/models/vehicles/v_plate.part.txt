@@ -1,0 +1,12 @@
+partdown 2
+part "License plate" {
+  material "PLA"
+  made by print
+  color "#cfc9ac"
+  // Faces +X. The origin is the middle of its back
+  sketch sheet_plan on yz { sheet = rect(25, 11, corner: 1.6) }
+  sheet = extrude(sheet_plan, 1.4)
+  sketch letters_plan on yz(1.4) { letters = text("CED 417", height: 5, font: bold, at: [0, -2.5], align: center) }
+  letters = extrude(letters_plan, 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

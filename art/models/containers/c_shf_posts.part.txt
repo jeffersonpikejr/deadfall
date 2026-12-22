@@ -1,0 +1,42 @@
+partdown 2
+part "Shelving posts" {
+  material "PLA"
+  made by print
+  color "#7c848a"
+  // Origin: floor, middle. Four slotted angle posts with a cross brace behind
+  body = sculpt([
+    slab(rect(7, 2.6), 128, on: xy, round: 0.6, at: [-52, -20.5, 64]),
+    slab(rect(7, 2.6), 128, on: xy, round: 0.6, at: [-52, 20.5, 64]),
+    slab(rect(7, 2.6), 128, on: xy, round: 0.6, at: [52, -20.5, 64]),
+    slab(rect(7, 2.6), 128, on: xy, round: 0.6, at: [52, 20.5, 64]),
+    slab(rect(2.6, 7), 128, on: xy, round: 0.6, at: [-54.6, -18.2, 64]),
+    slab(rect(2.6, 7), 128, on: xy, round: 0.6, at: [-54.6, 18.2, 64]),
+    slab(rect(2.6, 7), 128, on: xy, round: 0.6, at: [54.6, -18.2, 64]),
+    slab(rect(2.6, 7), 128, on: xy, round: 0.6, at: [54.6, 18.2, 64]),
+    limb([[-53, 21, 16], [53, 21, 108]], d: 3),
+    limb([[53, 21, 16], [-53, 21, 108]], d: 3),
+    slab(rect(11, 11, corner: 1), 2.4, on: xy, round: 0.6, at: [-53, -18, 1.2]),
+    slab(rect(11, 11, corner: 1), 2.4, on: xy, round: 0.6, at: [-53, 18, 1.2]),
+    slab(rect(11, 11, corner: 1), 2.4, on: xy, round: 0.6, at: [53, -18, 1.2]),
+    slab(rect(11, 11, corner: 1), 2.4, on: xy, round: 0.6, at: [53, 18, 1.2]),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [-52, -21, 24]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [-52, -21, 36]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [-52, -21, 48]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [-52, -21, 60]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [-52, -21, 72]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [-52, -21, 84]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [-52, -21, 96]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [-52, -21, 108]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [-52, -21, 120]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [52, -21, 24]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [52, -21, 36]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [52, -21, 48]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [52, -21, 60]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [52, -21, 72]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [52, -21, 84]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [52, -21, 96]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [52, -21, 108]), blend: 0.3),
+    cut(slab(circle(d: 3.4), 8, on: xz, at: [52, -21, 120]), blend: 0.3)
+  ], blend: 0.8, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

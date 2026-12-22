@@ -1,0 +1,10 @@
+partdown 2
+part "Flashlight lens" {
+  material "PLA"
+  made by print
+  color "#fff0b0"
+  // Origin at the flashlight's middle, lens toward +x
+  sketch half on xy { half = path([40, 0], line([46, 0]), arc([42, 14.5], radius: 30, way: ccw), line([40, 14.5])) }
+  lens = revolve(half, axis: x)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

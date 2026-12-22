@@ -6,9 +6,10 @@ Read [README.md](README.md) for the player-facing feature list and controls, and
 
 ## Layout
 
-- `index.html` — the whole game: CSS, markup, and one `<script>` of about 5,900 lines. Zero dependencies, no build step.
+- `index.html` — the whole game: CSS, markup, and one main `<script>` of about 6,100 lines. Zero dependencies, no build step.
+- `art/` — the 3D models behind the sprites, and the tools that bake them (see [art/README.md](art/README.md)). The game never loads anything from it: `art/embed.mjs` writes the baked sheets into `index.html` between the `ART` markers. Those are a few very long lines, so search the file with `grep -n … | cut -c1-200`, and never edit between the markers by hand.
 - `README.md`, `ROADMAP.md`, `LICENSE` (MIT), `.gitignore`.
-- There is no test suite, no package.json and no version constant in the code.
+- There is no test suite, no root package.json (`art/` has a one-line one) and no version constant in the code.
 
 ## Map of `index.html`
 
@@ -20,7 +21,7 @@ Search for these `/* ===== NAME` banners (and `/* ---------- name` sub-banners):
 - `WORLD STATE`, then `WORLD GENERATION` (`genMap`: roads, districts, blocks, buildings, landmarks, connectivity).
 - `ENTITIES & SYSTEMS`: player, inventory, crafting, barricades/safehouse, combat, damage, zombie AI, flow field, director/spawning, time and weather.
 - `STORY` (`buildStory`, progress, fixtures, hints) · `THE LIVING TOWN` (`genTown`, modifiers, marauders, survivors, Peddler, events).
-- `RENDERING` (cached tile chunks, ray-cast line of sight, sprites, camera, `frame`).
+- `BAKED ART` (`loadArt`, `blit`, `tex`: sprites by name and frame, from the embedded sheets; each returns false when a sprite is missing, and the caller then draws in code) · `RENDERING` (cached tile chunks, ray-cast line of sight, sprites, camera, `frame`).
 - `UI` (HUD, bag, perk draft, pause) · `MINIMAP` · `INPUT` (keyboard, mouse, touch, gamepad) · `MAIN LOOP` · `SAVE / LOAD` · `FLOW` (boot, menu).
 
 ## Run and test
@@ -37,7 +38,7 @@ Search for these `/* ===== NAME` banners (and `/* ---------- name` sub-banners):
 - **RNG.** `mulberry32(seed)` is the deterministic PRNG. `curRng` is swapped to a seeded stream during `genMap`, `buildStory`, `genTown` and `spawnInitialZombies`, then reset to `Math.random` for gameplay. Order of draws is part of the seed: adding a draw to an existing seeded stream changes every existing town. New world features go on their own stream (as `genTown` does with `SEED^0x5EEDF00D`) and run after the existing generators. Art variation uses a stateless hash, never the seeded stream. Weather and event timers are live `Math.random`.
 - **Input.** Desktop vs touch is auto-detected and switches live (`setInputMode`). Touch events set a timestamp that suppresses synthetic mouse events. Keys are read from a `keys` map (lowercased `e.key`). Gamepad is polled each frame and also drives menus. Any new action needs all three: a key, a touch button and a gamepad binding, plus a README controls row.
 - **Audio.** Web Audio synth only (`tone`, noise buffer, rain/wind beds). `audio()` must be called from a user gesture. Master gain is `META.set.vol`. No audio files.
-- **Rendering.** The world is painted into cached tile chunks; keep per-frame work cheap and cap growing arrays (decals are capped). Zoom steps in 1/16 to stay pixel-aligned.
+- **Rendering.** To change a sprite, change its model or scene in `art/`, bake, and embed; keep the code-drawn fallback. Tile art may spill at most one tile, since a chunk patch repaints one ring. The world is painted into cached tile chunks; keep per-frame work cheap and cap growing arrays (decals are capped). Zoom steps in 1/16 to stay pixel-aligned.
 - **Naming.** Short camelCase globals, tile ids as uppercase consts (`WA`, `DR`, `FX`), data tables as uppercase objects keyed by id. Everything lives in one script scope; add new code under the matching banner, or a new `/* ===== NAME` banner for a new system.
 
 ## Working rules

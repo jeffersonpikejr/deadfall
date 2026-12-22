@@ -1,0 +1,12 @@
+partdown 2
+part "Loose straps" {
+  material "PLA"
+  made by print
+  color "#5a5c5a"
+  // Origin: floor, middle. Undone webbing trailing off both ends of the crate
+  body = sculpt([
+    limb([[-45, -6, 51], [-49, -7, 38], [-49, -8, 14], [-53, -12, 2], [-60, -22, 1.6], [-58, -36, 1.6]], d: [[2.6, 7, 3], [2.6, 7, 3], [2.6, 7, 3], [5, 7, 2.6], [7, 6, 2.6], [7, 6, 2.6]]),
+    limb([[45, -8, 51], [49, -9, 36], [49, -10, 12], [54, -15, 2], [62, -20, 1.6], [66, -32, 1.6]], d: [[2.6, 7, 3], [2.6, 7, 3], [2.6, 7, 3], [5, 7, 2.6], [7, 6, 2.6], [7, 6, 2.6]])
+  ], blend: 0.8, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

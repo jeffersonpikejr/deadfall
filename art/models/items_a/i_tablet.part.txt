@@ -1,0 +1,12 @@
+partdown 2
+part "Round tablet" {
+  material "PLA"
+  made by print
+  color "#f0ede4"
+  // Origin at the middle of the base
+  tablet = sculpt([
+    slab(circle(d: 17), 8, on: xy, round: 4, at: [0, 0, 4]),
+    raise(limb([[-9, 0, 8], [9, 0, 8]], d: 2.5), by: -1.8, blend: 1)
+  ], blend: 0.5, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

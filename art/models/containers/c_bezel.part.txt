@@ -1,0 +1,12 @@
+partdown 2
+part "Lamp bezel" {
+  material "PLA"
+  made by print
+  color "#8a8a86"
+  // Origin: center of its base. Goes round the lens
+  body = sculpt([
+    slab(circle(d: 18), 4, on: xy, round: 1.5, at: [0, 0, 1.6]),
+    cut(slab(circle(d: 11.6), 20, on: xy, at: [0, 0, 4]))
+  ], blend: 0.8, detail: 0.35)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

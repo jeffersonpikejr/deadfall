@@ -1,0 +1,15 @@
+partdown 2
+part "Cargo straps" {
+  material "PLA"
+  made by print
+  color "#5a5c5a"
+  // Origin: floor, middle. Webbing drawn tight round the closed crate
+  body = sculpt([
+    slab(rect(7, 71, corner: 2), 62, on: xy, round: 1.5, at: [-24, 0, 31]),
+    slab(rect(7, 71, corner: 2), 62, on: xy, round: 1.5, at: [24, 0, 31]),
+    slab(rect(95, 7, corner: 2), 62, on: xy, round: 1.5, at: [0, 2, 31]),
+    cut(slab(rect(7.6, 67.6), 59.6, on: xy, at: [0, 0, 29]), blend: 0.2),
+    cut(slab(rect(91.6, 67.8, corner: 4), 59.4, on: xy, round: 3, at: [0, 0, 28.6]), blend: 0.2)
+  ], blend: 0.4, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

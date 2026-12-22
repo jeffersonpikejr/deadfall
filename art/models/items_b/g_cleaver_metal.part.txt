@@ -1,0 +1,10 @@
+partdown 2
+part "Kitchen cleaver rivets and ferrule" {
+  material "PLA"
+  made by print
+  color "#dcc48c"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch plan on xy(-9) { rivets = repeat(circle(d: 6), at: [[-13, 0], [3, 0.4], [19, 0]]) }
+  rivets = extrude(plan, 18)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Screwdriver shank" {
+  material "PLA"
+  made by print
+  color "#a0a2a0"
+  // Origin: the screwdriver grip origin
+  body = sculpt([
+    limb([[-2, 0, 3.4], [16, 0, 3.2]], d: 2.8)
+  ], blend: 0.8, detail: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

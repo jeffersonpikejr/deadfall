@@ -1,0 +1,16 @@
+partdown 2
+part "Torn snack pouch" {
+  material "PLA"
+  made by print
+  color "#cdb58a"
+  // Origin at the middle of the pouch's foot
+  pouch = sculpt([
+    slab(polygon([[-29, 0], [29, 0], [30, 44], [22, 40], [14, 47], [6, 41], [-4, 46], [-12, 39], [-20, 45], [-30, 40]], corner: 1), 4, on: xz, round: 2, at: [0, -9, 0]),
+    slab(polygon([[-29, 0], [29, 0], [31, 62], [20, 58], [12, 66], [2, 59], [-8, 65], [-16, 58], [-31, 63]], corner: 1), 4, on: xz, round: 2, at: [0, 7, 0]),
+    slab(rect(60, 34, corner: 6), 24, on: xz, round: 14, at: [0, -1, 17]),
+    slab(rect(5, 42, corner: 1), 18, on: xz, round: 3, at: [28, -1, 21], pair: true),
+    raise(limb([[-20, -12, 34], [-12, -13, 18]], d: 4), by: -2.5, blend: 5),
+    raise(limb([[18, -12, 36], [22, -13, 12]], d: 4), by: -2.5, blend: 5)
+  ], blend: 3, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

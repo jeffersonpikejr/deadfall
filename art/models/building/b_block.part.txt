@@ -1,0 +1,13 @@
+partdown 2
+part "Concrete block" {
+  material "PLA"
+  made by print
+  color "#8f9296"
+  // Origin at the middle of its underside
+  body = sculpt([
+    slab(rect(61, 29.5, corner: 1.5), 10, on: xy, round: 2.4, at: [0, 0, 5]),
+    cut(ball([-30, -14, 10], d: [9, 7, 5]), blend: 1),
+    raise(ball([0, 0, 5], d: [120, 80, 30]), by: 0.5, rough: 2.6)
+  ], blend: 1, detail: 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Snug sleeve, forearm" {
+  material "PLA"
+  made by print
+  color "#8b97a5"
+  // The origin is the elbow; the wrist is at z -16, the palm at z -20. The left arm: its outside is +x
+  solid = sculpt([
+    limb([[0, 0, 0], [0.6, 0.1, -6], [0, 0, -14.4]], d: [9, 9.2, 7]),
+    limb([[0, 0, -13.2], [0, 0, -15.4]], d: [[7.8, 7.8, 1.6], [7.8, 7.8, 1.6]], blend: 0.4),
+    raise(limb([[-4, -3, -1], [0, -4.8, -3.4], [4, -3, -2]], d: 1.5), by: -0.7, blend: 1.1),
+    raise(limb([[-4, -2, -7], [0, -4.4, -9], [4, -2, -8]], d: 1.4), by: -0.6, blend: 1.1),
+    raise(ball([0, 0, -8], d: [26, 26, 40]), by: 0.3, rough: 3)
+  ], blend: 2, detail: 0.36)
+}

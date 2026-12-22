@@ -1,0 +1,18 @@
+partdown 2
+part "Spilled soil" {
+  material "PLA"
+  made by print
+  color "#6a5442"
+  // A fan of loose earth that runs from the origin along +X
+  heap = sculpt([
+    ball([8, 0, 0], d: [34, 30, 18]),
+    ball([24, 4, 0], d: [34, 28, 10]),
+    ball([22, -10, 0], d: [26, 18, 8]),
+    ball([44, 10, 0], d: [9, 8, 5]), ball([42, -6, 0], d: [12, 9, 5]), ball([33, 20, 0], d: [7, 6, 4]),
+    ball([52, 1, 0], d: [5, 5, 3.6]), ball([30, -22, 0], d: [6, 7, 4]), ball([12, 19, 0], d: [7, 6, 4]),
+    raise(ball([20, 0, 0], d: [90, 70, 50]), by: 1.5, rough: 3.4)
+  ], blend: 3, detail: 0.6)
+  sketch floor_plan on xy { all = rect(200, 200) }
+  flat_foot = cut(floor_plan, depth: 20)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

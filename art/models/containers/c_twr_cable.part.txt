@@ -1,0 +1,12 @@
+partdown 2
+part "Feeder cables" {
+  material "PLA"
+  made by print
+  color "#5c5e60"
+  // Origin: middle of the four tiles, floor. From the box up the back left leg to the head
+  body = sculpt([
+    limb([[-34, -6, 44], [-44, 10, 58], [-58, 40, 64], [-66, 62, 78]], d: 5),
+    limb([[-66, 62, 78], [-46, 46, 120], [-22, 20, 178]], d: 4.6)
+  ], blend: 0.8, detail: 1.1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

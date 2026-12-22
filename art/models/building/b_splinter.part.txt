@@ -1,0 +1,14 @@
+partdown 2
+part "Splintered door" {
+  material "PLA"
+  made by print
+  color "#8a6a44"
+  // What is left of a smashed door, lying on the floor
+  bits = sculpt([
+    slab(polygon([[-46, -8], [-10, -14], [6, -4], [-12, 6], [-40, 8]]), 7, on: xy, round: 2, at: [0, 10, 5], turn: [4 deg, -3 deg, 14 deg]),
+    slab(polygon([[-24, -7], [22, -9], [36, 0], [18, 7], [-20, 5]]), 7, on: xy, round: 2, at: [16, -16, 5], turn: [0, 5 deg, -22 deg]),
+    slab(polygon([[-10, -3], [14, -4], [22, 1], [-6, 4]]), 5, on: xy, round: 2, at: [34, 22, 3], turn: [0, 0, 62 deg]),
+    slab(polygon([[-8, -3], [12, -3], [17, 1], [-6, 3]]), 5, on: xy, round: 2, at: [-34, -24, 3], turn: [0, 0, -40 deg])
+  ], blend: 0.6, detail: 1.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

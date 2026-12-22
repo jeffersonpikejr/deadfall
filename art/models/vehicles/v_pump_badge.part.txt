@@ -1,0 +1,10 @@
+partdown 2
+part "Pump badge" {
+  material "PLA"
+  made by print
+  color "#a8574a"
+  // A flame-shaped drop on the enamel panel. Same origin as v_pump_body
+  sketch badge_plan on xz(10) { drop = path([0, 49], spline([[6, 40], [6.5, 34], [0, 30], [-6.5, 34], [-6, 40], [0, 49]])) }
+  badge = extrude(badge_plan, 1.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

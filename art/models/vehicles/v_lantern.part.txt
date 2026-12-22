@@ -1,0 +1,15 @@
+partdown 2
+part "Storm lantern" {
+  material "PLA"
+  made by print
+  color "#7a7a78"
+  // The frame of a lantern. The origin is the middle of its foot
+  sketch foot_plan on xy { foot = circle(d: 11) }
+  foot = extrude(foot_plan, 4)
+  sketch cap_plan on xy(15) { cap = circle(d: 9) }
+  cap = extrude(cap_plan, 3.4)
+  side_a = tube(along: [[-5.6, 0, 2], [-6.6, 0, 10], [-4, 0, 18]], d: 1.8, bend: 3)
+  side_b = tube(along: [[5.6, 0, 2], [6.6, 0, 10], [4, 0, 18]], d: 1.8, bend: 3)
+  handle = tube(along: [[-5, 0, 17], [-4, 0, 24], [4, 0, 24], [5, 0, 17]], d: 1.8, bend: 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

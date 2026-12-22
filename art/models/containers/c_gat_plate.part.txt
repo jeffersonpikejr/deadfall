@@ -1,0 +1,13 @@
+partdown 2
+part "Gate leaf plate" {
+  material "PLA"
+  made by print
+  color "#b09a40"
+  // Origin: the leaf origin. A pressed steel plate for the hazard stripes, 
+  body = sculpt([
+    slab(rect(50, 50, corner: 1), 5, on: xz, round: 1, at: [27.75, 0, 44]),
+    raise(slab(rect(42, 4, corner: 1), 4, on: xz, at: [27.75, -2.5, 34]), by: -0.9, blend: 1.2),
+    raise(slab(rect(42, 4, corner: 1), 4, on: xz, at: [27.75, -2.5, 53]), by: -0.9, blend: 1.2)
+  ], blend: 0.6, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

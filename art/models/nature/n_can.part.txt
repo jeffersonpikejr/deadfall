@@ -1,0 +1,13 @@
+partdown 2
+part "Crushed can" {
+  material "PLA"
+  made by print
+  color "#b04a40"
+  // A drinks can lying along X, stamped flat in the middle; origin on the ground
+  can = sculpt([
+    limb([[-13, 0, 6.6], [-4, 1.4, 5], [5, -1, 5], [14, 1, 6.4]], d: [[3, 14, 13], [3, 17, 8], [3, 16, 8], [3, 14, 12.4]]),
+    raise(limb([[-5, -8, 9], [-2, 1, 9], [-6, 9, 9]], d: 3), by: -1.5, blend: 1.4),
+    raise(limb([[5, -8, 9], [2, 0, 9], [6, 9, 9]], d: 3), by: -1.5, blend: 1.4)
+  ], blend: 1, detail: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

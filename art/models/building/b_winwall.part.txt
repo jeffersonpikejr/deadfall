@@ -1,0 +1,10 @@
+partdown 2
+part "Wall below a window" {
+  material "PLA"
+  made by print
+  color "#8c8676"
+  // The low wall that a window stands on
+  sketch plan on xy { base = rect(112, 40) }
+  base = extrude(plan, 33)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

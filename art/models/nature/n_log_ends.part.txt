@@ -1,0 +1,13 @@
+partdown 2
+part "Log cut faces" {
+  material "PLA"
+  made by print
+  color "#c0a278"
+  // Pale sawn ends with rings; same origin as the log
+  ends = sculpt([
+    slab(circle(d: 14.6), 3, on: yz, round: 0.6, at: [-24.6, 0, 8.4]),
+    slab(circle(d: 13.6), 3, on: yz, round: 0.6, at: [25.6, 0, 8.2]),
+    slab(circle(d: 4.4), 3, on: xz, round: 0.6, at: [12.6, 15.6, 14.3], turn: [10 deg, 0, -14 deg])
+  ], blend: 0.3, detail: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

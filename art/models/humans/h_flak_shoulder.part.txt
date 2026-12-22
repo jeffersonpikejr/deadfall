@@ -1,0 +1,16 @@
+partdown 2
+part "Armor shoulder guard" {
+  material "PLA"
+  made by print
+  color "#7a7a58"
+  // The origin is the middle of the hips; the neck is at z 41. The left shoulder
+  solid = sculpt([
+    limb([[12.6, 1, 39.6], [22, 0.8, 37.2]], d: [[12, 19, 9], [14.4, 18, 12]]),
+    cut(ball([19, 1, 27.6], d: [32, 34, 16]), blend: 0.6),
+    raise(slab(rect(1, 60), 60, on: xz, at: [17.6, 0, 40]), by: -0.9, blend: 0.8),
+    raise(slab(rect(1, 60), 60, on: xz, at: [22.8, 0, 40]), by: -0.9, blend: 0.8),
+    limb([[12, -7.4, 39], [12, 0, 45], [12, 8.8, 40]], d: [[3.4, 2.6, 2]], blend: 0.4),
+    ball([12, -3.6, 45], d: [4.4, 3, 1.8], blend: 0.3),
+    raise(ball([20, 0, 36], d: [40, 40, 40]), by: 0.3, rough: 3)
+  ], blend: 2, detail: 0.36)
+}

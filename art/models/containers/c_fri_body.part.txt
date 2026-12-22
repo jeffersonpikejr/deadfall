@@ -1,0 +1,24 @@
+partdown 2
+part "Fridge body" {
+  material "PLA"
+  made by print
+  color "#a8b4a8"
+  // Origin: floor, middle. Open front toward -Y, with a freezer above
+  body = sculpt([
+    slab(rect(68, 56, corner: 9), 154, on: xy, round: 7, at: [0, 2, 86]),
+    slab(rect(60, 44, corner: 3), 12, on: xy, round: 1, at: [0, 4, 6]),
+    cut(slab(rect(57, 100, corner: 4), 60, on: xz, round: 2, at: [0, -20, 65])),
+    cut(slab(rect(57, 28, corner: 4), 60, on: xz, round: 2, at: [0, -20, 140])),
+    slab(rect(52, 9, corner: 2), 4, on: xy, round: 1.5, at: [0, 24, 163]),
+    cut(slab(rect(3.4, 12), 8, on: xy, at: [-20, 24, 166]), blend: 0.4),
+    cut(slab(rect(3.4, 12), 8, on: xy, at: [-12, 24, 166]), blend: 0.4),
+    cut(slab(rect(3.4, 12), 8, on: xy, at: [-4, 24, 166]), blend: 0.4),
+    cut(slab(rect(3.4, 12), 8, on: xy, at: [4, 24, 166]), blend: 0.4),
+    cut(slab(rect(3.4, 12), 8, on: xy, at: [12, 24, 166]), blend: 0.4),
+    cut(slab(rect(3.4, 12), 8, on: xy, at: [20, 24, 166]), blend: 0.4),
+    slab(rect(12, 8, corner: 2), 4, on: xy, round: 1.5, at: [-27, -20, 163]),
+    raise(slab(rect(50, 30, corner: 8), 4, on: xy, at: [0, -2, 163]), by: -0.9, blend: 3),
+    raise(ball([0, 0, 60], d: [400, 400, 400]), by: 0.4, rough: 22)
+  ], blend: 0.8, detail: 1.05)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Desk top" {
+  material "PLA"
+  made by print
+  color "#8a7052"
+  // Origin: floor, middle. A thick laminate board with a rounded front edge
+  body = sculpt([
+    slab(rect(116, 60, corner: 3), 6, on: xy, round: 3, at: [0, 0, 73]),
+    raise(slab(rect(50, 34, corner: 2), 3, on: xy, at: [-6, -10, 76]), by: -0.5, blend: 1),
+    raise(ball([56, -28, 75], d: [12, 10, 8]), by: -1.4, blend: 3),
+    raise(ball([0, 0, 60], d: [400, 400, 400]), by: 0.25, rough: 20)
+  ], blend: 0.8, detail: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

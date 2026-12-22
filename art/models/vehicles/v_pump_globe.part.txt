@@ -1,0 +1,13 @@
+partdown 2
+part "Pump globe" {
+  material "PLA"
+  made by print
+  color "#d9d0b0"
+  // A milk-glass globe with its collar. The origin is the middle of its foot
+  body = sculpt([
+    ball([0, 0, 13], d: [25, 16, 24]),
+    slab(rect(14, 11, corner: 4), 5, on: xy, round: 2, at: [0, 0, 1.5]),
+    raise(slab(circle(d: 15), 30, on: xz, at: [0, 0, 13]), by: -1, blend: 1.2)
+  ], blend: 1.2, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

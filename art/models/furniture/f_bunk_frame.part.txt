@@ -1,0 +1,26 @@
+partdown 2
+part "Bunk bed frame" {
+  material "PLA"
+  made by print
+  color "#7d868c"
+  // Steel tube, 92 by 112 mm; the head is at +Y; the upper deck is at 92 and the posts at 122
+  let post_at = [[-43, -53], [43, -53], [-43, 53], [43, 53]]
+  sketch post_plan on xy { posts = repeat(circle(d: 6.4), at: post_at) }
+  posts = extrude(post_plan, 122)
+  sketch cap_plan on xy(121) { caps = repeat(circle(d: 8.4), at: post_at) }
+  caps = extrude(cap_plan, 3)
+  sketch deck_plan on xy(86) { deck = rect(88, 108) - rect(81, 101) }
+  deck = extrude(deck_plan, 6)
+  sketch low_deck_plan on xy(28) { low_deck = rect(88, 108) - rect(81, 101) }
+  low_deck = extrude(low_deck_plan, 6)
+  foot_rail = tube(along: [[-43, -53, 116], [43, -53, 116]], d: 5)
+  foot_rail_b = tube(along: [[-43, -53, 104], [43, -53, 104]], d: 4)
+  foot_rail_c = tube(along: [[-43, -53, 50], [43, -53, 50]], d: 4)
+  head_rail = tube(along: [[-43, 53, 118], [43, 53, 118]], d: 5)
+  head_rail_b = tube(along: [[-43, 53, 105], [43, 53, 105]], d: 4)
+  side_rail = tube(along: [[-43, -10, 88], [-43, -10, 112], [-43, 53, 112]], d: 4.6, bend: 6)
+  side_rail_b = tube(along: [[43, 20, 88], [43, 20, 112], [43, 53, 112]], d: 4.6, bend: 6)
+  ladder_a = tube(along: [[46, -12, 4], [46, -12, 106], [40, -12, 106]], d: 4.4, bend: 3)
+  ladder_b = tube(along: [[46, 10, 4], [46, 10, 106], [40, 10, 106]], d: 4.4, bend: 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

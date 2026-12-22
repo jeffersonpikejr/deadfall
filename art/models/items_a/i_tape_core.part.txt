@@ -1,0 +1,10 @@
+partdown 2
+part "Card core of a tape roll" {
+  material "PLA"
+  made by print
+  color "#b58a5a"
+  // Origin at the roll's middle; its axis runs along y
+  sketch plan on xz { ring = circle(d: 42) - circle(d: 32) }
+  core = extrude(plan, 33, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

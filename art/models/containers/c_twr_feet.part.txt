@@ -1,0 +1,22 @@
+partdown 2
+part "Mast footings" {
+  material "PLA"
+  made by print
+  color "#98948a"
+  // Origin: middle of the four tiles, floor. Four chipped concrete blocks
+  body = sculpt([
+    slab(rect(36, 36, corner: 3), 11, on: xy, round: 3, at: [-104, -104, 5.5]),
+    slab(rect(36, 36, corner: 3), 11, on: xy, round: 3, at: [-104, 104, 5.5]),
+    slab(rect(36, 36, corner: 3), 11, on: xy, round: 3, at: [104, -104, 5.5]),
+    slab(rect(36, 36, corner: 3), 11, on: xy, round: 3, at: [104, 104, 5.5]),
+    slab(rect(20, 20, corner: 1.5), 4, on: xy, round: 1, at: [-103, -103, 12]),
+    slab(rect(20, 20, corner: 1.5), 4, on: xy, round: 1, at: [-103, 103, 12]),
+    slab(rect(20, 20, corner: 1.5), 4, on: xy, round: 1, at: [103, -103, 12]),
+    slab(rect(20, 20, corner: 1.5), 4, on: xy, round: 1, at: [103, 103, 12]),
+    raise(ball([120, -120, 10], d: [18, 16, 12]), by: -3, blend: 4),
+    raise(ball([-118, -88, 10], d: [14, 12, 10]), by: -2.4, blend: 4),
+    raise(ball([-90, 118, 10], d: [14, 12, 10]), by: -2.4, blend: 4),
+    raise(ball([0, 0, 60], d: [400, 400, 400]), by: 0.8, rough: 7)
+  ], blend: 0.8, detail: 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

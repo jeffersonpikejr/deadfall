@@ -1,0 +1,18 @@
+partdown 2
+part "Medical cabinet" {
+  material "PLA"
+  made by print
+  color "#c0c2bc"
+  // Origin: floor, middle. Open toward -Y, on short legs
+  body = sculpt([
+    slab(rect(74, 42, corner: 4), 110, on: xy, round: 3, at: [0, 2, 66]),
+    cut(slab(rect(62, 97, corner: 2), 60, on: xz, round: 1, at: [0, -15, 65]), blend: 0.6),
+    raise(slab(rect(62, 30, corner: 4), 4, on: xy, at: [0, 2, 121]), by: -1.2, blend: 2),
+    slab(rect(7, 7, corner: 1.5), 16, on: xy, round: 1.5, at: [-31, -13, 8]),
+    slab(rect(7, 7, corner: 1.5), 16, on: xy, round: 1.5, at: [-31, 17, 8]),
+    slab(rect(7, 7, corner: 1.5), 16, on: xy, round: 1.5, at: [31, -13, 8]),
+    slab(rect(7, 7, corner: 1.5), 16, on: xy, round: 1.5, at: [31, 17, 8]),
+    raise(ball([0, 0, 60], d: [400, 400, 400]), by: 0.35, rough: 20)
+  ], blend: 0.8, detail: 0.95)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Bottle label" {
+  material "PLA"
+  made by print
+  color "#c9bd98"
+  // The paper label, in the bottle's place
+  sketch band_plan on xy(6) { band = circle(d: 12.3) - circle(d: 9) }
+  band = extrude(band_plan, 11)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

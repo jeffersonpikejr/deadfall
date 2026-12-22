@@ -1,0 +1,10 @@
+partdown 2
+part "Food can label" {
+  material "PLA"
+  made by print
+  color "#b03a30"
+  // Origin at the middle of the base
+  sketch half on xz { half = polygon([[23, 8.5], [25.4, 8.5], [25.4, 51], [23, 51]]) }
+  label = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Brick" {
+  material "PLA"
+  made by print
+  color "#9a5a4a"
+  // Origin at the middle of its underside
+  body = sculpt([
+    slab(rect(29, 13.4, corner: 1.2), 9, on: xy, round: 2, at: [0, 0, 4.5]),
+    cut(ball([13, 6, 9], d: [6, 5, 4]), blend: 0.8),
+    raise(ball([0, 0, 5], d: [60, 40, 30]), by: 0.45, rough: 3)
+  ], blend: 1, detail: 1.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

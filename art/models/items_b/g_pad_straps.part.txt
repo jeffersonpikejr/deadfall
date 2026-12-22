@@ -1,0 +1,12 @@
+partdown 2
+part "Shin pad straps" {
+  material "PLA"
+  made by print
+  color "#5a5e66"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  straps = sculpt([
+    slab(rect(47, 8, corner: 3), 9, on: xy, round: 3, at: [0, 3, 6]),
+    slab(rect(40, 8, corner: 3), 9, on: xy, round: 3, at: [0, -24, 6])
+  ], blend: 0.6, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

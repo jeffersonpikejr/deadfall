@@ -1,0 +1,13 @@
+partdown 2
+part "Kitchen faucet" {
+  material "PLA"
+  made by print
+  color "#a8adae"
+  // A swan-neck faucet and two taps behind the basin, in the counter's place
+  sketch post_plan on xy(90) { posts = repeat(circle(d: 7), at: [[-19, 26], [-33, 26], [-5, 26]]) }
+  posts = extrude(post_plan, 5)
+  neck = tube(along: spline([[-19, 26, 92], [-19, 25, 108], [-19, 16, 116], [-19, 4, 112], [-19, 1, 103]]), d: 4.6)
+  sketch cross_plan on xy(94) { handles = repeat(rect(12, 3.4, turn: 25 deg, corner: 1) + rect(3.4, 12, turn: 25 deg, corner: 1), at: [[-33, 26], [-5, 26]]) }
+  handles = extrude(cross_plan, 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

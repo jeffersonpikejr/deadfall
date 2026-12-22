@@ -1,0 +1,12 @@
+partdown 2
+part "Small tool tin" {
+  material "PLA"
+  made by print
+  color "#4a7a8c"
+  // Origin at the middle of the base
+  sketch plan on xy { outline = rect(78, 48, corner: 8) }
+  box = extrude(plan, 24)
+  hollow = shell(open: box.top, wall: 3)
+  lip_edge = fillet(edges(box.bottom, box.sides), 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

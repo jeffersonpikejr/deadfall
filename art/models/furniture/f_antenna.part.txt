@@ -1,0 +1,15 @@
+partdown 2
+part "Rabbit ears" {
+  material "PLA"
+  made by print
+  color "#a4a49e"
+  // The base sits on the origin; two rods spread to the sides
+  ears = sculpt([
+    slab(ellipse(22, 14), 6, on: xy, round: 3, at: [0, 0, 3]),
+    ball([0, 0, 6], d: [10, 8, 7]),
+    limb([[-1, 0, 7], [-34, 7, 40]], d: 2.6, blend: 0.5),
+    limb([[1, 0, 7], [29, 12, 46]], d: 2.6, blend: 0.5),
+    ball([-34, 7, 40], d: 4.4), ball([29, 12, 46], d: 4.4)
+  ], blend: 1.4, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

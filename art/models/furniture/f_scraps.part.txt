@@ -1,0 +1,15 @@
+partdown 2
+part "Dried food" {
+  material "PLA"
+  made by print
+  color "#7a5a3a"
+  // Leftovers for a plate or a pan
+  food = sculpt([
+    ball([-1.5, 0.5, 1], d: [9, 6, 3]),
+    ball([2.6, -1.5, 1], d: [5, 5, 3.4]),
+    ball([0.5, 3.4, 0.8], d: [3, 2.6, 2]),
+    ball([-3.5, -3.6, 0.7], d: [2.4, 2.8, 1.8]),
+    raise(ball([0, 0, 0], d: [30, 30, 30]), by: 0.5, rough: 1.6)
+  ], blend: 0.8, detail: 0.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

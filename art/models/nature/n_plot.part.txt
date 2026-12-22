@@ -1,0 +1,12 @@
+partdown 2
+part "Old grave plot" {
+  material "PLA"
+  made by print
+  color "#6a6a45"
+  // A low grassy hump, long side along Y; the ground is z 0
+  hump = sculpt([
+    slab(rect(50, 62, corner: 16), 11, on: xy, round: 10, at: [0, 0, 0]),
+    raise(ball([0, 0, 2], d: [120, 120, 60]), by: 1.2, rough: 4)
+  ], blend: 2, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

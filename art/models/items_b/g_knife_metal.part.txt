@@ -1,0 +1,10 @@
+partdown 2
+part "Kitchen knife bolster and rivets" {
+  material "PLA"
+  made by print
+  color "#d8c08a"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch plan on xy(-8.5) { rivets = repeat(circle(d: 5.6), at: [[-14, -0.6], [1, 0.6], [16, 0.4]]) }
+  rivets = extrude(plan, 17)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Reflective band of a fire helmet" {
+  material "PLA"
+  made by print
+  color "#d8e44a"
+  // Origin at the middle of the base, front toward -y
+  band = sculpt([
+    group([ball([0, 2, 12], d: [66, 78, 86]), keep(slab(rect(200, 200), 9, on: xy, at: [0, 0, 22]), blend: 0.3), cut(slab(rect(5, 200), 80, on: xy, at: [21, 0, 20]), blend: 0.3), cut(slab(rect(5, 200), 80, on: xy, at: [-21, 0, 20]), blend: 0.3), cut(slab(rect(200, 5), 80, on: xy, at: [0, 0, 20]), blend: 0.3)])
+  ], blend: 0.5, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

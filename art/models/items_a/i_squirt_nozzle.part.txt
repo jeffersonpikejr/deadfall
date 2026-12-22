@@ -1,0 +1,10 @@
+partdown 2
+part "Squirt nozzle" {
+  material "PLA"
+  made by print
+  color "#eeebe2"
+  // Origin at the middle of the bottle's base
+  sketch half on xz { half = polygon([[0, 58], [13, 58], [13, 68], [9, 71], [6.5, 72], [3.4, 92], [3, 94], [0, 94]]) }
+  nozzle = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

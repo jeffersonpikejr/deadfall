@@ -1,0 +1,9 @@
+partdown 2
+part "Nail heads" {
+  material "PLA"
+  made by print
+  color "#b8bcc0"
+  // The nails of a barricade board
+  heads = sculpt([ball([51, 4, 9.6], d: [5, 5, 2.4]), ball([53, -5, 9.6], d: [5, 5, 2.4]), ball([-51, 5, 9.6], d: [5, 5, 2.4]), ball([-52, -4, 9.6], d: [5, 5, 2.4])], blend: 0.3, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

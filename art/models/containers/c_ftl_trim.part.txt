@@ -1,0 +1,17 @@
+partdown 2
+part "Footlocker box trim" {
+  material "PLA"
+  made by print
+  color "#a09468"
+  // Origin: floor, middle. Riveted steel corners and edge bands
+  body = sculpt([
+    slab(rect(14, 14, corner: 3), 33.6, on: xy, round: 1.5, at: [-45.4, -22.4, 17]),
+    slab(rect(14, 14, corner: 3), 33.6, on: xy, round: 1.5, at: [-45.4, 22.4, 17]),
+    slab(rect(14, 14, corner: 3), 33.6, on: xy, round: 1.5, at: [45.4, -22.4, 17]),
+    slab(rect(14, 14, corner: 3), 33.6, on: xy, round: 1.5, at: [45.4, 22.4, 17]),
+    slab(rect(104.6, 58.6, corner: 3), 4, on: xy, round: 1, at: [0, 0, 31]),
+    slab(rect(104.6, 58.6, corner: 3), 4.4, on: xy, round: 1, at: [0, 0, 3]),
+    cut(slab(rect(101, 55, corner: 2), 60, on: xy, at: [0, 0, 20]), blend: 0.3)
+  ], blend: 0.4, detail: 0.75)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Pill bottle cap" {
+  material "PLA"
+  made by print
+  color "#eeebe2"
+  // Origin at the middle of the bottle's base; the cap starts at z 49
+  sketch plan on xy(49) { outline = circle(d: 43) - spin(circle(d: 4, center: [22.3, 0]), count: 16) }
+  cap = extrude(plan, 17)
+  rim = chamfer(edges(cap.top), 1.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

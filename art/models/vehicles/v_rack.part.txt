@@ -1,0 +1,14 @@
+partdown 2
+part "Roof rack" {
+  material "PLA"
+  made by print
+  color "#a8a69e"
+  // Stands on a roof 116 long. The origin is the middle, at the roof
+  rail = tube(along: [[-50, -27, -1], [-50, -27, 6], [50, -27, 6], [50, -27, -1]], d: 3, bend: 3)
+  rail2 = tube(along: [[-50, 27, -1], [-50, 27, 6], [50, 27, 6], [50, 27, -1]], d: 3, bend: 3)
+  sketch bars_plan on xy(4) { bars = repeat(rect(3.4, 55), at: row(from: [-42, 0], to: [42, 0], count: 5)) }
+  bars = extrude(bars_plan, 2.4)
+  sketch feet_plan on xy(-1) { feet = repeat(rect(6, 4), at: [[0, 27], [0, -27], [-26, 27], [-26, -27], [26, 27], [26, -27]]) }
+  feet = extrude(feet_plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

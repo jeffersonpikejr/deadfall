@@ -1,0 +1,18 @@
+partdown 2
+part "Pump island" {
+  material "PLA"
+  made by print
+  color "#a09c90"
+  // A concrete island 112 long. The origin is its middle, on the ground
+  sketch slab_plan on xy { base = slot(from: [-27, 0], to: [27, 0], width: 56) }
+  slab_body = extrude(slab_plan, 9)
+  lip_edge = fillet(edges(slab_body.top, slab_body.sides), 2)
+  sketch joint_plan on slab_body.top {
+    groove = rect(2, 60, center: [-29, 0])
+    groove2 = rect(2, 60, center: [29, 0])
+  }
+  joints = cut(joint_plan, depth: 1.4)
+  sketch plinth_plan on slab_body.top { plinth = rect(52, 32, corner: 2, center: [0, 5]) }
+  plinth = extrude(plinth_plan, 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

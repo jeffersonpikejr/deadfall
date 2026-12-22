@@ -1,0 +1,10 @@
+partdown 2
+part "Back panel lettering" {
+  material "PLA"
+  made by print
+  color "#c8c8b8"
+  // Pale letters. Drawn on the front plane; the scene turns it to face backward; the origin is the middle of the hips
+  letters = sculpt([
+    slab(text("POLICE", height: 5.2, font: bold, at: [0, 0], align: center), 1.6, on: xz, at: [0, -14.6, 25.2])
+  ], blend: 0.1, detail: 0.2)
+}

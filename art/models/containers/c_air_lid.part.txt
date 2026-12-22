@@ -1,0 +1,17 @@
+partdown 2
+part "Airdrop lid" {
+  material "PLA"
+  made by print
+  color "#b0683a"
+  // Origin: middle of its underside. A ribbed molded lid
+  body = sculpt([
+    slab(rect(92, 68, corner: 6), 9, on: xy, round: 4, at: [0, 0, 4.5]),
+    cut(slab(rect(76, 52, corner: 3), 8, on: xy, round: 1, at: [0, 0, -0.6]), blend: 0.6),
+    raise(slab(rect(10, 50, corner: 3), 5, on: xy, at: [-32, 0, 9]), by: 1.8, blend: 2),
+    raise(slab(rect(10, 50, corner: 3), 5, on: xy, at: [-16, 0, 9]), by: 1.8, blend: 2),
+    raise(slab(rect(10, 50, corner: 3), 5, on: xy, at: [0, 0, 9]), by: 1.8, blend: 2),
+    raise(slab(rect(10, 50, corner: 3), 5, on: xy, at: [16, 0, 9]), by: 1.8, blend: 2),
+    raise(slab(rect(10, 50, corner: 3), 5, on: xy, at: [32, 0, 9]), by: 1.8, blend: 2)
+  ], blend: 0.8, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

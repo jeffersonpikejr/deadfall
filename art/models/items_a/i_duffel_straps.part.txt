@@ -1,0 +1,14 @@
+partdown 2
+part "Straps of a duffel bag" {
+  material "PLA"
+  made by print
+  color "#c89a5a"
+  // Origin under the bag's middle, long side along x
+  straps = sculpt([
+    slab(circle(d: 51), 9, on: yz, round: 2, at: [-22, 0, 23.4]),
+    slab(circle(d: 51), 9, on: yz, round: 2, at: [22, 0, 23.4]),
+    limb([[-22, -18, 40], [-14, -21, 58], [14, -21, 58], [22, -18, 40]], d: [[8, 5, 7]]),
+    limb([[-22, 16, 42], [-13, 13, 64], [13, 13, 64], [22, 16, 42]], d: [[8, 5, 7]])
+  ], blend: 1, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

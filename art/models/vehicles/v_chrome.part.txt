@@ -1,0 +1,14 @@
+partdown 2
+part "Chrome bumper" {
+  material "PLA"
+  made by print
+  color "#b4b2aa"
+  // Faces +X. The origin is the middle of its outer face, half way up. Two upright guards stand on it
+  bar = sculpt([
+    limb([[-19, -44, 0], [-12, -43, 0], [-4, -34, 0], [-2.8, 0, 0], [-4, 34, 0], [-12, 43, 0], [-19, 44, 0]], d: [[5.5, 5.5, 8]]),
+    raise(limb([[-1, -34, 0], [0, 0, 0], [-1, 34, 0]], d: 2), by: -0.8, blend: 1.2),
+    limb([[-3, 15, -5], [-3, 15, 5]], d: [[6, 5, 6]]),
+    limb([[-3, -15, -5], [-3, -15, 5]], d: [[6, 5, 6]])
+  ], blend: 1.4, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

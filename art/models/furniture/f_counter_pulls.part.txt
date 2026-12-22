@@ -1,0 +1,12 @@
+partdown 2
+part "Cabinet pulls" {
+  material "PLA"
+  made by print
+  color "#a8a8a0"
+  // Bar pulls for the two drawers and knobs for the two doors, in the counter's place
+  sketch bar_plan on xz(34) { bars = repeat(slot(from: [-9, 74], to: [9, 74], width: 3.4), at: [[-32, 0], [32, 0]]) }
+  bars = extrude(bar_plan, 5)
+  sketch knob_plan on xz(34) { knobs = repeat(circle(d: 5), at: [[-9, 54], [9, 54]]) }
+  knobs = extrude(knob_plan, 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

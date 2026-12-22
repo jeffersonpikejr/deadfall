@@ -1,0 +1,11 @@
+partdown 2
+part "Padlock shackle" {
+  material "PLA"
+  made by print
+  color "#a8a8a2"
+  // Origin: the padlock origin
+  body = sculpt([
+    limb([[-6, -5, 4], [-6, -5, 11], [0, -5, 16], [6, -5, 11], [6, -5, 4]], d: 3.8)
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

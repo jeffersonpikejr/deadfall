@@ -1,0 +1,15 @@
+partdown 2
+part "Screwdriver grip" {
+  material "PLA"
+  made by print
+  color "#b0683a"
+  // Origin: middle, lying flat along X
+  body = sculpt([
+    limb([[-15, 0, 3.4], [-2, 0, 3.4]], d: [7.4, 6.6]),
+    raise(limb([[-17, 3.44, 4.46], [-2, 3.25, 4.4]], d: 1.5), by: -0.8, blend: 0.8),
+    raise(limb([[-17, 1.63, 6.61], [-2, 1.54, 6.43]], d: 1.5), by: -0.8, blend: 0.8),
+    raise(limb([[-17, -1.16, 6.81], [-2, -1.1, 6.62]], d: 1.5), by: -0.8, blend: 0.8),
+    raise(limb([[-17, -3.39, 4.61], [-2, -3.2, 4.54]], d: 1.5), by: -0.8, blend: 0.8)
+  ], blend: 0.8, detail: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

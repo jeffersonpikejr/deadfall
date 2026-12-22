@@ -1,0 +1,18 @@
+partdown 2
+part "Door leaf" {
+  material "PLA"
+  made by print
+  color "#8a6a44"
+  // Stands on the floor, 104 mm wide; the front faces -y
+  sketch leaf_plan on xy { leaf = rect(104, 14, corner: 1) }
+  leaf = extrude(leaf_plan, 100)
+  rim = fillet(edges(leaf.top, leaf.sides), 2)
+  sketch panels on leaf.front {
+    a = rect(36, 30, center: [-24, 72])
+    b = rect(36, 30, center: [24, 72])
+    c = rect(36, 42, center: [-24, 28])
+    d = rect(36, 42, center: [24, 28])
+  }
+  sunk = cut(panels, depth: 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

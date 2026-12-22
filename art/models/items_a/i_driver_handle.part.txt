@@ -1,0 +1,12 @@
+partdown 2
+part "Screwdriver handle" {
+  material "PLA"
+  made by print
+  color "#c8483a"
+  // Origin at the handle's middle, long side along x
+  sketch plan on yz { outline = circle(d: 15) - spin(circle(d: 4, center: [8, 0]), count: 6) }
+  handle = extrude(plan, 34, both: true)
+  sketch round_plan on xy { half = polygon([[-30, 0], [-30, 30], [30, 30], [30, 0], [17, 0], [17, 4], [13, 8.5], [-13, 8.5], [-17, 5], [-17, 0]]) }
+  round_off = cut(round_plan, axis: x)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

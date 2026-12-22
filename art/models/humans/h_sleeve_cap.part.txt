@@ -1,0 +1,13 @@
+partdown 2
+part "Colored shoulder of a sleeve" {
+  material "PLA"
+  made by print
+  color "#b0403a"
+  // The origin is the shoulder; the elbow is at z -18. The left arm: its outside is +x
+  solid = sculpt([
+    limb([[0, 0, 0.2], [1, 0, -5]], d: [14.8, 14.4]),
+    cut(slab(rect(40, 40), 20, on: xy, at: [0, 0, -17.4]), blend: 0.3),
+    raise(slab(rect(40, 40), 1, on: xy, at: [0, 0, -6.4]), by: 0.4, blend: 0.5),
+    raise(ball([0, 0, -4], d: [30, 30, 30]), by: 0.25, rough: 3)
+  ], blend: 1.6, detail: 0.36)
+}

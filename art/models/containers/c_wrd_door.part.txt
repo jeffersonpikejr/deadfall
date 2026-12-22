@@ -1,0 +1,16 @@
+partdown 2
+part "Wardrobe door" {
+  material "PLA"
+  made by print
+  color "#8a6844"
+  // Origin: hinge, at the left front edge and mid height. The outside faces -Y
+  body = sculpt([
+    slab(rect(46, 116, corner: 1), 5, on: xz, round: 1.6, at: [23.4, -2.5, 0]),
+    cut(slab(rect(32, 46, corner: 1), 4, on: xz, round: 1.5, at: [23.4, -6, 28]), blend: 0.6),
+    cut(slab(rect(32, 48, corner: 1), 4, on: xz, round: 1.5, at: [23.4, -6, -27]), blend: 0.6),
+    slab(rect(25, 38, corner: 1), 3, on: xz, round: 3, at: [23.4, -3.4, 28]),
+    slab(rect(25, 40, corner: 1), 3, on: xz, round: 3, at: [23.4, -3.4, -27]),
+    cut(slab(rect(34, 100, corner: 1), 3, on: xz, round: 1, at: [23.4, 1.2, 0]), blend: 0.6)
+  ], blend: 0.8, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

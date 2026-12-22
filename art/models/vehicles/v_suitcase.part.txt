@@ -1,0 +1,16 @@
+partdown 2
+part "Old suitcase" {
+  material "PLA"
+  made by print
+  color "#8a6242"
+  // Lies flat. The origin is the middle of its underside
+  case = sculpt([
+    slab(rect(46, 32, corner: 5), 14, on: xy, round: 5, at: [0, 0, 7]),
+    raise(limb([[-23, -16, 7], [23, -16, 7], [23, 16, 7], [-23, 16, 7], [-23, -16, 7]], d: 2), by: -1.2, blend: 1.2),
+    slab(rect(4.5, 33.4, corner: 1), 15.6, on: xy, round: 1.5, at: [-12, 0, 7]),
+    slab(rect(4.5, 33.4, corner: 1), 15.6, on: xy, round: 1.5, at: [12, 0, 7]),
+    limb([[-6, -17, 8], [-5, -20, 8], [5, -20, 8], [6, -17, 8]], d: 2.6),
+    raise(ball([4, 6, 14], d: [16, 12, 8]), by: -1, blend: 5)
+  ], blend: 0.8, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

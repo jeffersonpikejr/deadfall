@@ -1,0 +1,32 @@
+partdown 2
+part "Wooden crate" {
+  material "PLA"
+  made by print
+  color "#a08058"
+  // Origin: floor, middle. Nailed planks on corner posts, open at the top
+  body = sculpt([
+    slab(rect(84, 16.4, corner: 0.8), 4.4, on: xz, round: 1.2, at: [0, -32, 11], turn: [0, 0.4 deg, 0]),
+    slab(rect(84, 16.4, corner: 0.8), 4.4, on: xz, round: 1.2, at: [0, -32, 28.6], turn: [0, -0.5 deg, 0]),
+    slab(rect(84, 16.4, corner: 0.8), 4.4, on: xz, round: 1.2, at: [0, -32, 46], turn: [0, 0.3 deg, 0]),
+    slab(rect(84, 16.4, corner: 0.8), 4.4, on: xz, round: 1.2, at: [0, 32, 11]),
+    slab(rect(84, 16.4, corner: 0.8), 4.4, on: xz, round: 1.2, at: [0, 32, 28.6]),
+    slab(rect(84, 16.4, corner: 0.8), 4.4, on: xz, round: 1.2, at: [0, 32, 46]),
+    slab(rect(62, 16.4, corner: 0.8), 4.4, on: yz, round: 1.2, at: [-41.5, 0, 11]),
+    slab(rect(62, 16.4, corner: 0.8), 4.4, on: yz, round: 1.2, at: [-41.5, 0, 28.6]),
+    slab(rect(62, 16.4, corner: 0.8), 4.4, on: yz, round: 1.2, at: [-41.5, 0, 46]),
+    slab(rect(62, 16.4, corner: 0.8), 4.4, on: yz, round: 1.2, at: [41.5, 0, 11]),
+    slab(rect(62, 16.4, corner: 0.8), 4.4, on: yz, round: 1.2, at: [41.5, 0, 28.6]),
+    slab(rect(62, 16.4, corner: 0.8), 4.4, on: yz, round: 1.2, at: [41.5, 0, 46]),
+    slab(rect(10, 6, corner: 0.8), 54, on: xy, round: 1.2, at: [-39, -35.6, 28]),
+    slab(rect(10, 6, corner: 0.8), 54, on: xy, round: 1.2, at: [-39, 35.6, 28]),
+    slab(rect(10, 6, corner: 0.8), 54, on: xy, round: 1.2, at: [39, -35.6, 28]),
+    slab(rect(10, 6, corner: 0.8), 54, on: xy, round: 1.2, at: [39, 35.6, 28]),
+    slab(rect(90, 8.4, corner: 0.6), 3.6, on: xz, round: 1, at: [0, -36, 28], turn: [0, 31 deg, 0]),
+    slab(rect(84, 64), 4, on: xy, round: 0.5, at: [0, 0, 4]),
+    slab(rect(10, 54, corner: 0.8), 4.4, on: yz, round: 1.2, at: [-45, -29, 28]),
+    slab(rect(10, 54, corner: 0.8), 4.4, on: yz, round: 1.2, at: [-45, 29, 28]),
+    slab(rect(10, 54, corner: 0.8), 4.4, on: yz, round: 1.2, at: [45, -29, 28]),
+    slab(rect(10, 54, corner: 0.8), 4.4, on: yz, round: 1.2, at: [45, 29, 28])
+  ], blend: 0.5, detail: 0.95)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

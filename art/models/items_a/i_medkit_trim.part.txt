@@ -1,0 +1,11 @@
+partdown 2
+part "Handle and latches of a first-aid case" {
+  material "PLA"
+  made by print
+  color "#d9d4c8"
+  // Origin at the middle of the case's base
+  handle = tube(along: [[-17, 0, 58], [-17, 0, 74], [17, 0, 74], [17, 0, 58]], d: 8, bend: 7)
+  sketch latch_plan on xz(-6) { latches = rect(12, 13, center: [-32, 59], corner: 2) + rect(12, 13, center: [32, 59], corner: 2) }
+  latches = extrude(latch_plan, 25)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

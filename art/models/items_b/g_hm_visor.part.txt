@@ -1,0 +1,11 @@
+partdown 2
+part "Helmet visor" {
+  material "PLA"
+  made by print
+  color "#4a7088"
+  // Origin at the middle of the base, front toward -y
+  visor = sculpt([
+    group([ball([0, 0, 38], d: [67, 80, 70]), keep(slab(rect(100, 60, corner: 9), 28, on: xy, round: 5, at: [0, -40, 39]), blend: 0.6)])
+  ], blend: 1, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

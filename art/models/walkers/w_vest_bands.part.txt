@@ -1,0 +1,18 @@
+partdown 2
+part "Pale vest bands" {
+  material "PLA"
+  made by print
+  color "#c9cdb4"
+  // The origin is the middle of the hips; the neck is at z 41
+  shape = sculpt([
+    limb([[0, 0, -3], [0, 0.5, 14], [0, 1, 30], [0, 1.5, 39]], d: [[28, 19, 10], [28, 19, 12], [34, 21, 16], [26, 15, 9]]),
+    limb([[9, 1.5, 38.5], [17.4, 1, 36.9]], d: [11.6, 12.6], pair: true, blend: 3),
+    ball([0, 5.5, 32], d: [27, 11.6, 17], blend: 4),
+    raise(limb([[13, 8, 30], [3, 11.5, 22], [-9, 10.4, 9]], d: 2.4), by: -0.8, blend: 1.6),
+    raise(limb([[-13, -7, 26], [-6, -10, 14], [-10, -8, 4]], d: 2.4), by: -0.8, blend: 1.6),
+    raise(ball([0, 0, 20], d: [120, 120, 160]), by: 1.7),
+    cut(ball([0, 0, 46.5], d: [13.6, 13, 11]), blend: 0.3),
+    cut(slab(polygon([[-6.5, 46], [6.5, 46], [2.2, 28], [2.6, -14], [-2, -14], [-1.6, 28]]), 20, on: xz, at: [0, -12, 0]), blend: 0.3),
+    keep(group([slab(polygon([[12.4, 60], [17.6, 60], [17.2, 36], [13, 12], [8, 12], [12, 36]]), 60, on: xz, pair: true), slab(rect(60, 5.4), 60, on: xz, at: [0, 0, 11], turn: [0, 2 deg, 0])], blend: 0.2), blend: 0.4)
+  ], blend: 4, detail: 0.42)
+}

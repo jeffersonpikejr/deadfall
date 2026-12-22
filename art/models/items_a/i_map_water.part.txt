@@ -1,0 +1,12 @@
+partdown 2
+part "River on a map" {
+  material "PLA"
+  made by print
+  color "#7fb0c8"
+  // Origin at the map's middle
+  sketch side_view on xz { sheet = polygon([[-50, 1], [-25, 12], [0, 1], [25, 12], [50, 1], [50, 4.2], [25, 15.2], [0, 4.2], [-25, 15.2], [-50, 4.2]]) }
+  sheet = extrude(side_view, 70, both: true)
+  sketch river_plan on xy { river = stroke([-12, 40], spline([[-8, 24], [8, 16], [16, 0], [18, -20], [28, -40]]), width: 8) }
+  river = cut(river_plan, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

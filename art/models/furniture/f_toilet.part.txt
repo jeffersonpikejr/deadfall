@@ -1,0 +1,17 @@
+partdown 2
+part "Toilet" {
+  material "PLA"
+  made by print
+  color "#bdbbb0"
+  // The origin is the floor under its middle; faces -Y; 60 by 88 mm, the tank is 80 tall
+  china = sculpt([
+    slab(rect(54, 19, corner: 4), 40, on: xy, round: 4, at: [0, 32, 58]),
+    slab(rect(58, 23, corner: 4), 6, on: xy, round: 3, at: [0, 31.6, 80], blend: 0.3),
+    limb([[0, 6, 10], [0, 2, 24], [0, -8, 36]], d: [[30, 46, 22], [32, 46, 20], [46, 64, 16]]),
+    slab(rect(34, 60, corner: 14), 8, on: xy, round: 3, at: [0, 2, 4]),
+    slab(ellipse(48, 62), 6, on: xy, round: 4, at: [0, -11, 40]),
+    slab(rect(36, 24, corner: 4), 14, on: xy, round: 4, at: [0, 22, 36]),
+    cut(ball([0, -13, 44], d: [34, 46, 50]), blend: 1)
+  ], blend: 3, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

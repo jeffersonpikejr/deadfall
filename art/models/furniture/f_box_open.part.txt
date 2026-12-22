@@ -1,0 +1,16 @@
+partdown 2
+part "Open cardboard box" {
+  material "PLA"
+  made by print
+  color "#a07c50"
+  // The origin is the middle of its underside; 48 wide, 42 deep, 32 tall, with four flaps folded out
+  carton = sculpt([
+    slab(rect(48, 42, corner: 1.4) - rect(44, 38), 31, on: xy, round: 1, at: [0, 0, 16]),
+    slab(rect(48, 42, corner: 1.4), 3, on: xy, at: [0, 0, 1.5]),
+    slab(rect(44, 17, center: [0, -8.5], corner: 1), 2, on: xy, round: 1, at: [0, -20, 31], turn: [24 deg, 0, 0]),
+    slab(rect(44, 17, center: [0, 8.5], corner: 1), 2, on: xy, round: 1, at: [0, 20, 31], turn: [38 deg, 0, 0]),
+    slab(rect(15, 38, center: [7.5, 0], corner: 1), 2, on: xy, round: 1, at: [23, 0, 31], turn: [0, 30 deg, 0]),
+    slab(rect(15, 38, center: [-7.5, 0], corner: 1), 2, on: xy, round: 1, at: [-23, 0, 31], turn: [0, -12 deg, 0])
+  ], blend: 0.5, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

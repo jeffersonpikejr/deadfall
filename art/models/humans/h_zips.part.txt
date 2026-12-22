@@ -1,0 +1,17 @@
+partdown 2
+part "Zips and studs" {
+  material "PLA"
+  made by print
+  color "#c0bcb0"
+  // The origin is the middle of the hips; the neck is at z 41
+  solid = sculpt([
+    limb([[3, -13, 19], [7, -13.4, 25], [10, -12.6, 30]], d: 1.5),
+    limb([[-9, -11.4, 14], [-4.6, -12, 11]], d: 1.5),
+    limb([[9, -11.4, 14], [4.6, -12, 11]], d: 1.5),
+    ball([0, -10.8, 0.3], d: [4, 2.4, 3.4]),
+    ball([12.4, 1, 44.3], d: [2, 2, 1.4], pair: true),
+    ball([20.6, 1, 43.6], d: [2, 2, 1.4], pair: true),
+    ball([12.2, -10.4, 33.4], d: [1.8, 1.8, 1.8], pair: true),
+    ball([6.4, -13, 31], d: [1.8, 1.8, 1.8], pair: true)
+  ], blend: 0.1, detail: 0.26)
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Glass bottle" {
+  material "PLA"
+  made by print
+  color "#5e7a4c"
+  // A bottle lying along X, neck at +X; origin on the ground
+  bottle = sculpt([
+    limb([[-14, 0, 6.4], [4, 0, 6.4]], d: [[5, 12.6, 12.6], [5, 12.6, 12.6]]),
+    limb([[3, 0, 6.4], [12, 0, 5.8], [22, 0, 5.4]], d: [[5, 12, 12], [4, 6, 6], [3, 5, 5]]),
+    limb([[21, 0, 5.4], [23.4, 0, 5.4]], d: [[1.4, 6.4, 6.4], [1.4, 6.4, 6.4]], blend: 0.4)
+  ], blend: 2, detail: 0.36)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

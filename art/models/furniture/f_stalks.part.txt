@@ -1,0 +1,14 @@
+partdown 2
+part "Plant stalks" {
+  material "PLA"
+  made by print
+  color "#7a7a4c"
+  // Bare stems that rise from the pot; the origin is the foot of the pot
+  stems = sculpt([
+    limb([[0, 0, 28], [1, 1, 46], [-2, 3, 66]], d: [5, 4, 3]),
+    limb([[4, -2, 28], [8, -3, 44], [15, -2, 58]], d: [4, 3.4, 2.8]),
+    limb([[-4, 2, 28], [-8, 5, 44], [-16, 6, 56]], d: [4, 3.4, 2.8]),
+    limb([[1, -4, 28], [-1, -9, 42], [-3, -15, 54]], d: [4, 3.4, 2.8])
+  ], blend: 1.4, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

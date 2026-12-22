@@ -1,0 +1,11 @@
+partdown 2
+part "Glints on the face shield" {
+  material "PLA"
+  made by print
+  color "#ffffff"
+  // Origin at the middle of the base, front toward -y
+  glint = sculpt([
+    group([limb([[0, 2, 14], [0, 2, 30], [0, 3, 44]], d: [[80, 94, 40], [82, 97, 40], [78, 92, 40]]), keep(slab(polygon([[-24, -14], [-15, -14], [-6, 14], [-15, 14]]) + polygon([[-10, -14], [-7, -14], [2, 14], [-1, 14]]), 60, on: xz, at: [0, -60, 24]), blend: 0.3)])
+  ], blend: 0.5, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

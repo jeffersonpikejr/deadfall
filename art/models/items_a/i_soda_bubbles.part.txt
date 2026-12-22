@@ -1,0 +1,16 @@
+partdown 2
+part "Bubbles on a drink can" {
+  material "PLA"
+  made by print
+  color "#e58ac0"
+  // Origin at the middle of the base
+  sketch half on xz { half = polygon([[22, 7], [25.4, 7], [25.4, 60], [22, 60]]) }
+  ring = revolve(half, axis: y)
+  sketch dot_plan on xz {
+    a = circle(d: 11, center: [10, 19])
+    b = circle(d: 7, center: [-1, 12])
+    c = circle(d: 9, center: [-11, 50])
+  }
+  dots = cut(dot_plan, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

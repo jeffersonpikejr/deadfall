@@ -1,0 +1,16 @@
+partdown 2
+part "Hard hat" {
+  material "PLA"
+  made by print
+  color "#d0a83a"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    group([ball([0, 1.2, 18], d: [24.6, 28.4, 24]), cut(slab(rect(80, 80), 30, on: xy, at: [0, 0, 2.6]), blend: 0.3)]),
+    slab(ellipse(27.6, 33.6), 2.2, on: xy, round: 1, at: [0, -0.4, 17.6], blend: 0.8),
+    slab(ellipse(19, 12), 2, on: xy, round: 1, turn: [7 deg, 0 deg, 0 deg], at: [0, -12.6, 17.4], blend: 1),
+    raise(slab(rect(3.4, 34, corner: 1.6), 60, on: xy, at: [0, 1, 30]), by: 1.5, blend: 0.8),
+    raise(slab(rect(2, 27, corner: 1), 60, on: xy, at: [5.6, 1.4, 30], pair: true), by: 1.1, blend: 0.7),
+    raise(ball([9, 6, 25], d: [5, 5, 5]), by: -0.6, blend: 1.6),
+    raise(ball([0, 0, 20], d: [60, 60, 60]), by: 0.12, rough: 4)
+  ], blend: 1, detail: 0.38)
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Plastic jug" {
+  material "PLA"
+  made by print
+  color "#7a94a0"
+  // Origin: middle of its bottom
+  body = sculpt([
+    slab(rect(18, 14, corner: 5), 22, on: xy, round: 3, at: [0, 0, 11]),
+    limb([[0, 0, 20], [0, 0, 28]], d: [[14, 12, 8], 7]),
+    slab(circle(d: 8), 6, on: xy, round: 1, at: [0, 0, 31]),
+    raise(slab(rect(12, 10, corner: 2), 4, on: xz, at: [0, -7, 11]), by: -0.8, blend: 1)
+  ], blend: 3, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

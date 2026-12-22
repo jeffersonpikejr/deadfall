@@ -1,0 +1,49 @@
+partdown 2
+part "Leaf sprig" {
+  material "PLA"
+  made by print
+  color "#6f7f4a"
+  // One clump of foliage. The origin is its middle; the scene builds crowns from many of these
+  leaves = sculpt([
+    ball([0, 0, 0], d: [21.1, 19.4, 12.8]),
+    ball([5.2, 3.6, 2], d: [13, 12, 10.4]),
+    ball([-5.9, -2.4, 1], d: [13, 10.8, 9.6]),
+    ball([1.9, 0.6, 7.9], d: [10.1, 6.1, 2.2], turn: [3 deg, -8 deg, 29 deg], blend: 0.5),
+    ball([-3.5, 1.4, 8.5], d: [8.1, 4.9, 2.2], turn: [4 deg, -12 deg, 127 deg], blend: 0.5),
+    ball([1.2, -4, 7.7], d: [10.4, 6.3, 2.2], turn: [-1 deg, 7 deg, 269 deg], blend: 0.5),
+    ball([1.7, 5.1, 8], d: [11.6, 6.9, 2.2], turn: [-28 deg, 4 deg, 459 deg], blend: 0.5),
+    ball([-5.5, -3.2, 7.8], d: [11.1, 6.6, 2.2], turn: [-34 deg, 12 deg, 607 deg], blend: 0.5),
+    ball([5.7, -2.6, 6.7], d: [9.6, 5.8, 2.2], turn: [-25 deg, -5 deg, 682 deg], blend: 0.5),
+    ball([-3.8, 5.5, 6.8], d: [9.4, 5.7, 2.2], turn: [5 deg, 13 deg, 844 deg], blend: 0.5),
+    ball([-3.2, -6.4, 6.6], d: [8.9, 5.3, 2.2], turn: [28 deg, 7 deg, 983 deg], blend: 0.5),
+    ball([7.2, 3.6, 6.4], d: [11.9, 7.1, 2.2], turn: [-33 deg, 16 deg, 1105 deg], blend: 0.5),
+    ball([-8.6, 2, 6.4], d: [12, 7.2, 2.2], turn: [30 deg, 12 deg, 1268 deg], blend: 0.5),
+    ball([4.3, -6.6, 5.7], d: [8.8, 5.3, 2.2], turn: [-33 deg, 20 deg, 1386 deg], blend: 0.5),
+    ball([2.4, 9.4, 6.4], d: [9.3, 5.6, 2.2], turn: [-19 deg, 28 deg, 1506 deg], blend: 0.5),
+    ball([-6.4, -7.1, 5.8], d: [9.8, 5.9, 2.2], turn: [8 deg, 7 deg, 1676 deg], blend: 0.5),
+    ball([9.7, -0.5, 5.3], d: [12.4, 7.4, 2.2], turn: [-20 deg, 30 deg, 1787 deg], blend: 0.5),
+    ball([-5.8, 6.9, 4.8], d: [12.3, 7.4, 2.2], turn: [-32 deg, 18 deg, 1927 deg], blend: 0.5),
+    ball([2.3, -9.3, 4.9], d: [10.9, 6.6, 2.2], turn: [28 deg, 14 deg, 2103 deg], blend: 0.5),
+    ball([5.7, 9.2, 4.9], d: [8, 4.8, 2.2], turn: [-24 deg, 14 deg, 2217 deg], blend: 0.5),
+    ball([-11.7, -0.5, 4.7], d: [9.4, 5.7, 2.2], turn: [-31 deg, 23 deg, 2359 deg], blend: 0.5),
+    ball([9.1, -7.1, 4.4], d: [8.4, 5.1, 2.2], turn: [-19 deg, 31 deg, 2507 deg], blend: 0.5),
+    ball([-1.9, 9.4, 3.7], d: [8.7, 5.2, 2.2], turn: [-17 deg, 37 deg, 2636 deg], blend: 0.5),
+    ball([-2.2, -9.8, 3.6], d: [8.1, 4.8, 2.2], turn: [23 deg, 24 deg, 2793 deg], blend: 0.5),
+    ball([9, 6, 3.4], d: [9.4, 5.7, 2.2], turn: [-1 deg, 41 deg, 2884 deg], blend: 0.5),
+    ball([-10.7, 3.5, 3.2], d: [9, 5.4, 2.2], turn: [8 deg, 36 deg, 3035 deg], blend: 0.5),
+    ball([7, -8, 2.9], d: [11.1, 6.7, 2.2], turn: [-11 deg, 28 deg, 3167 deg], blend: 0.5),
+    ball([0.4, 12.3, 3], d: [10.1, 6.1, 2.2], turn: [12 deg, 36 deg, 3325 deg], blend: 0.5),
+    ball([-10.3, -7.4, 2.7], d: [8.8, 5.3, 2.2], turn: [3 deg, 44 deg, 3465 deg], blend: 0.5),
+    ball([12.6, -1.1, 2.4], d: [8.7, 5.2, 2.2], turn: [-16 deg, 36 deg, 3605 deg], blend: 0.5),
+    ball([-5.3, 9.2, 2], d: [9.2, 5.5, 2.2], turn: [-13 deg, 33 deg, 3727 deg], blend: 0.5),
+    ball([0.9, -10.6, 1.8], d: [10.4, 6.2, 2.2], turn: [9 deg, 26 deg, 3909 deg], blend: 0.5),
+    ball([6.8, 9.1, 1.6], d: [8.5, 5.1, 2.2], turn: [12 deg, 42 deg, 3991 deg], blend: 0.5),
+    ball([-12.4, -1.7, 1.4], d: [12, 7.2, 2.2], turn: [32 deg, 30 deg, 4135 deg], blend: 0.5),
+    ball([9.6, -7.8, 1.2], d: [8.8, 5.3, 2.2], turn: [28 deg, 32 deg, 4278 deg], blend: 0.5),
+    ball([-2.9, 11.5, 0.9], d: [10.9, 6.6, 2.2], turn: [-4 deg, 46 deg, 4440 deg], blend: 0.5),
+    ball([-5.8, -9.3, 0.7], d: [8.9, 5.4, 2.2], turn: [-33 deg, 54 deg, 4574 deg], blend: 0.5),
+    ball([11.9, 3.7, 0.4], d: [12.1, 7.3, 2.2], turn: [-25 deg, 41 deg, 4703 deg], blend: 0.5),
+    ball([-8.5, 7.8, 0.2], d: [10.2, 6.1, 2.2], turn: [25 deg, 36 deg, 4786 deg], blend: 0.5)
+  ], blend: 2, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

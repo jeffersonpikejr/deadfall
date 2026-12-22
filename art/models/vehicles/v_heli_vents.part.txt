@@ -1,0 +1,14 @@
+partdown 2
+part "Helicopter vents" {
+  material "PLA"
+  made by print
+  color "#6a6a68"
+  // Dark intake mouths, exhaust ends and the cooling grille of the engine cover. Same origin as the helicopter body
+  vents = sculpt([
+    ball([21, -49, 107], d: [15, 8, 13]), ball([-21, -49, 107], d: [15, 8, 13]),
+    slab(circle(d: 10.5), 5, on: xz, at: [31, 97, 109], turn: [0, 0, -18 deg]), slab(circle(d: 10.5), 5, on: xz, at: [-31, 97, 109], turn: [0, 0, 18 deg])
+  ], blend: 0.4, detail: 0.7)
+  sketch slats_plan on xy(108) { slats = repeat(rect(24, 3), at: row(from: [0, 44], to: [0, 72], count: 5)) }
+  slats = extrude(slats_plan, 14)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

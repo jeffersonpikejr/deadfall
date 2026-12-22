@@ -1,0 +1,13 @@
+partdown 2
+part "Lean thigh" {
+  material "PLA"
+  made by print
+  color "#566274"
+  // Origin at the hip; the knee is at z -28
+  leg = sculpt([
+    limb([[0, 0, 0], [0.4, -0.6, -11], [0, 0, -28]], d: [[12, 13, 11], [10.4, 11.4, 10], [7, 7.4, 6]]),
+    ball([0, -1, -28], d: [8, 8.6, 7.6], blend: 1.4),
+    raise(limb([[1, -7, -5], [-1, -6, -22]], d: 2), by: 0.9, blend: 1.8),
+    raise(ball([0, 0, 20], d: [200, 200, 200]), by: 0.3, rough: 3)
+  ], blend: 2, detail: 0.4)
+}

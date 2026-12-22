@@ -1,0 +1,10 @@
+partdown 2
+part "Patch on the cap" {
+  material "PLA"
+  made by print
+  color "#c9b27a"
+  // The origin is the neck joint; the crown is near z 26 and the face looks to -y
+  shape = sculpt([
+    slab(rect(9.6, 6.4, corner: 1.6), 2.4, on: xz, round: 1, at: [0, -10.6, 22.6], turn: [-30 deg, 0, 0])
+  ], blend: 0.5, detail: 0.3)
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "School desk frame" {
+  material "PLA"
+  made by print
+  color "#7f878b"
+  // Bent steel legs and the book tray under the top, in the desk's place
+  leg_l = tube(along: [[-33, -21, 2], [-30, -17, 65], [-30, 17, 65], [-33, 21, 2]], d: 5, bend: 7)
+  leg_r = tube(along: [[33, -21, 2], [30, -17, 65], [30, 17, 65], [33, 21, 2]], d: 5, bend: 7)
+  sketch tray_plan on xy(54) { tray = rect(62, 40, corner: 2) }
+  tray = extrude(tray_plan, 14)
+  sketch mouth_plan on xz(20) { mouth = rect(54, 9, center: [0, 60]) }
+  mouth = cut(mouth_plan, depth: 30)
+  foot_bar = tube(along: [[-32, 0, 16], [32, 0, 16]], d: 4)
+  sketch side_plan on xy(14) { stretchers = repeat(rect(4, 38), at: [[-32, 0], [32, 0]]) }
+  stretchers = extrude(side_plan, 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

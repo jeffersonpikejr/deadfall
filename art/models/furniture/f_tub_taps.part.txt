@@ -1,0 +1,15 @@
+partdown 2
+part "Bath taps" {
+  material "PLA"
+  made by print
+  color "#a9a287"
+  // Two cross-handled taps and a spout over the right end; in the tub's place
+  sketch bridge_plan on xy(52) { bridge = slot(from: [51, -11], to: [51, 11], width: 6) }
+  bridge = extrude(bridge_plan, 6)
+  spout = tube(along: [[51, 0, 55], [51, 0, 63], [36, 0, 63], [36, 0, 55]], d: 6, bend: 5)
+  sketch stem_plan on xy(52) { stems = repeat(circle(d: 5), at: [[51, -13], [51, 13]]) }
+  stems = extrude(stem_plan, 11)
+  sketch cross_plan on xy(61) { handles = repeat(rect(14, 3.6, turn: 20 deg, corner: 1) + rect(3.6, 14, turn: 20 deg, corner: 1), at: [[51, -13], [51, 13]]) }
+  handles = extrude(cross_plan, 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Rain barrel funnel" {
+  material "PLA"
+  made by print
+  color "#2f86cc"
+  // Origin at the middle of the barrel base, standing up
+  sketch half on xz { half = polygon([[4, 62], [8, 62], [9, 74], [37, 96], [39, 101], [38, 104], [34.5, 104], [33.5, 98], [4, 75]]) }
+  funnel = revolve(half, axis: y)
+  soft = fillet(edges(funnel, convex), 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

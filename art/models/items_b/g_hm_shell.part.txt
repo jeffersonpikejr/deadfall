@@ -1,0 +1,16 @@
+partdown 2
+part "Motorcycle helmet" {
+  material "PLA"
+  made by print
+  color "#c93428"
+  // Origin at the middle of the base, front toward -y
+  shell = sculpt([
+    ball([0, 2, 36], d: [68, 80, 74]),
+    limb([[-29, -2, 17], [-24, -28, 14], [0, -41, 13], [24, -28, 14], [29, -2, 17]], d: [[14, 24, 26], [14, 16, 23], [16, 14, 22], [14, 16, 23], [14, 24, 26]]),
+    cut(slab(rect(160, 160), 40, on: xy, at: [0, 0, -18]), blend: 2),
+    group([ball([0, 1, 38], d: [71, 83, 73]), keep(slab(rect(100, 60, corner: 6), 35, on: xy, round: 8, at: [0, -39, 39]), blend: 0.8)], blend: 1.2),
+    cut(group([ball([0, -4, 38], d: [76, 90, 78]), keep(slab(rect(100, 64, corner: 12), 27, on: xy, round: 8, at: [0, -44, 39]), blend: 0.8), cut(ball([0, 3, 38], d: [60, 72, 62]), blend: 0.8)]), blend: 1),
+    raise(slab(rect(6, 10, corner: 2), 30, on: xz, at: [8, -46, 13], pair: true), by: -2, blend: 1)
+  ], blend: 3, detail: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

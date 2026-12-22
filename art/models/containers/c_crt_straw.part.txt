@@ -1,0 +1,12 @@
+partdown 2
+part "Packing straw" {
+  material "PLA"
+  made by print
+  color "#a8925c"
+  // Origin: middle of its underside. A thin bed of straw
+  body = sculpt([
+    slab(rect(78, 58, corner: 3), 8, on: xy, round: 4, at: [0, 0, 3]),
+    raise(ball([0, 0, 6], d: [140, 140, 60]), by: 2.6, rough: 4)
+  ], blend: 0.8, detail: 0.95)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

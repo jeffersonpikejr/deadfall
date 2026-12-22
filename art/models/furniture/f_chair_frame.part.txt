@@ -1,0 +1,19 @@
+partdown 2
+part "Wooden chair" {
+  material "PLA"
+  made by print
+  color "#7a5a3a"
+  // The origin is the floor under the seat; the front faces -Y; the seat is at 46 and the back at 94
+  frame_wood = sculpt([
+    limb([[-20, -19, 4], [-19, -18, 42]], d: [6.4, 7.6], pair: true),
+    limb([[-20, 22, 4], [-19, 19, 44], [-19.5, 24, 92]], d: [6.4, 7.6, 7], pair: true),
+    slab(rect(47, 45, corner: 6), 5, on: xy, round: 3, at: [0, 0, 43]),
+    limb([[-20, 24.4, 90], [0, 28, 92], [20, 24.4, 90]], d: [[8, 6, 11], [8, 6, 13], [8, 6, 11]]),
+    limb([[-19, 20.6, 60], [0, 23, 60], [19, 20.6, 60]], d: [[6, 5, 7], [6, 5, 7], [6, 5, 7]]),
+    limb([[-9, 22, 60], [-9, 26.6, 88]], d: [5, 4], pair: true),
+    limb([[0, 22.6, 60], [0, 27, 88]], d: [5, 4]),
+    limb([[-19, -18, 20], [19, -18, 20]], d: 4.4),
+    limb([[-19.6, -18, 16], [-19.6, 20, 16]], d: 4.4, pair: true)
+  ], blend: 1.4, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

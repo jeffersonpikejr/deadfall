@@ -1,0 +1,14 @@
+partdown 2
+part "Cardboard scrap" {
+  material "PLA"
+  made by print
+  color "#a98a62"
+  // A torn box panel with one flap standing up; The ground is z 0
+  card = sculpt([
+    slab(polygon([[-22, -14], [-6, -15], [-3, -12], [4, -16], [20, -14], [21, 4], [17, 8], [20, 13], [-21, 14]], corner: 0.5), 2.6, on: xy, round: 0.6, at: [0, 0, 1.6]),
+    slab(polygon([[-20, 0], [19, 0], [15, 13], [-16, 12]], corner: 0.6), 2.4, on: xy, round: 0.6, at: [0, 13.5, 2], turn: [38 deg, 0, 0]),
+    raise(limb([[-22, -3, 3], [21, -3, 3]], d: 1.6), by: -1, blend: 1),
+    raise(ball([14, -10, 2], d: [20, 14, 8]), by: 1.4, blend: 5)
+  ], blend: 0.4, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

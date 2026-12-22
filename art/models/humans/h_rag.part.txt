@@ -1,0 +1,12 @@
+partdown 2
+part "Shop rag in a back pocket" {
+  material "PLA"
+  made by print
+  color "#b8a88a"
+  // The origin is the middle of the hips; the neck is at z 41
+  solid = sculpt([
+    limb([[8, 10.4, 3], [9, 12.6, -2], [8.4, 12.8, -8]], d: [[5, 3, 3], [6.4, 2.6, 4], [4, 2, 2]]),
+    limb([[10, 11, 2], [12.4, 12, -3], [12.6, 12, -7]], d: [[3, 3, 3], [4, 2.4, 4], [2, 2, 2]]),
+    raise(ball([9, 12, -2], d: [30, 30, 30]), by: 0.4, rough: 2)
+  ], blend: 1, detail: 0.36)
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Clock dial of an alarm radio" {
+  material "PLA"
+  made by print
+  color "#f2ead2"
+  // Origin at the middle of the radio's base
+  sketch plan on xz(15) { dial = circle(d: 27, center: [23, 32]) }
+  dial = extrude(plan, 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

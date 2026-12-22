@@ -1,0 +1,12 @@
+partdown 2
+part "Can ends" {
+  material "PLA"
+  made by print
+  color "#b8bcbc"
+  // The bare rims of the can; same origin
+  rims = sculpt([
+    slab(circle(d: 12.6), 2.4, on: yz, round: 0.8, at: [-15, 0, 6.6], turn: [0, 6 deg, 4 deg]),
+    slab(circle(d: 12.4), 2.4, on: yz, round: 0.8, at: [16, 1, 6.4], turn: [0, -8 deg, -6 deg])
+  ], blend: 0.4, detail: 0.35)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

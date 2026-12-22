@@ -1,0 +1,13 @@
+partdown 2
+part "Cabinet handle" {
+  material "PLA"
+  made by print
+  color "#a0a29e"
+  // Origin: on the door face. It sticks out toward -Y
+  body = sculpt([
+    limb([[0, 0, -9], [0, -5, -8]], d: 3.6),
+    limb([[0, -5, -8], [0, -5, 8]], d: 4),
+    limb([[0, 0, 9], [0, -5, 8]], d: 3.6)
+  ], blend: 0.8, detail: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

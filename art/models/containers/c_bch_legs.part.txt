@@ -1,0 +1,18 @@
+partdown 2
+part "Workbench legs" {
+  material "PLA"
+  made by print
+  color "#7c6246"
+  // Origin: floor, middle. Four posts, stretchers and a low shelf
+  body = sculpt([
+    slab(rect(10, 10, corner: 1), 80, on: xy, round: 1.5, at: [-50, -20, 40]),
+    slab(rect(10, 10, corner: 1), 80, on: xy, round: 1.5, at: [-50, 18, 40]),
+    slab(rect(10, 10, corner: 1), 80, on: xy, round: 1.5, at: [50, -20, 40]),
+    slab(rect(10, 10, corner: 1), 80, on: xy, round: 1.5, at: [50, 18, 40]),
+    slab(rect(104, 9, corner: 0.6), 4, on: xz, round: 1, at: [0, -22, 74]),
+    slab(rect(104, 40), 4, on: xy, round: 1, at: [0, -1, 17]),
+    slab(rect(38, 8, corner: 0.6), 4, on: yz, round: 1, at: [-51, -1, 17]),
+    slab(rect(38, 8, corner: 0.6), 4, on: yz, round: 1, at: [51, -1, 17])
+  ], blend: 0.5, detail: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

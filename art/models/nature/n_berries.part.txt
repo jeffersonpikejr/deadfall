@@ -1,0 +1,16 @@
+partdown 2
+part "Berry cluster" {
+  material "PLA"
+  made by print
+  color "#a84038"
+  // Six berries in a bunch; the origin is its middle
+  berries = sculpt([
+    ball([0, 0, 2], d: 4.6),
+    ball([4.4, 1, 1.6], d: 4.6),
+    ball([-3.8, 2.6, 1.6], d: 4.6),
+    ball([1, -4.4, 1.6], d: 4.6),
+    ball([2.4, 4.6, 1.2], d: 4.6),
+    ball([-3.4, -2.6, 1.4], d: 4.6)
+  ], blend: 0.3, detail: 0.3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

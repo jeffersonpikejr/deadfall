@@ -1,0 +1,12 @@
+partdown 2
+part "Golf iron head" {
+  material "PLA"
+  made by print
+  color "#9fb0bc"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  head = sculpt([
+    slab(polygon([[76, -5], [90, -9], [102, -5], [114, 26], [112, 40], [100, 46], [86, 39], [79, 8]], corner: 4), 10, on: xy, round: 3),
+    limb([[68, 0, 0], [80, 0, 0], [88, 3, 0]], d: [10, 12, 11])
+  ], blend: 3, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

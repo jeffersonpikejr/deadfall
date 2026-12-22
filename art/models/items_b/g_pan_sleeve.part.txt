@@ -1,0 +1,13 @@
+partdown 2
+part "Frying pan leather handle sleeve" {
+  material "PLA"
+  made by print
+  color "#b5552e"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sleeve = sculpt([
+    limb([[-1, 0, 9], [14, 0, 9], [29, 0, 9]], d: [[15, 16, 12], [15, 15, 12], [15, 16.5, 12]]),
+    raise(limb([[-6, 5, 14], [14, 4.6, 14], [34, 5.4, 14]], d: 1.8), by: -1, blend: 1),
+    raise(limb([[-6, -5, 14], [14, -4.6, 14], [34, -5.4, 14]], d: 1.8), by: -1, blend: 1)
+  ], blend: 1.5, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

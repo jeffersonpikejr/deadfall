@@ -1,0 +1,16 @@
+partdown 2
+part "Fork" {
+  material "PLA"
+  made by print
+  color "#a8a8a4"
+  // Lies flat with its handle along X, 24 mm long
+  sketch fork_plan on xy {
+    stem = slot(from: [-11, 0], to: [3, 0], width: 2.2, end_width: 1.6)
+    head = rect(4, 4.6, center: [4.5, 0], corner: 1)
+    t1 = slot(from: [5, -1.7], to: [11, -1.7], width: 1.1)
+    t2 = slot(from: [5, 0], to: [11, 0], width: 1.1)
+    t3 = slot(from: [5, 1.7], to: [11, 1.7], width: 1.1)
+  }
+  fork = extrude(fork_plan, 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

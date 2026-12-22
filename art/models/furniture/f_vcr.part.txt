@@ -1,0 +1,12 @@
+partdown 2
+part "Video recorder" {
+  material "PLA"
+  made by print
+  color "#63666a"
+  // The origin is the middle of its underside; faces -Y
+  sketch case_plan on xy { case_shape = rect(44, 32, corner: 1) }
+  case_body = extrude(case_plan, 9)
+  sketch slot_plan on xz(16) { mouth = rect(20, 3, center: [-8, 6]) }
+  mouth = cut(slot_plan, depth: 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

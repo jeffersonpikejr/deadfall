@@ -1,0 +1,10 @@
+partdown 2
+part "White panel with raised letters" {
+  material "PLA"
+  made by print
+  color "#f0f2f0"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  sketch plan on xy(16) { panel = rect(48, 14, center: [0, 3], corner: 2) - text("POLICE", height: 8.4, font: bold, at: [0, -1.2], align: center) }
+  panel = extrude(plan, 3.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

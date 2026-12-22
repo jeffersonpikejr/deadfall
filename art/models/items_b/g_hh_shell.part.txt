@@ -1,0 +1,17 @@
+partdown 2
+part "Hard hat" {
+  material "PLA"
+  made by print
+  color "#efb21e"
+  // Origin at the middle of the base, front toward -y
+  hat = sculpt([
+    group([ball([0, 3, 10], d: [66, 76, 72]), cut(slab(rect(160, 160), 60, on: xy, at: [0, 0, -20]), blend: 0.6)]),
+    slab(ellipse(78, 90), 5.4, on: xy, round: 3, at: [0, 2, 11.5], blend: 2.5),
+    slab(ellipse(58, 46), 5.4, on: xy, round: 3, turn: [9 deg, 0, 0], at: [0, -33, 10], blend: 3),
+    raise(slab(rect(9, 92, corner: 4), 120, on: xy, at: [0, 4, 74]), by: 4, blend: 1.8),
+    raise(slab(rect(5, 66, corner: 2.5), 120, on: xy, at: [15, 6, 80]), by: 2.8, blend: 1.6),
+    raise(slab(rect(5, 66, corner: 2.5), 120, on: xy, at: [-15, 6, 80]), by: 2.8, blend: 1.6),
+    raise(ball([26, -10, 34], d: [12, 12, 12]), by: -1.4, blend: 4)
+  ], blend: 2, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

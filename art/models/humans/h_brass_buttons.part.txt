@@ -1,0 +1,16 @@
+partdown 2
+part "Brass buttons" {
+  material "PLA"
+  made by print
+  color "#b8934e"
+  // The origin is the middle of the hips; the neck is at z 41
+  solid = sculpt([
+    ball([0, -12.6, 31], d: [2.2, 1.8, 2.2]),
+    ball([0, -12.7, 26], d: [2.2, 1.8, 2.2]),
+    ball([0, -11.8, 21], d: [2.2, 1.8, 2.2]),
+    ball([0, -10.8, 16], d: [2.2, 1.8, 2.2]),
+    ball([0, -10.2, 11], d: [2.2, 1.8, 2.2]),
+    ball([0, -10, 6], d: [2.2, 1.8, 2.2]),
+    ball([8.5, -12.4, 28.4], d: [2, 1.8, 2], pair: true)
+  ], blend: 0.1, detail: 0.26)
+}

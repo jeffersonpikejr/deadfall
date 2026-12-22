@@ -1,0 +1,24 @@
+partdown 2
+part "Plank table top" {
+  material "PLA"
+  made by print
+  color "#9a7850"
+  // The origin is the floor under the middle; the top is at z 75
+  sketch top_plan on xy(69) { board = rect(104, 72, corner: 5) }
+  board = extrude(top_plan, 6)
+  worn = fillet(edges(board.top, board.sides), 1.6)
+  sketch gap_plan on xy(75) {
+    g1 = rect(84, 1.6, center: [0, -18])
+    g2 = rect(84, 1.6, center: [0, 0.5])
+    g3 = rect(84, 1.6, center: [0, 18])
+    e1 = rect(1.6, 72, center: [-42, 0])
+    e2 = rect(1.6, 72, center: [42, 0])
+  }
+  gaps = cut(gap_plan, depth: 2.4)
+  sketch nick_plan on xy(76) {
+    n1 = circle(d: 7, center: [20, -38])
+    n2 = circle(d: 5, center: [-54, 12])
+  }
+  nicks = cut(nick_plan, depth: 3.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

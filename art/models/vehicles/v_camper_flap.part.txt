@@ -1,0 +1,14 @@
+partdown 2
+part "Camper hatch flap" {
+  material "PLA"
+  made by print
+  color "#a8574a"
+  // The hatch cover, swung up and laid back against the roof. The hinge is the X axis at the origin; it runs toward +Y
+  body = sculpt([
+    slab(rect(62, 16, corner: 3), 3, on: xy, round: 2, at: [0, 8, 0]),
+    limb([[-31, 1, 0], [-31, 16, 0]], d: 3),
+    limb([[31, 1, 0], [31, 16, 0]], d: 3),
+    limb([[-31, 16, 0], [31, 16, 0]], d: 3)
+  ], blend: 0.8, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

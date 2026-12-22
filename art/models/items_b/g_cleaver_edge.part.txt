@@ -1,0 +1,10 @@
+partdown 2
+part "Kitchen cleaver ground edge" {
+  material "PLA"
+  made by print
+  color "#e4eaee"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch plan on xy(-3.5) { outline = path([34.6, -20], line([101.6, -20]), line([101.6, -30]), arc([36.5, -30], through: [69, -33])) }
+  edge = extrude(plan, 7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

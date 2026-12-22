@@ -1,0 +1,12 @@
+partdown 2
+part "Speaker of an alarm radio" {
+  material "PLA"
+  made by print
+  color "#e8dcc0"
+  // Origin at the middle of the radio's base
+  sketch plan on xz(15) { disc = circle(d: 42, center: [-17, 27]) }
+  disc = extrude(plan, 4)
+  sketch slot_plan on disc.front { slots = (rect(60, 3.4, center: [-17, 37]) + rect(60, 3.4, center: [-17, 30.4]) + rect(60, 3.4, center: [-17, 23.6]) + rect(60, 3.4, center: [-17, 17])) & circle(d: 33, center: [-17, 27]) }
+  slots = cut(slot_plan, depth: 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

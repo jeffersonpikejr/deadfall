@@ -1,0 +1,17 @@
+partdown 2
+part "Claw hammer head" {
+  material "PLA"
+  made by print
+  color "#aeb9c1"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  head = sculpt([
+    slab(rect(24, 22, corner: 3), 20, on: xy, round: 5, at: [86, 0, 0]),
+    slab(circle(d: 17), 14, on: xz, round: 2, at: [86, -15, 0]),
+    slab(circle(d: 25), 11, on: xz, round: 3, at: [86, -26, 0], blend: 1.4),
+    group([
+      limb([[86, 8, 0], [86, 22, 0], [79, 36, 0], [66, 44, 0]], d: [[20, 18, 18], [17, 15, 19], [13, 11, 20], [6, 5, 20]]),
+      cut(limb([[90, 27, 0], [79, 38, 0], [60, 50, 0]], d: [[5, 5, 2], [12, 12, 5], [14, 14, 8]]), blend: 0.8)
+    ])
+  ], blend: 3, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

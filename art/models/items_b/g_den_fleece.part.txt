@@ -1,0 +1,13 @@
+partdown 2
+part "Fleece collar and front edge" {
+  material "PLA"
+  made by print
+  color "#e8dcc0"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  fleece = sculpt([
+    limb([[-4, 14, 18], [-13, 24, 19], [-16, 34, 18], [-9, 43, 15], [0, 45, 14], [9, 43, 15], [16, 34, 18], [13, 24, 19], [4, 14, 18]], d: [[8, 8, 6], [13, 13, 9], [13, 13, 10], [11, 10, 10], [10, 9, 10], [11, 10, 10], [13, 13, 10], [13, 13, 9], [8, 8, 6]]),
+    limb([[-3.4, 16, 18], [-3.6, 0, 18.4], [-3.4, -31, 16.5]], d: [5, 4.4, 4.4]),
+    raise(ball([0, 20, 18], d: [200, 200, 60]), by: 1.5, rough: 3.6)
+  ], blend: 1.5, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

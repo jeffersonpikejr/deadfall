@@ -1,0 +1,16 @@
+partdown 2
+part "Duty shirt" {
+  material "PLA"
+  made by print
+  color "#5c6474"
+  // The origin is the middle of the hips; the neck is at z 41
+  shirt = sculpt([
+    limb([[0, 0, -2], [0, 0.5, 14], [0, 1, 30], [0, 1.5, 38]], d: [[30, 20, 10], [29, 19, 12], [36, 22, 16], [29, 17, 10]]),
+    limb([[9, 1.5, 38], [19, 1, 36]], d: [12, 12.5], pair: true, blend: 3),
+    limb([[18, 1, 37], [22, 0, 31]], d: [13.4, 13], pair: true, blend: 2),
+    limb([[-6.5, -1, 42], [0, -5.6, 40.4], [6.5, -1, 42], [0, 5.6, 43], [-6.5, -1, 42]], d: 3, blend: 0.8),
+    raise(limb([[-14, -8, 12], [-3, -10, 8], [9, -9, 11]], d: 2.4), by: -0.9, blend: 1.8),
+    raise(limb([[14, 8, 13], [2, 10, 9], [-10, 9, 12]], d: 2.4), by: -0.9, blend: 1.8),
+    raise(ball([0, 0, 20], d: [200, 200, 200]), by: 0.5, rough: 4.5)
+  ], blend: 3.5, detail: 0.5)
+}

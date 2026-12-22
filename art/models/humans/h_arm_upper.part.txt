@@ -1,0 +1,12 @@
+partdown 2
+part "Bare upper arm" {
+  material "PLA"
+  made by print
+  color "#c79a78"
+  // The origin is the shoulder; the elbow is at z -18. The left arm: its outside is +x
+  solid = sculpt([
+    limb([[0, 0, -1], [1, 0, -6], [0.2, 0, -18]], d: [11.4, 11, 8]),
+    ball([0, -1.6, -10.5], d: [8.6, 7.6, 11], blend: 3),
+    raise(limb([[4.6, -3, -6], [4.4, -3.4, -10], [2, -4, -14]], d: 1.2), by: -0.5, blend: 1.2)
+  ], blend: 2, detail: 0.35)
+}

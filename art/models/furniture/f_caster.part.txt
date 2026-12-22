@@ -1,0 +1,12 @@
+partdown 2
+part "Caster wheel" {
+  material "PLA"
+  made by print
+  color "#5f6164"
+  // A swivel wheel; the origin is the floor under it, 14 mm tall
+  sketch wheel_plan on yz(-2.4) { wheel = circle(d: 12, center: [0, 6]) }
+  wheel = extrude(wheel_plan, 4.8)
+  sketch fork_plan on xy(6) { fork = rect(8, 8, corner: 1) }
+  fork = extrude(fork_plan, 7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

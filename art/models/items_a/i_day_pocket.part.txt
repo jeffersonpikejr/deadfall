@@ -1,0 +1,13 @@
+partdown 2
+part "Front pocket of a school backpack" {
+  material "PLA"
+  made by print
+  color "#e0a63c"
+  // Origin at the middle of the backpack's base
+  pocket = sculpt([
+    slab(rect(48, 34, corner: 9), 20, on: xz, round: 13, at: [0, -18, 21]),
+    raise(limb([[-20, -28, 30], [0, -29, 29], [20, -28, 30]], d: 3), by: -2, blend: 2),
+    raise(ball([0, -20, 20], d: [100, 100, 100]), by: 0.6, rough: 9)
+  ], blend: 1, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

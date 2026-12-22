@@ -1,0 +1,15 @@
+partdown 2
+part "Headband with loose tails" {
+  material "PLA"
+  made by print
+  color "#d0a848"
+  // The origin is the neck joint; the crown is near z 26 and the face looks to -y
+  shape = sculpt([
+    ball([0, 1.9, 16.4], d: [27, 28.6, 25.4]),
+    keep(slab(rect(60, 60), 5.6, on: xy, at: [0, 0, 19], turn: [-7 deg, 0, 0]), blend: 0.5),
+    cut(ball([0, 1.9, 16.4], d: [23, 24.6, 21.6]), blend: 0.4),
+    ball([0.6, 15, 17.4], d: [4.4, 4, 4.6], blend: 0.8),
+    limb([[0.6, 15.4, 17.6], [4.6, 20, 18], [5.4, 26, 14]], d: [[3, 3, 3], [4.6, 3, 2.2], [4, 3, 1.4]], blend: 0.5),
+    limb([[0.4, 15.4, 17.2], [-3, 20, 15], [-6.4, 24.6, 15.6]], d: [[3, 3, 3], [4.4, 3, 2.2], [3.4, 3, 1.4]], blend: 0.5)
+  ], blend: 0.6, detail: 0.33)
+}

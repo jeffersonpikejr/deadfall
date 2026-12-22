@@ -1,0 +1,16 @@
+partdown 2
+part "Low television stand" {
+  material "PLA"
+  made by print
+  color "#7a5c40"
+  // The origin is the floor under its middle; the top is at z 26
+  sketch side_plan on yz(-53) { outline = rect(52, 26, center: [0, 13]) }
+  box = extrude(side_plan, 106)
+  sketch shelf_plan on xz(26) {
+    left_bay = rect(56, 13, center: [-20, 13])
+    right_bay = rect(36, 13, center: [31, 13])
+  }
+  bays = cut(shelf_plan, depth: 40)
+  soft_edge = fillet(edges(box.top, box.front + box.back + box.left + box.right), 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,20 @@
+partdown 2
+part "Gauze roll" {
+  material "PLA"
+  made by print
+  color "#e6dcc4"
+  // Origin on the floor under the roll; its axis runs along x and the tail lies toward -y
+  sketch side_view on yz {
+    roll = circle(d: 50, center: [0, 25])
+    tail = stroke([4, 1.8], spline([[-20, 1.8], [-40, 3], [-54, 9], [-66, 4]]), width: 4)
+    outline = roll + tail
+  }
+  body = extrude(side_view, 40, both: true)
+  sketch turns_plan on yz(20) {
+    a = circle(d: 41, center: [0, 25]) - circle(d: 36, center: [0, 25])
+    b = circle(d: 28, center: [0, 25]) - circle(d: 23, center: [0, 25])
+    c = circle(d: 13, center: [0, 25])
+  }
+  turns = cut(turns_plan, depth: 3.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

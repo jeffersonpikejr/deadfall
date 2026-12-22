@@ -1,0 +1,17 @@
+partdown 2
+part "Tumbled clothes" {
+  material "PLA"
+  made by print
+  color "#a8907c"
+  // A heap that fills an open drawer and trails over its front; in the drawer's place
+  heap = sculpt([
+    slab(rect(48, 26, corner: 6), 12, on: xy, round: 9, at: [-8, 20, 14]),
+    limb([[-30, 24, 17], [-12, 16, 20], [8, 24, 19], [14, 10, 18]], d: [9, 12, 11, 8]),
+    limb([[-16, 10, 18], [-14, 0, 23], [-15, -5, 17], [-17, -6, 4]], d: [[12, 9, 7], [15, 7, 6], [15, 5, 9], [11, 4, 8]]),
+    limb([[-24, 28, 16], [-2, 30, 18], [10, 28, 15]], d: [7, 9, 7]),
+    raise(limb([[-28, 20, 20], [-10, 26, 22], [8, 18, 22]], d: 2.4), by: -2, blend: 2.4),
+    raise(limb([[-14, 14, 22], [-13, 0, 25], [-15, -8, 12]], d: 2), by: -1.4, blend: 2),
+    raise(ball([0, 10, 14], d: [90, 70, 50]), by: 0.8, rough: 5)
+  ], blend: 2, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

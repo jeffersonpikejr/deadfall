@@ -1,0 +1,14 @@
+partdown 2
+part "Picture frame" {
+  material "PLA"
+  made by print
+  color "#8a7a5c"
+  // Stands on the origin and leans back, facing -Y; 20 by 24 mm
+  sketch rim_plan on xz { rim = rect(20, 24, center: [0, 12], corner: 1) - rect(14, 18, center: [0, 12]) }
+  rim = extrude(rim_plan, 2.6)
+  sketch back_plan on xz { back_board = rect(18, 22, center: [0, 12]) }
+  back_board = extrude(back_plan, 1)
+  sketch leg_plan on yz(-2) { leg = polygon([[-0.4, 16], [0.4, 18], [9, 0], [7, 0]]) }
+  leg = extrude(leg_plan, 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

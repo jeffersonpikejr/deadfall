@@ -1,0 +1,12 @@
+partdown 2
+part "Curled can lid" {
+  material "PLA"
+  made by print
+  color "#c9cdd0"
+  // Origin at the middle of the can's base; the lid stands at the back rim
+  sketch side_view on yz { curl = stroke([21, 54], spline([[28, 66], [33, 82], [33, 96], [27, 108]]), width: 3) }
+  sheet = extrude(side_view, 60, both: true)
+  sketch round_plan on xz { disc = circle(d: 50, center: [0, 83]) + rect(16, 14, center: [0, 57]) }
+  trimmed = cut(round_plan, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

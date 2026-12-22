@@ -1,0 +1,15 @@
+partdown 2
+part "Forearm guard and sleeve" {
+  material "PLA"
+  made by print
+  color "#565c62"
+  // Hard shell strapped along the forearm; origin at the elbow, wrist at z -16
+  guard = sculpt([
+    limb([[0, 0, 0], [0, 0.2, -7], [0, 0, -15]], d: [[10.4, 10.4, 9], [10.4, 10.6, 10], [8.6, 8.6, 6]]),
+    slab(polygon([[-4.4, 2], [4.4, 2], [4.8, -8], [3.4, -14.6], [-3.4, -14.6], [-4.8, -8]], corner: 1.4), 5, on: xz, round: 2.4, at: [0, -4.6, 0], blend: 0.5),
+    ball([0, -4.4, 1.4], d: [9.4, 6, 8], blend: 0.5),
+    raise(limb([[0, -8, -2], [0, -8, -13]], d: 1.6), by: 0.8, blend: 0.9),
+    raise(limb([[-5, -5, -6], [0, -8, -6], [5, -5, -6]], d: 1.4), by: -0.8, blend: 0.8),
+    raise(ball([0, 0, 20], d: [200, 200, 200]), by: 0.25, rough: 3)
+  ], blend: 1.6, detail: 0.35)
+}

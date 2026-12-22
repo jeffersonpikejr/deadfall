@@ -1,0 +1,17 @@
+partdown 2
+part "Red route on a map" {
+  material "PLA"
+  made by print
+  color "#c8322c"
+  // Origin at the map's middle
+  sketch side_view on xz { sheet = polygon([[-50, 1], [-25, 12], [0, 1], [25, 12], [50, 1], [50, 5.2], [25, 16.2], [0, 5.2], [-25, 16.2], [-50, 5.2]]) }
+  sheet = extrude(side_view, 70, both: true)
+  sketch route_plan on xy {
+    line_a = stroke([[-38, -22], [-22, -22], [-22, 4], [6, 4], [6, -12], [30, -12]], width: 5.5)
+    mark = turn(rect(21, 6.5), 45 deg) + turn(rect(21, 6.5), -45 deg)
+    start = circle(d: 11, center: [-38, -22])
+    outline = line_a + start + move(mark, by: [34, 12]) + stroke([[30, -14], [32, 4]], width: 5.5)
+  }
+  route = cut(route_plan, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

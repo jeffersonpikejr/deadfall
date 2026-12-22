@@ -1,0 +1,21 @@
+partdown 2
+part "Pair of jeans" {
+  material "PLA"
+  made by print
+  color "#4a78b4"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  jeans = sculpt([
+    slab(polygon([[-20, 43], [20, 43], [23, 26], [24, 12], [-24, 12], [-23, 26]], corner: 4), 14, on: xy, round: 10, at: [0, 0, 7.5]),
+    limb([[-12, 18, 7.5], [-15, -8, 7.5], [-20, -32, 7]], d: [[24, 24, 14], [21, 20, 14], [18, 18, 12]]),
+    limb([[12, 18, 7.5], [17, -6, 7.5], [26, -29, 7]], d: [[24, 24, 14], [21, 20, 14], [18, 18, 12]]),
+    raise(limb([[0, 40, 15], [0.6, 28, 15], [0, 10, 13]], d: 2), by: -2, blend: 1.2),
+    raise(limb([[-1, 12, 14], [-7, 16, 15], [-18, 14, 14]], d: 3), by: 1.4, blend: 3),
+    raise(limb([[1, 12, 14], [8, 17, 15], [18, 14, 14]], d: 3), by: 1.4, blend: 3),
+    raise(limb([[-24, -6, 13], [-16, -9, 15], [-7, -5, 13]], d: 3), by: 1.6, blend: 3),
+    raise(limb([[-24, -12, 13], [-17, -16, 15], [-8, -14, 13]], d: 3), by: -1.4, blend: 3),
+    raise(limb([[9, -2, 13], [17, -6, 15], [26, -2, 13]], d: 3), by: 1.6, blend: 3),
+    raise(limb([[12, -10, 13], [20, -14, 15], [29, -10, 13]], d: 3), by: -1.4, blend: 3),
+    raise(ball([0, 0, 9], d: [240, 240, 240]), by: 0.7, rough: 9)
+  ], blend: 2.5, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

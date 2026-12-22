@@ -1,0 +1,15 @@
+partdown 2
+part "Window and cross of an auto-injector pen" {
+  material "PLA"
+  made by print
+  color "#3f6a9a"
+  // Origin at the pen's middle, long side along x
+  sketch half on xy { half = polygon([[-18, 10], [-18, 13.4], [27, 13.4], [27, 10]]) }
+  ring = revolve(half, axis: x)
+  sketch cross_plan on xy {
+    cross = rect(18, 6.5) + rect(6.5, 18)
+    bar = rect(4, 40, center: [23, 0])
+  }
+  cross = cut(cross_plan, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

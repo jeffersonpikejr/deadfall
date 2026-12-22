@@ -1,0 +1,12 @@
+partdown 2
+part "Helmet front shield and band" {
+  material "PLA"
+  made by print
+  color "#c9a04a"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    slab(polygon([[-5, 17], [5, 17], [6, 25], [3.4, 29], [0, 33], [-3.4, 29], [-6, 25]], corner: 0.8), 2.4, on: xz, round: 0.8, turn: [-14 deg, 0 deg, 0 deg], at: [0, -13.6, -0.4]),
+    limb([[0, 0.8, 19.6], [0, 0.8, 21]], d: [[25.6, 29, 1], [25.4, 28.8, 1]], blend: 0.3),
+    ball([0, -10, 31.4], d: [3, 3, 3], blend: 0.6)
+  ], blend: 0.4, detail: 0.36)
+}

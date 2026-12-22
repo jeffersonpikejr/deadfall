@@ -1,0 +1,13 @@
+partdown 2
+part "End panels and zip of a duffel bag" {
+  material "PLA"
+  made by print
+  color "#5a6c84"
+  // Origin under the bag's middle, long side along x
+  ends = sculpt([
+    slab(circle(d: 37), 6, on: yz, round: 3, at: [41, 0, 23]),
+    slab(circle(d: 37), 6, on: yz, round: 3, at: [-41, 0, 23]),
+    limb([[-34, 0, 47], [0, 0, 45.5], [34, 0, 47]], d: 5)
+  ], blend: 0.5, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

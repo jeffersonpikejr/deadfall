@@ -1,0 +1,10 @@
+partdown 2
+part "Golf iron ferrule" {
+  material "PLA"
+  made by print
+  color "#c8402e"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch ring_plan on yz(62) { ring = circle(d: 11.6) }
+  ring = extrude(ring_plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

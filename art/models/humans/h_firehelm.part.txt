@@ -1,0 +1,18 @@
+partdown 2
+part "Firefighter's helmet" {
+  material "PLA"
+  made by print
+  color "#a83c30"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    group([ball([0, 1, 18.4], d: [24.6, 28, 25]), cut(slab(rect(80, 80), 30, on: xy, at: [0, 0, 2.6]), blend: 0.3)]),
+    slab(spline([[0, -17.4], [11.4, -13], [14.6, -1], [12.8, 13], [8.4, 25], [0, 28.4], [-8.4, 25], [-12.8, 13], [-14.6, -1], [-11.4, -13]]), 2.2, on: xy, round: 1, turn: [-5 deg, 0 deg, 0 deg], at: [0, 0, 17.4], blend: 1),
+    raise(limb([[13, -6, 18], [13.6, 6, 18], [9, 22, 16], [0, 26.6, 15.4], [-9, 22, 16], [-13.6, 6, 18], [-13, -6, 18]], d: 1.6), by: 0.9, blend: 0.8),
+    raise(slab(rect(2.6, 60), 60, on: xy, at: [0, 1, 30]), by: 1.7, blend: 0.7),
+    raise(slab(rect(1.8, 60), 60, on: xy, turn: [0 deg, 0 deg, 45 deg], at: [0, 1, 42]), by: 1.2, blend: 0.7),
+    raise(slab(rect(1.8, 60), 60, on: xy, turn: [0 deg, 0 deg, 90 deg], at: [0, 1, 42]), by: 1.2, blend: 0.7),
+    raise(slab(rect(1.8, 60), 60, on: xy, turn: [0 deg, 0 deg, 135 deg], at: [0, 1, 42]), by: 1.2, blend: 0.7),
+    ball([0, 1, 31], d: [5, 5, 3], blend: 0.5),
+    raise(ball([0, 4, 20], d: [60, 80, 60]), by: 0.15, rough: 3.4)
+  ], blend: 1, detail: 0.4)
+}

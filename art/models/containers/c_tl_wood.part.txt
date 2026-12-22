@@ -1,0 +1,11 @@
+partdown 2
+part "Hammer handle" {
+  material "PLA"
+  made by print
+  color "#a07a48"
+  // Origin: middle, lying flat along X
+  body = sculpt([
+    limb([[-20, 0, 2.4], [-6, 0, 2.4], [14, 0, 2.4]], d: [[8, 5.4, 4.6], [7, 4.6, 4.4], [7, 4, 4]])
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

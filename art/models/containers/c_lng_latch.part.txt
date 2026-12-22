@@ -1,0 +1,12 @@
+partdown 2
+part "Case latch" {
+  material "PLA"
+  made by print
+  color "#a8a8a2"
+  // Origin: middle, on the front face. It sticks out toward -Y
+  body = sculpt([
+    slab(rect(11, 13, corner: 1.5), 3, on: xz, round: 1, at: [0, -1, 0]),
+    slab(rect(7, 6, corner: 1), 3, on: xz, round: 1, at: [0, -3, 2])
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

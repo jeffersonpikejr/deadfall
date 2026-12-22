@@ -1,0 +1,12 @@
+partdown 2
+part "Dial bezel" {
+  material "PLA"
+  made by print
+  color "#5c6048"
+  // Origin: the radio base
+  body = sculpt([
+    slab(circle(d: 23), 3.6, on: xy, round: 1, at: [15, -10.2, 21.6], turn: [43 deg, 0, 0]),
+    cut(slab(circle(d: 18), 12, on: xy, at: [15, -13, 24.6], turn: [43 deg, 0, 0]), blend: 0.3)
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

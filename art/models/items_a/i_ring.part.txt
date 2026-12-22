@@ -1,0 +1,10 @@
+partdown 2
+part "Key ring" {
+  material "PLA"
+  made by print
+  color "#c9a24a"
+  // Origin at the ring's middle
+  sketch section on xz { wire = circle(d: 5.6, center: [15, 0]) }
+  ring = revolve(section, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

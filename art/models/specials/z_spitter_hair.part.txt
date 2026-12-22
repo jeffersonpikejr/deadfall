@@ -1,0 +1,19 @@
+partdown 2
+part "Lank hair" {
+  material "PLA"
+  made by print
+  color "#665d48"
+  // Thinning hair combed back by sweat; the origin is the base of the neck
+  hair = sculpt([
+    ball([0, 1.2, 14], d: [20.6, 23, 19.9]),
+    keep(slab(polygon([[-5.4, -7], [-4, -3], [-2, -5], [-1, 1], [1.6, -3.4], [3, 2], [5.4, -4.6], [6.6, 0], [9, -3], [9.6, 3], [13, 4], [13, 16], [-13, 16], [-13, 3], [-9.4, 1], [-8.4, -3.4], [-6.6, -1]]), 80, on: xy), blend: 0.2),
+    cut(slab(rect(80, 80), 40, on: xy, at: [0, 0, -9]), blend: 0.4),
+    raise(limb([[-7, 2, 21.25], [-6.4, 8, 19]], d: 1.1), by: -0.8, blend: 1),
+    raise(limb([[-4.4, -3, 22], [-4, 4, 22.75], [-3.6, 10, 19.25]], d: 1.1), by: -0.8, blend: 1),
+    raise(limb([[-1.4, 2, 23.75], [-1, 6, 22.75], [-1, 11, 19]], d: 1.1), by: -0.8, blend: 1),
+    raise(limb([[1.8, -1, 23.5], [1.6, 5, 23.25], [1.6, 11, 18.75]], d: 1.1), by: -0.8, blend: 1),
+    raise(limb([[4.6, 1, 22.75], [4.4, 6, 21.75], [4, 10, 19]], d: 1.1), by: -0.8, blend: 1),
+    raise(limb([[7, 0, 21], [7.2, 7, 19]], d: 1.1), by: -0.8, blend: 1),
+    raise(ball([0, 0, 20], d: [200, 200, 200]), by: 0.35, rough: 1.6)
+  ], blend: 0.4, detail: 0.32)
+}

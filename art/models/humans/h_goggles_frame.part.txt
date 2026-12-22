@@ -1,0 +1,12 @@
+partdown 2
+part "Goggle frames and strap" {
+  material "PLA"
+  made by print
+  color "#6a5a48"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    limb([[-10.4, -1, 20.6], [-8.6, -7, 22], [0, -10.4, 22.6], [8.6, -7, 22], [10.4, -1, 20.6], [9.4, 7, 19.4], [0, 12.8, 18.6], [-9.4, 7, 19.4], [-10.4, -1, 20.6]], d: [[1.6, 2, 3.4]]),
+    limb([[4.9, -8.7, 22.4], [5.2, -10.6, 23.4]], d: [8.4, 8], pair: true, blend: 0.8),
+    limb([[-2, -10.4, 22.8], [2, -10.4, 22.8]], d: 2.6, blend: 0.6)
+  ], blend: 0.6, detail: 0.33)
+}

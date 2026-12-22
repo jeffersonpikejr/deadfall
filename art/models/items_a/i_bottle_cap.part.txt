@@ -1,0 +1,11 @@
+partdown 2
+part "Ribbed bottle cap" {
+  material "PLA"
+  made by print
+  color "#2f6fb0"
+  // Origin at the middle of the cap's base
+  sketch plan on xy { outline = circle(d: 22) - spin(circle(d: 2.6, center: [11.4, 0]), count: 14) }
+  cap = extrude(plan, 13)
+  rim = chamfer(edges(cap.top), 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Wrench" {
+  material "PLA"
+  made by print
+  color "#a0a2a0"
+  // Origin: middle, lying flat along X
+  body = sculpt([
+    slab(slot(from: [-13, 0], to: [13, 0], width: 5.4) + circle(d: 13, center: [16, 0]) + circle(d: 11, center: [-16, 0]) - rect(9, 5.4, center: [20.5, 0]) - circle(d: 5.4, center: [-16, 0]), 3.6, on: xy, round: 1, at: [0, 0, 1.8])
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

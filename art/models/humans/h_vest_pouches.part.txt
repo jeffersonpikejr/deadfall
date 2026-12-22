@@ -1,0 +1,17 @@
+partdown 2
+part "Closed pouches" {
+  material "PLA"
+  made by print
+  color "#3e4c68"
+  // The origin is the middle of the hips; the neck is at z 41
+  solid = sculpt([
+    slab(rect(7.6, 9.4, corner: 1.2), 5.6, on: xz, round: 1.6, at: [-9.4, -12.67, 15.6]),
+    slab(rect(8.4, 4, corner: 1), 6.8, on: xz, round: 1.6, at: [-9.4, -12.77, 19], blend: 0.2),
+    slab(rect(7.6, 9.4, corner: 1.2), 5.6, on: xz, round: 1.6, at: [0, -13.8, 15.6]),
+    slab(rect(8.4, 4, corner: 1), 6.8, on: xz, round: 1.6, at: [0, -13.9, 19], blend: 0.2),
+    slab(rect(7.6, 9.4, corner: 1.2), 5.6, on: xz, round: 1.6, at: [9.4, -12.67, 15.6]),
+    slab(rect(8.4, 4, corner: 1), 6.8, on: xz, round: 1.6, at: [9.4, -12.77, 19], blend: 0.2),
+    slab(rect(7, 5, corner: 1), 4.4, on: xz, round: 1.4, at: [-7.6, -14, 29.4]),
+    slab(rect(8, 5.4, corner: 1), 4.4, on: xz, round: 1.4, at: [7.6, -14, 29.4])
+  ], blend: 0.4, detail: 0.36)
+}

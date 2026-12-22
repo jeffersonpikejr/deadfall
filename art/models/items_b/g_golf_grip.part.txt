@@ -1,0 +1,16 @@
+partdown 2
+part "Golf club grip" {
+  material "PLA"
+  made by print
+  color "#2f8a62"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  grip = sculpt([
+    limb([[-7, 0, 0], [10, 0, 0], [27, 0, 0]], d: [12.4, 11, 9.8]),
+    raise(slab(rect(40, 40), 1.8, on: yz, turn: [0, 0, 20 deg], at: [-3, 0, 0]), by: -1.2, blend: 0.8),
+    raise(slab(rect(40, 40), 1.8, on: yz, turn: [0, 0, 20 deg], at: [4, 0, 0]), by: -1.2, blend: 0.8),
+    raise(slab(rect(40, 40), 1.8, on: yz, turn: [0, 0, 20 deg], at: [11, 0, 0]), by: -1.2, blend: 0.8),
+    raise(slab(rect(40, 40), 1.8, on: yz, turn: [0, 0, 20 deg], at: [18, 0, 0]), by: -1.2, blend: 0.8),
+    raise(slab(rect(40, 40), 1.8, on: yz, turn: [0, 0, 20 deg], at: [25, 0, 0]), by: -1.2, blend: 0.8)
+  ], blend: 1, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

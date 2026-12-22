@@ -1,0 +1,14 @@
+partdown 2
+part "Knitted throw" {
+  material "PLA"
+  made by print
+  color "#a89a84"
+  // Draped over the sofa's left arm; in the sofa's place
+  let strand = formula(y, a, is: limb([[-58, y, 22 + a], [-57.5, y, 40], [-54, y, 53], [-46, y, 57.4], [-38, y, 53], [-34, y, 47], [-24 + a, y + 1, 46.6]], d: 4.8))
+  wool = sculpt([
+    strand(-18, 0), strand(-14, 2), strand(-10, -1), strand(-6, 1), strand(-2, 3), strand(2, 0), strand(6, 2),
+    limb([[-58, -18, 23], [-59, -6, 23], [-58, 6, 24]], d: 5),
+    raise(ball([-46, 0, 40], d: [60, 60, 60]), by: 0.5, rough: 4)
+  ], blend: 1.2, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

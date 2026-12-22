@@ -1,0 +1,13 @@
+partdown 2
+part "Boxy short sleeve" {
+  material "PLA"
+  made by print
+  color "#4f8a88"
+  // The origin is the shoulder; the elbow is at z -18
+  shape = sculpt([
+    limb([[0, 0, 0], [0.6, 0, -6], [1, 0, -11]], d: [[13, 12.6, 10], [13.6, 13, 8], [14.6, 14, 6]]),
+    cut(slab(rect(40, 40), 10, on: xy, at: [0, 0, -16], turn: [0, 6 deg, 0]), blend: 0.5),
+    raise(slab(rect(40, 40), 2, on: xy, at: [0, 0, -9.6], turn: [0, 6 deg, 0]), by: 0.5, blend: 0.6),
+    raise(limb([[-6, -2, -2], [0, -6.4, -5], [6, -3, -3]], d: 2), by: -0.8, blend: 1.4)
+  ], blend: 2, detail: 0.38)
+}

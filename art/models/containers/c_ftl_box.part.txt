@@ -1,0 +1,13 @@
+partdown 2
+part "Footlocker" {
+  material "PLA"
+  made by print
+  color "#5c6a74"
+  // Origin: floor, middle. A fiberboard trunk, open at the top
+  body = sculpt([
+    slab(rect(102, 56, corner: 3), 32, on: xy, round: 2, at: [0, 0, 17]),
+    cut(slab(rect(94, 48, corner: 2), 40, on: xy, round: 1, at: [0, 0, 25]), blend: 0.5),
+    raise(ball([0, 0, 60], d: [400, 400, 400]), by: 0.35, rough: 14)
+  ], blend: 0.8, detail: 0.95)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

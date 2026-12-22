@@ -1,0 +1,15 @@
+partdown 2
+part "Folded rag" {
+  material "PLA"
+  made by print
+  color "#cbbf9f"
+  // Origin at the middle of the underside
+  rag = sculpt([
+    slab(rect(76, 56, corner: 8), 9, on: xy, round: 9, at: [0, 0, 5]),
+    slab(rect(74, 53, corner: 9), 9, on: xy, round: 9, at: [0, 2, 12], turn: [0, 0, 2 deg]),
+    raise(limb([[-30, -12, 17], [-6, -8, 17], [20, -16, 17]], d: 4), by: 1.8, blend: 6),
+    raise(limb([[-20, 18, 17], [8, 12, 17], [30, 16, 17]], d: 4), by: 1.6, blend: 6),
+    raise(ball([0, 0, 8], d: [200, 200, 200]), by: 0.9, rough: 14)
+  ], blend: 0.6, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

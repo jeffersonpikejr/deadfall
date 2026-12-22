@@ -1,0 +1,12 @@
+partdown 2
+part "Water drop" {
+  material "PLA"
+  made by print
+  color "#7cd0f4"
+  // Origin at the middle of the drop
+  drop = sculpt([
+    ball([0, 0, 0], d: 17),
+    limb([[0, 0, 3], [0, 0, 10], [0, 0, 17]], d: [14, 8, 2])
+  ], blend: 4, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,20 @@
+partdown 2
+part "Rock, broad" {
+  material "PLA"
+  made by print
+  color "#8e8c84"
+  // The ground is z 0
+  rock = sculpt([
+    ball([0, 0, 7], d: [44, 34, 29.9]),
+    ball([8.8, -4.1, 6.6], d: [30.8, 23.8, 22]),
+    cut(slab(rect(90, 90), 30, on: xy, turn: [0 deg, 37 deg, 26 deg], at: [15.5, 7.7, 29.8]), blend: 0.8),
+    cut(slab(rect(90, 90), 30, on: xy, turn: [0 deg, 33 deg, 54 deg], at: [9.1, 12.5, 31.1]), blend: 0.8),
+    cut(slab(rect(90, 90), 30, on: xy, turn: [0 deg, 67 deg, 105 deg], at: [-7.1, 26.4, 18.7]), blend: 0.8),
+    cut(slab(rect(90, 90), 30, on: xy, turn: [0 deg, 57 deg, 174 deg], at: [-26, 2.7, 23.8]), blend: 0.8),
+    cut(slab(rect(90, 90), 30, on: xy, turn: [0 deg, 62 deg, 227 deg], at: [-18.4, -19.6, 21.2]), blend: 0.8),
+    cut(slab(rect(90, 90), 30, on: xy, turn: [0 deg, 41 deg, 278 deg], at: [2.8, -18.7, 28.5]), blend: 0.8),
+    cut(slab(rect(90, 90), 30, on: xy, turn: [0 deg, 65 deg, 330 deg], at: [25.3, -14.8, 20.8]), blend: 0.8),
+    raise(ball([0, 0, 0], d: [120, 120, 120]), by: 0.5, rough: 3)
+  ], blend: 2, detail: 0.55)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

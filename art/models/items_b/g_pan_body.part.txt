@@ -1,0 +1,20 @@
+partdown 2
+part "Cast-iron frying pan" {
+  material "PLA"
+  made by print
+  color "#5f666e"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  pan = sculpt([
+    group([
+      slab(circle(d: 68), 17, on: xy, round: 6, at: [67, 0, 6.5]),
+      ball([67, 33, 12], d: [16, 12, 7]),
+      ball([67, -33, 12], d: [16, 12, 7]),
+      cut(slab(circle(d: 58), 16, on: xy, round: 5, at: [67, 0, 13]), blend: 1.5),
+      cut(ball([67, 34, 17], d: [11, 16, 11]), blend: 1),
+      cut(ball([67, -34, 17], d: [11, 16, 11]), blend: 1)
+    ], blend: 2),
+    limb([[-8, 0, 9], [12, 0, 9], [36, 0, 9]], d: [[17, 17, 8], [12, 12, 8], [16, 16, 8]]),
+    cut(limb([[-10, 0, 0], [-10, 0, 20]], d: 6), blend: 0.8)
+  ], blend: 3, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

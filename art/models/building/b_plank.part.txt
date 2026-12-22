@@ -1,0 +1,15 @@
+partdown 2
+part "Floor plank" {
+  material "PLA"
+  made by print
+  color "#8a7050"
+  // Origin at the middle of its underside; the grain runs along x
+  body = sculpt([
+    slab(rect(127, 31, corner: 1), 6, on: xy, round: 1.8, at: [0, 0, 3]),
+    raise(limb([[-60, 6, 6], [-20, 8, 6], [30, 5, 6], [60, 7, 6]], d: 2.4), by: -0.6, blend: 1.6),
+    raise(limb([[-60, -7, 6], [10, -9, 6], [60, -6, 6]], d: 2), by: -0.5, blend: 1.6),
+    raise(ball([24, -2, 6], d: [9, 6, 5]), by: -0.7, blend: 2),
+    raise(ball([0, 0, 3], d: [240, 60, 20]), by: 0.35, rough: 6)
+  ], blend: 1, detail: 1.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

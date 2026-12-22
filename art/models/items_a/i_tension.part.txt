@@ -1,0 +1,15 @@
+partdown 2
+part "Flat tension wrench" {
+  material "PLA"
+  made by print
+  color "#b4bbc2"
+  // Origin at the hole; the bent foot is toward -y
+  sketch plan on xy {
+    bar = stroke([[0, 4], [0, -68], [21, -72]], width: 9)
+    eye_pad = circle(d: 15)
+    eye = circle(d: 7)
+    outline = bar + eye_pad - eye
+  }
+  bar = extrude(plan, 4, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Parks on a map" {
+  material "PLA"
+  made by print
+  color "#8fae72"
+  // Origin at the map's middle
+  sketch side_view on xz { sheet = polygon([[-50, 1], [-25, 12], [0, 1], [25, 12], [50, 1], [50, 3.8], [25, 14.8], [0, 3.8], [-25, 14.8], [-50, 3.8]]) }
+  sheet = extrude(side_view, 70, both: true)
+  sketch land_plan on xy {
+    a = polygon([[-46, 8], [-28, 10], [-26, 30], [-46, 31]], corner: 4)
+    b = polygon([[-14, -31], [2, -31], [0, -14], [-13, -10]], corner: 4)
+  }
+  land = cut(land_plan, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

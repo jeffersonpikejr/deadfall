@@ -1,0 +1,13 @@
+partdown 2
+part "Spitter upper arm" {
+  material "PLA"
+  made by print
+  color "#97945e"
+  // Origin at the shoulder; the elbow is at z -18
+  arm = sculpt([
+    limb([[0, 0, 0], [0.4, 0, -9], [0, 0, -18]], d: [10.6, 8.8, 7.4]),
+    ball([2.6, -2.4, -10], d: 4.4, blend: 1.4),
+    raise(limb([[-4, -3, -4], [0, -5, -6], [4, -3, -5]], d: 2), by: -0.8, blend: 1.6),
+    raise(ball([0, 0, 20], d: [200, 200, 200]), by: 0.4, rough: 4)
+  ], blend: 2, detail: 0.38)
+}

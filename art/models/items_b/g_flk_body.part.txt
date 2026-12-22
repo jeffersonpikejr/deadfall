@@ -1,0 +1,15 @@
+partdown 2
+part "Olive body armor" {
+  material "PLA"
+  made by print
+  color "#7f8a4a"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  vest = sculpt([
+    slab(polygon([[-25, -26], [-14, -36], [14, -36], [25, -26], [31, -20], [31, 2], [25, 10], [23, 20], [23, 34], [11, 37], [9, 28], [0, 24], [-9, 28], [-11, 37], [-23, 34], [-23, 20], [-25, 10], [-31, 2], [-31, -20]], corner: 3), 20, on: xy, round: 10, at: [0, 0, 10]),
+    slab(polygon([[-11, -30], [11, -30], [8, -46], [-8, -46]], corner: 3), 13, on: xy, round: 6, at: [0, 0, 8]),
+    raise(limb([[-30, 5, 17], [0, 4, 21], [30, 5, 17]], d: 2.2), by: -1.8, blend: 1.2),
+    raise(limb([[-13, -33, 18], [0, -31, 20], [13, -33, 18]], d: 2.2), by: -1.8, blend: 1.2),
+    raise(ball([0, 0, 9], d: [240, 240, 240]), by: 0.7, rough: 9)
+  ], blend: 1.5, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

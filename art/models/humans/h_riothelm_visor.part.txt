@@ -1,0 +1,10 @@
+partdown 2
+part "Clear visor" {
+  material "PLA"
+  made by print
+  color "#a9bcc4"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    group([ball([0, -2.4, 14], d: [26, 29.6, 28]), cut(ball([0, -2.4, 14], d: [24, 27.6, 27]), blend: 0.2), keep(slab(polygon([[-13.4, -3], [13.4, -3], [14, 22], [-14, 22]], corner: 2), 40, on: xz, at: [0, -24.6, 0]), blend: 0.4)])
+  ], blend: 0.6, detail: 0.4)
+}

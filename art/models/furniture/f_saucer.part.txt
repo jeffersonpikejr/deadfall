@@ -1,0 +1,10 @@
+partdown 2
+part "Pot saucer" {
+  material "PLA"
+  made by print
+  color "#9a5e44"
+  // A shallow dish under the pot
+  sketch half on xz { profile = polygon([[0, 0], [20, 0], [24, 4.4], [22.4, 4.8], [19, 1.6], [0, 1.6]]) }
+  dish = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

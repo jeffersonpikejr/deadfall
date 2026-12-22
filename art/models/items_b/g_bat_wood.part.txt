@@ -1,0 +1,12 @@
+partdown 2
+part "Wooden baseball bat" {
+  material "PLA"
+  made by print
+  color "#d09a56"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  bat = sculpt([
+    limb([[-8, 0, 0], [6, 0, 0], [24, 0, 0], [42, 0, 0], [58, 0, 0], [76, 0, 0], [89, 0, 0]], d: [10, 10, 11.5, 16, 21.5, 24, 23.5]),
+    slab(circle(d: 17), 6, on: yz, round: 4, at: [-10, 0, 0])
+  ], blend: 2, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

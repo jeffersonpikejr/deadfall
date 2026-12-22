@@ -1,0 +1,11 @@
+partdown 2
+part "Label band of a snack pouch" {
+  material "PLA"
+  made by print
+  color "#a8382c"
+  // Origin at the middle of the pouch's foot
+  band = sculpt([
+    slab(rect(63, 19, corner: 2), 31, on: xz, round: 5, at: [0, -1, 18])
+  ], blend: 1, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

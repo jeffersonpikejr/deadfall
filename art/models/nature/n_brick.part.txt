@@ -1,0 +1,14 @@
+partdown 2
+part "Broken brick" {
+  material "PLA"
+  made by print
+  color "#9a5a48"
+  // A brick along X with a snapped end at +X and two core holes; The ground is z 0
+  brick = sculpt([
+    slab(polygon([[-15, -7.5], [8, -7.5], [6, -3], [12, -1], [9, 3], [15, 7.5], [-15, 7.5]], corner: 0.5), 9.6, on: xy, round: 1.4, at: [0, 0, 4.8]),
+    cut(slab(circle(d: 5), 12, on: xy, at: [-8.5, 0, 8]), blend: 0.4),
+    cut(slab(circle(d: 5), 12, on: xy, at: [1, 0, 8]), blend: 0.4),
+    raise(ball([0, 0, 5], d: [60, 40, 30]), by: 0.6, rough: 3)
+  ], blend: 0.6, detail: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

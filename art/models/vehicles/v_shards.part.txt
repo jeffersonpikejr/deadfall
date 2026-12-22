@@ -1,0 +1,14 @@
+partdown 2
+part "Broken glass" {
+  material "PLA"
+  made by print
+  color "#a8bcc0"
+  // Crumbs of safety glass about 34 across, on the ground. The origin is their middle
+  sketch bits_plan on xy {
+    bits = repeat(rect(3.6, 3, turn: 20 deg), at: spread(ellipse(34, 20), step: 5.2, jitter: 2.4))
+    big = polygon([[-12, 8], [-5, 11], [-7, 4]])
+    big2 = polygon([[8, -9], [15, -6], [12, -1], [7, -3]])
+  }
+  bits = extrude(bits_plan, 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

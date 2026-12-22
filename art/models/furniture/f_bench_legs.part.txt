@@ -1,0 +1,17 @@
+partdown 2
+part "Bench legs" {
+  material "PLA"
+  made by print
+  color "#6f7576"
+  // Two cast-iron trestles with bolts through the boards; in the bench's place
+  sketch leg_plan on yz(-43) { leg = polygon([[-21, 0], [-15, 0], [-11, 30], [11, 30], [15, 0], [21, 0], [17, 34], [20, 40], [-20, 40], [-17, 34]], corner: 1.4) }
+  leg = extrude(leg_plan, 7)
+  sketch bolt_plan on xy(39) { bolts = repeat(circle(d: 3.6), at: row(from: [-39.5, -16.8], to: [-39.5, 16.8], count: 4)) }
+  bolts = extrude(bolt_plan, 6.8)
+  sketch tie_plan on yz(-40) { tie = circle(d: 4.4, center: [0, 20]) }
+  tie_bar = extrude(tie_plan, 80)
+  sketch web_plan on yz(-41.6) { web = rect(26, 5, center: [0, 20]) }
+  web = extrude(web_plan, 4)
+  other = mirror(leg + bolts + web, across: yz)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

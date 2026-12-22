@@ -1,0 +1,12 @@
+partdown 2
+part "Tent inside" {
+  material "PLA"
+  made by print
+  color "#5f5648"
+  // The dark behind the door and the ground sheet in front of it; same origin as the tent
+  inside = sculpt([
+    slab(polygon([[-28, -6], [-3, 66], [3, 66], [28, -6]]), 3, on: xz, at: [0, -39, -8], turn: [-30 deg, 0, 0]),
+    slab(rect(54, 34, corner: 2), 2.4, on: xy, round: 1, at: [0, -42, 0.8])
+  ], blend: 0.6, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

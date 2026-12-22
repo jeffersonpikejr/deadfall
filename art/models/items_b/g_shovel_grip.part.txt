@@ -1,0 +1,14 @@
+partdown 2
+part "Shovel D-grip" {
+  material "PLA"
+  made by print
+  color "#d0602c"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  grip = sculpt([
+    limb([[-12, -8.5, 0], [-12, 8.5, 0]], d: 6.5),
+    limb([[-12, 9, 0], [-5, 8, 0], [2, 2, 0]], d: [6, 6, 7]),
+    limb([[-12, -9, 0], [-5, -8, 0], [2, -2, 0]], d: [6, 6, 7]),
+    limb([[2, 0, 0], [11, 0, 0]], d: 10.5)
+  ], blend: 2, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

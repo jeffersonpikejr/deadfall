@@ -1,0 +1,16 @@
+partdown 2
+part "Wardrobe crown" {
+  material "PLA"
+  made by print
+  color "#8a6844"
+  // Origin: floor, middle. The molded cornice and top boards
+  body = sculpt([
+    slab(rect(106, 55, corner: 2), 6, on: xy, round: 2.5, at: [0, 2, 166]),
+    slab(rect(101, 52, corner: 2), 6, on: xy, round: 2, at: [0, 2.5, 161]),
+    raise(slab(rect(88, 38, corner: 1), 4, on: xy, at: [0, 3, 169]), by: -1.8, blend: 1.6),
+    cut(slab(rect(84, 0.9), 2.4, on: xy, at: [0, -4, 167.4]), blend: 0.7),
+    cut(slab(rect(84, 0.9), 2.4, on: xy, at: [0, 9, 167.4]), blend: 0.7),
+    raise(ball([-50, -24, 168], d: [14, 10, 8]), by: -1.6, blend: 3)
+  ], blend: 0.8, detail: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

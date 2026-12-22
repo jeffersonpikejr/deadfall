@@ -1,0 +1,12 @@
+partdown 2
+part "Fire axe grip and collar bands" {
+  material "PLA"
+  made by print
+  color "#5a5d62"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  bands = sculpt([
+    limb([[-3, -0.8, 0], [12, 1, 0], [22, 1.4, 0]], d: [[11.6, 12, 11], [12, 12.4, 11], [11.6, 12.2, 11]]),
+    slab(rect(13, 11, corner: 3), 5, on: yz, round: 1.5, at: [69, 0, 0])
+  ], blend: 1, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

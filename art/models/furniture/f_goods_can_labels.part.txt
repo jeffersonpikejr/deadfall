@@ -1,0 +1,13 @@
+partdown 2
+part "Can labels" {
+  material "PLA"
+  made by print
+  color "#a86a3c"
+  // Paper wrappers round the cans, in their place
+  let low = [[-11.4, -5.8], [0, -5.6], [11.4, -5.4], [-11.2, 5.8], [0.2, 6], [11.4, 6]]
+  sketch wrap_plan on xy(2.4) { wraps = repeat(circle(d: 11.2) - circle(d: 9), at: low) }
+  wraps = extrude(wrap_plan, 9.4)
+  sketch upper_plan on xy(16.4) { upper_wraps = repeat(circle(d: 11.2) - circle(d: 9), at: [[-5.4, 5.8], [6, 5.6]]) }
+  upper_wraps = extrude(upper_plan, 8.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

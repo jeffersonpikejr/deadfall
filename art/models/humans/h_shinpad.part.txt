@@ -1,0 +1,15 @@
+partdown 2
+part "Shin and knee guard" {
+  material "PLA"
+  made by print
+  color "#5c5f62"
+  // The origin is the knee; the ankle is at z -22, the ground at z -28
+  solid = sculpt([
+    limb([[0, -3.4, -5], [0, -3, -11], [0, -2.6, -18]], d: [[12, 8, 5], [12.4, 8.4, 8], [10.6, 7, 5]]),
+    ball([0, -2.6, 0.4], d: [12.6, 10.6, 10.4], blend: 0.5),
+    cut(ball([0, 5.6, -8], d: [30, 12, 50]), blend: 0.5),
+    raise(slab(rect(2.2, 40), 40, on: xz, at: [0, -10, -12]), by: 0.9, blend: 0.9),
+    raise(limb([[-5, -5, -3.6], [0, -8, -4], [5, -5, -3.6]], d: 1.2), by: -1, blend: 0.7),
+    raise(limb([[-4, -5.4, 1], [0, -8, 1.4], [4, -5.4, 1]], d: 1.4), by: 0.7, blend: 0.8)
+  ], blend: 1.2, detail: 0.36)
+}

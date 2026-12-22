@@ -1,0 +1,14 @@
+partdown 2
+part "Upper arm, long sleeve" {
+  material "PLA"
+  made by print
+  color "#8e9088"
+  // The origin is the shoulder; the elbow is at z -18
+  shape = sculpt([
+    limb([[0, 0, 0], [0.3, 0, -9], [0, 0, -18.6]], d: [12.6, 11.4, 10.6]),
+    raise(limb([[-6, -2, -4], [0, -6, -7], [6, -2, -5]], d: 2), by: -0.8, blend: 1.4),
+    raise(limb([[-6, -1, -12], [0, -6, -14.4], [6, -2, -12]], d: 2), by: -0.9, blend: 1.4),
+    raise(limb([[-6, 2, -9], [0, 6, -11], [6, 2, -14]], d: 2), by: -0.8, blend: 1.4),
+    raise(ball([0, 0, -9], d: [24, 24, 36]), by: 0.35, rough: 3)
+  ], blend: 2, detail: 0.38)
+}

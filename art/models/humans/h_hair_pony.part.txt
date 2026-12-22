@@ -1,0 +1,19 @@
+partdown 2
+part "Hair tied in a ponytail" {
+  material "PLA"
+  made by print
+  color "#6a4a34"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    ball([0, 1.7, 16.6], d: [19.2, 21.8, 20]),
+    cut(ball([0, -13.4, 11], d: [25, 20, 20.5]), blend: 1),
+    cut(ball([0, -1, 0], d: [44, 44, 18]), blend: 1),
+    limb([[0, 10.6, 20], [0, 16.4, 18.6], [1.2, 19, 11], [1.8, 17, 2]], d: [4.4, 7, 6.4, 2.2], blend: 1),
+    limb([[0, 12.4, 17.6], [0, 12.4, 21.4]], d: [5.4, 5.4], blend: 0.5),
+    raise(limb([[0, 15.4, 21.6], [0.8, 20.8, 16], [1.6, 21, 6]], d: 1.2), by: -0.8, blend: 0.8),
+    raise(limb([[-2.4, 15, 20], [-1.6, 20, 15], [0, 20, 6]], d: 1), by: -0.7, blend: 0.8),
+    raise(limb([[4, -8, 23], [5.6, 2, 25], [2, 11, 21]], d: 1.1), by: -0.6, blend: 0.9),
+    raise(limb([[-4, -8, 23], [-5.6, 2, 25], [-2, 11, 21]], d: 1.1), by: -0.6, blend: 0.9),
+    raise(ball([0, 2, 14], d: [44, 50, 44]), by: 0.4, rough: 1.6)
+  ], blend: 1.4, detail: 0.33)
+}

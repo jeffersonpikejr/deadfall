@@ -1,0 +1,12 @@
+partdown 2
+part "Water" {
+  material "PLA"
+  made by print
+  color "#6a8a94"
+  // Origin: middle of its top
+  body = sculpt([
+    slab(circle(d: 51), 3, on: xy, round: 0.6, at: [0, 0, -1.5]),
+    raise(ball([4, 6, 0], d: [30, 30, 6]), by: 0.5, blend: 8)
+  ], blend: 0.8, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

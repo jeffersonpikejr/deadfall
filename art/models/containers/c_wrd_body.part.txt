@@ -1,0 +1,15 @@
+partdown 2
+part "Wardrobe carcass" {
+  material "PLA"
+  made by print
+  color "#7c5c40"
+  // Origin: floor, middle. Open toward -Y above a base drawer
+  body = sculpt([
+    slab(rect(96, 48, corner: 2), 154, on: xy, round: 1.5, at: [0, 3, 84]),
+    slab(rect(98, 50, corner: 2), 14, on: xy, round: 2, at: [0, 2.5, 7]),
+    cut(slab(rect(86, 112, corner: 1), 60, on: xz, round: 0.5, at: [0, -15, 100]), blend: 0.5),
+    slab(rect(84, 20, corner: 1.5), 3, on: xz, round: 1.5, at: [0, -22, 28]),
+    raise(slab(rect(74, 12, corner: 1), 4, on: xz, at: [0, -23.5, 28]), by: -0.9, blend: 1.2)
+  ], blend: 0.8, detail: 1.1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

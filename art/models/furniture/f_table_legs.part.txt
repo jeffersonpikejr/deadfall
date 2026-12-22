@@ -1,0 +1,14 @@
+partdown 2
+part "Table legs" {
+  material "PLA"
+  made by print
+  color "#7d5f3f"
+  // Four square legs and the apron, in the table's place
+  sketch leg_plan on xy {
+    legs = repeat(rect(9, 9, corner: 1), at: grid(center: [0, 0], count: [2, 2], step: [84, 54]))
+  }
+  legs = extrude(leg_plan, 69)
+  sketch apron_plan on xy(56) { apron = rect(88, 58) - rect(80, 50) }
+  apron = extrude(apron_plan, 13)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

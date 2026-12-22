@@ -1,0 +1,15 @@
+partdown 2
+part "Shovel blade" {
+  material "PLA"
+  made by print
+  color "#93a6b2"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  blade = sculpt([
+    slab(polygon([[66, -16], [68, 0], [66, 16], [84, 17], [95, 11], [103, 0], [95, -11], [84, -17]], corner: 3), 6, on: xy, round: 3),
+    limb([[67, -14, 2], [66, 14, 2]], d: 5.5),
+    raise(ball([84, 9, 3], d: [26, 9, 16]), by: -2.4, blend: 3),
+    raise(ball([84, -9, 3], d: [26, 9, 16]), by: -2.4, blend: 3),
+    limb([[52, 0, 0], [66, 0, 1], [86, 0, 2]], d: [11, 11, 3.6])
+  ], blend: 2, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

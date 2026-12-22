@@ -1,0 +1,11 @@
+partdown 2
+part "Fur edge of the hood" {
+  material "PLA"
+  made by print
+  color "#c9b48c"
+  // The origin is the middle of the hips; the neck is at z 41
+  solid = sculpt([
+    limb([[2, -10.4, 36.6], [8, -7.6, 40.6], [11, 0, 43.6], [8.6, 7, 46], [0, 9.6, 47.4]], d: [[5, 5, 5], [5.6, 5.6, 5.6], [6, 6, 5.6], [6.4, 6.4, 5.6], [7, 6.4, 5.6]], pair: true),
+    raise(ball([0, 0, 42], d: [60, 60, 50]), by: 1.5, rough: 1.7)
+  ], blend: 1, detail: 0.34)
+}

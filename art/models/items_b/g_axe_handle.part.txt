@@ -1,0 +1,12 @@
+partdown 2
+part "Fire axe handle" {
+  material "PLA"
+  made by print
+  color "#d2ab6c"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  handle = sculpt([
+    limb([[-8, -2.5, 0], [0, 0, 0], [26, 1.5, 0], [60, 0, 0], [96, 0, 0]], d: [[12, 13, 10], [9.5, 9.5, 9], [10, 10.5, 9], [9.5, 9.5, 9], [10, 10, 9]]),
+    ball([-10, -5, 0], d: [9, 11, 9])
+  ], blend: 4, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

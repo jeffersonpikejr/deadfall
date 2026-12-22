@@ -1,0 +1,11 @@
+partdown 2
+part "Pickup cab windows" {
+  material "PLA"
+  made by print
+  color "#5a6a74"
+  // Same origin as the pickup body. The windscreen slopes 48 degrees
+  sketch s0 on xy(46) { outline = rect(72, 75, center: [31, 0], corner: 8) }
+  sketch s1 on xy(79) { outline = rect(42, 61, center: [18, 0], corner: 7) }
+  glass = loft([s0, s1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

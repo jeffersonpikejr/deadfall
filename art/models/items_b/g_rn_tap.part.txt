@@ -1,0 +1,14 @@
+partdown 2
+part "Rain barrel tap" {
+  material "PLA"
+  made by print
+  color "#e8c04a"
+  // Origin at the middle of the barrel base, standing up, front toward -y
+  tap = sculpt([
+    limb([[0, -26, 20], [0, -38, 20]], d: 8),
+    limb([[0, -38, 20], [0, -40, 12]], d: [8, 7]),
+    slab(rect(15, 5, corner: 2), 4.4, on: xy, round: 2, at: [0, -36, 28]),
+    limb([[0, -36, 21], [0, -36, 27]], d: 5)
+  ], blend: 1, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

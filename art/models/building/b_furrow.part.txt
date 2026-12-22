@@ -1,0 +1,12 @@
+partdown 2
+part "Plowed furrow" {
+  material "PLA"
+  made by print
+  color "#8a7356"
+  // One ridge along x, 256 mm long
+  body = sculpt([
+    limb([[-130, 0, 0], [-60, 1, 1], [0, -1, 0], [60, 1, 1], [130, 0, 0]], d: [[30, 26, 22]]),
+    raise(ball([0, 0, 6], d: [500, 60, 40]), by: 1.8, rough: 6)
+  ], blend: 3, detail: 2.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

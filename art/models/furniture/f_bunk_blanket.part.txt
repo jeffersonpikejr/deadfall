@@ -1,0 +1,18 @@
+partdown 2
+part "Army blanket" {
+  material "PLA"
+  made by print
+  color "#7f8466"
+  // A coarse blanket over the lower part of a bunk, one corner thrown back; on the mattress's origin
+  wool = sculpt([
+    slab(polygon([[-42, -50], [42, -50], [42, 6], [14, 22], [-42, 20]], corner: 4), 5, on: xy, round: 4, at: [0, 0, 12]),
+    slab(polygon([[-49, 2], [16, 4], [18, 13], [-49, 13]], corner: 2), 4, on: yz, round: 3, at: [-41, 0, 0]),
+    slab(polygon([[-49, 3], [2, 1], [4, 13], [-49, 13]], corner: 2), 4, on: yz, round: 3, at: [41, 0, 0]),
+    slab(polygon([[44, 5], [13, 23], [17, -6]], corner: 3), 4, on: xy, round: 4, at: [-1, 0, 15.6], turn: [0, 0, 0], blend: 0.4),
+    limb([[-41, 18, 13], [-14, 21, 15], [13, 21, 15.6]], d: [5, 7, 6], blend: 2),
+    limb([[-36, -8, 14], [-10, -2, 15], [12, -14, 14]], d: [4, 6, 4], blend: 4),
+    limb([[34, -20, 14], [8, -28, 15], [-18, -42, 14]], d: [4, 6, 4], blend: 4),
+    raise(ball([0, 0, 12], d: [200, 200, 60]), by: 0.8, rough: 8)
+  ], blend: 1.2, detail: 0.75)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Red cross on a gauze strip" {
+  material "PLA"
+  made by print
+  color "#c23a30"
+  // Origin on the floor under the roll, as for the gauze roll
+  sketch side_view on yz { skin = stroke([25, 52], spline([[8, 53.5], [-8, 50.5], [-20, 42], [-27, 26]]), width: 4) }
+  skin = extrude(side_view, 40, both: true)
+  sketch cross_plan on xy { cross = rect(24, 8.5, center: [0, -10]) + rect(8.5, 24, center: [0, -10]) }
+  cross = cut(cross_plan, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

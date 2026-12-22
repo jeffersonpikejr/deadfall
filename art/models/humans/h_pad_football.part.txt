@@ -1,0 +1,15 @@
+partdown 2
+part "Football shoulder pad, one side" {
+  material "PLA"
+  made by print
+  color "#c8c0aa"
+  // The origin is the middle of the hips; the neck is at z 41. The left shoulder
+  solid = sculpt([
+    group([limb([[12, 1, 41], [24, 0.6, 38.4]], d: [[12, 21, 8], [14, 19.6, 10]]), cut(limb([[8, 1, 36.6], [30, 0.6, 33.6]], d: [[12, 24, 9], [14, 22, 10]]), blend: 0.6)]),
+    group([limb([[10.4, 1, 44], [18.4, 0.8, 43]], d: [[8, 15.6, 5], [9, 14.6, 5.4]]), cut(limb([[6, 1, 40.6], [26, 0.8, 39.6]], d: [[8, 20, 5], [9, 20, 5]]), blend: 0.4)], blend: 0.3),
+    raise(slab(rect(1, 60), 60, on: xz, at: [22.6, 0, 40]), by: -0.9, blend: 0.8),
+    raise(limb([[16, -7, 42], [20, -8, 40], [25, -6, 38]], d: 1), by: -0.5, blend: 0.7),
+    ball([12.6, -4.6, 46.4], d: [2.2, 2.2, 1.6], blend: 0.2),
+    ball([12.6, 6, 46.4], d: [2.2, 2.2, 1.6], blend: 0.2)
+  ], blend: 1.4, detail: 0.38)
+}

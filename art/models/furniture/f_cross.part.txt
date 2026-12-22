@@ -1,0 +1,22 @@
+partdown 2
+part "Brass cross" {
+  material "PLA"
+  made by print
+  color "#b8943e"
+  // Stands on the origin and faces -Y; 46 mm tall with flared ends and a stepped foot
+  sketch cross_plan on xz(-2) {
+    upright = rect(5.4, 40, center: [0, 27])
+    beam = rect(28, 5.4, center: [0, 33])
+    end_top = polygon([[-2.7, 42], [2.7, 42], [4.6, 48], [-4.6, 48]])
+    end_l = polygon([[-10, 30.3], [-10, 35.7], [-16, 37.6], [-16, 28.4]])
+    end_r = polygon([[10, 30.3], [16, 28.4], [16, 37.6], [10, 35.7]])
+    halo = circle(d: 17, center: [0, 33]) - circle(d: 12.6, center: [0, 33])
+  }
+  cross_body = extrude(cross_plan, 4)
+  cross_edge = chamfer(edges(cross_body.end, cross_body.sides), 0.7)
+  sketch step_plan on xy { step_low = rect(20, 13, corner: 1) }
+  step_low = extrude(step_plan, 3.4)
+  sketch step_plan_b on xy(3) { step_high = rect(12, 9, corner: 1) }
+  step_high = extrude(step_plan_b, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

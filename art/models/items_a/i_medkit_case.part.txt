@@ -1,0 +1,13 @@
+partdown 2
+part "First-aid case" {
+  material "PLA"
+  made by print
+  color "#bf332c"
+  // Origin at the middle of the base
+  sketch plan on xz { outline = rect(92, 62, center: [0, 31], corner: 11) }
+  box = extrude(plan, 34, both: true)
+  soft = fillet(edges(box.start + box.end, box.sides), 4)
+  sketch seam_plan on xz { ring = rect(120, 100, center: [0, 31]) - rect(88, 58, center: [0, 31], corner: 9) }
+  seam = cut(seam_plan, depth: 4, from: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

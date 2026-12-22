@@ -1,0 +1,12 @@
+partdown 2
+part "Locker latch" {
+  material "PLA"
+  made by print
+  color "#a8a8a2"
+  // Origin: on the door face. It sticks out toward -Y
+  body = sculpt([
+    slab(rect(6, 18, corner: 1), 2.4, on: xz, round: 1, at: [0, -1, 0]),
+    slab(rect(4, 9, corner: 1), 4, on: xz, round: 1.4, at: [0, -3, -2])
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

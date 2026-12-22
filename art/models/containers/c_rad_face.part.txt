@@ -1,0 +1,16 @@
+partdown 2
+part "Radio controls" {
+  material "PLA"
+  made by print
+  color "#a8a490"
+  // Origin: the radio base. Pale knobs, a grille and switches on the sloped face
+  body = sculpt([
+    slab(circle(d: 8), 4.4, on: xy, round: 1.2, at: [-21, -13.6, 18.9], turn: [43 deg, 0, 0]),
+    slab(circle(d: 6), 4.4, on: xy, round: 1.2, at: [-11, -15.1, 17.55], turn: [43 deg, 0, 0]),
+    slab(circle(d: 6), 4.4, on: xy, round: 1.2, at: [-1, -15.1, 17.55], turn: [43 deg, 0, 0]),
+    slab(rect(16, 1.5, corner: 0.5), 2, on: xy, round: 0.5, at: [-16, -6.14, 24.92], turn: [43 deg, 0, 0]),
+    slab(rect(16, 1.5, corner: 0.5), 2, on: xy, round: 0.5, at: [-16, -3.54, 27.37], turn: [43 deg, 0, 0]),
+    slab(rect(16, 1.5, corner: 0.5), 2, on: xy, round: 0.5, at: [-16, -0.94, 29.82], turn: [43 deg, 0, 0])
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

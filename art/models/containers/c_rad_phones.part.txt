@@ -1,0 +1,15 @@
+partdown 2
+part "Headset" {
+  material "PLA"
+  made by print
+  color "#5a5a5c"
+  // Origin: middle, lying flat
+  body = sculpt([
+    limb([[-11, 0, 3.4], [-10, 12, 3.4], [0, 18, 3.4], [10, 12, 3.4], [11, 0, 3.4]], d: 3.2),
+    slab(circle(d: 13), 6, on: xy, round: 2, at: [-11, -3, 3.4]),
+    slab(circle(d: 13), 6, on: xy, round: 2, at: [11, -3, 3.4]),
+    cut(slab(circle(d: 6.6), 6, on: xy, round: 0.5, at: [-11, -3, 7]), blend: 0.6),
+    cut(slab(circle(d: 6.6), 6, on: xy, round: 0.5, at: [11, -3, 7]), blend: 0.6)
+  ], blend: 0.8, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

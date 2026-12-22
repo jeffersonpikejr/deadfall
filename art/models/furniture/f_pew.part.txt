@@ -1,0 +1,16 @@
+partdown 2
+part "Church pew" {
+  material "PLA"
+  made by print
+  color "#6a4a30"
+  // Exactly 128 mm wide, so neighbors join. It faces +Y: the back of the backrest is at -Y. The origin is the floor under its middle
+  sketch side_plan on yz(-64) {
+    seat_board = polygon([[-20, 38], [26, 41], [26, 46], [-20, 43]])
+    back_board = polygon([[-22, 8], [-16, 8], [-22, 82], [-28, 82]])
+    top_rail = rect(15, 8, center: [-25, 84], corner: 3)
+    kick_board = rect(4, 40, center: [18, 21])
+    foot_rail = rect(9, 9, center: [-20, 4.5])
+  }
+  profile = extrude(side_plan, 128)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

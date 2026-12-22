@@ -1,0 +1,15 @@
+partdown 2
+part "Television front" {
+  material "PLA"
+  made by print
+  color "#8a6e50"
+  // Faces -Y; the origin is the bottom middle of the front face
+  sketch face_plan on xz { panel = rect(84, 58, center: [0, 29], corner: 6) }
+  panel = extrude(face_plan, 12, down: true)
+  soft_edge = fillet(edges(panel.front, panel.sides), 2.4)
+  sketch screen_plan on xz { opening = rect(58, 47, center: [-9, 29], corner: 10) }
+  opening = cut(screen_plan, depth: 7)
+  sketch grille_plan on xz { slits = repeat(slot(from: [25.5, 0], to: [35.5, 0], width: 2.2), at: row(from: [0, 9], to: [0, 25], count: 5)) }
+  grille = cut(grille_plan, depth: 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

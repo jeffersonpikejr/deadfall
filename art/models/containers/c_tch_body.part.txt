@@ -1,0 +1,21 @@
+partdown 2
+part "Tool chest body" {
+  material "PLA"
+  made by print
+  color "#a04840"
+  // Origin: floor, middle. Open at the front for four drawers, and at the top for the tray
+  body = sculpt([
+    slab(rect(84, 48, corner: 3), 72, on: xy, round: 2, at: [0, 2, 49]),
+    cut(slab(rect(75, 58, corner: 1), 60, on: xz, at: [0, -14, 46]), blend: 0.4),
+    cut(slab(rect(76, 40, corner: 2), 16, on: xy, round: 1, at: [0, 2, 84]), blend: 0.5),
+    slab(rect(78, 40), 2.2, on: xy, round: 0.4, at: [0, 2, 31.5]),
+    slab(rect(78, 40), 2.2, on: xy, round: 0.4, at: [0, 2, 45.5]),
+    slab(rect(78, 40), 2.2, on: xy, round: 0.4, at: [0, 2, 59.5]),
+    slab(rect(86, 50, corner: 3), 5, on: xy, round: 2, at: [0, 2, 15]),
+    raise(limb([[-42, -14, 28], [-42, 18, 28]], d: 3), by: -0.9, blend: 1.5),
+    raise(limb([[42, -14, 28], [42, 18, 28]], d: 3), by: -0.9, blend: 1.5),
+    raise(limb([[-42, -14, 64], [-42, 18, 64]], d: 3), by: -0.9, blend: 1.5),
+    raise(limb([[42, -14, 64], [42, 18, 64]], d: 3), by: -0.9, blend: 1.5)
+  ], blend: 0.8, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

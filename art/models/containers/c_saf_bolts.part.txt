@@ -1,0 +1,16 @@
+partdown 2
+part "Safe bolts and hinges" {
+  material "PLA"
+  made by print
+  color "#a0a09a"
+  // Origin: the safe door hinge. Three locking bolts and two hinge barrels
+  body = sculpt([
+    limb([[56, 3, -18], [69, 3, -18]], d: 5.5),
+    limb([[56, 3, 0], [69, 3, 0]], d: 5.5),
+    limb([[56, 3, 18], [69, 3, 18]], d: 5.5),
+    slab(circle(d: 7), 14, on: xy, round: 1.5, at: [0, -3, -22]),
+    slab(circle(d: 7), 14, on: xy, round: 1.5, at: [0, -3, 22]),
+    slab(rect(40, 30, corner: 2), 2, on: xz, round: 1, at: [34, 7, 0])
+  ], blend: 0.8, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

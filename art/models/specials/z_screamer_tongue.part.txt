@@ -1,0 +1,10 @@
+partdown 2
+part "Tongue" {
+  material "PLA"
+  made by print
+  color "#a05a58"
+  // Origin at the jaw hinge
+  tongue = sculpt([
+    limb([[0, 0, -3], [0, -5, -1], [0.6, -9.6, -1.4], [1.4, -12, -3]], d: [[6, 4, 3.6], [6.4, 4, 3.4], [5.4, 4, 3], [3, 3, 2.2]])
+  ], blend: 0.6, detail: 0.35)
+}
