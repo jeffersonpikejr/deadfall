@@ -2,7 +2,7 @@
 
 Deadfall is a single-file, top-down survival-horror roguelite. Each run builds a town from a seed, hides one of five ways out (The Signal, The Long Road, The Line, The Last Bus, The Sweep), and scores the run. It is playable on desktop (keyboard + mouse), touch (mobile, landscape) and gamepad. Live at https://jeffersonpikejr.github.io/deadfall/ (GitHub Pages, served from `main`).
 
-Read [README.md](README.md) for the player-facing feature list and controls, and [ROADMAP.md](ROADMAP.md) for shipped phases and the open Phase 9 candidates. Do not repeat them here or in commits.
+Read [README.md](README.md) for the player-facing feature list and controls, and [ROADMAP.md](ROADMAP.md) for shipped phases and the open Phase 10 candidates. Do not repeat them here or in commits.
 
 ## Layout
 
@@ -20,7 +20,7 @@ Search for these `/* ===== NAME` banners (and `/* ---------- name` sub-banners):
 - `DATA`: `ITEMS`, rarity/affixes/uniques, loot tables, crafting, perks, `ORIGINS`, the dead, story text.
 - `WORLD STATE`, then `WORLD GENERATION` (`genMap`: roads, districts, blocks, buildings, landmarks, connectivity).
 - `ENTITIES & SYSTEMS`: player, inventory, crafting, barricades/safehouse, combat, damage, zombie AI, flow field, director/spawning, time and weather.
-- `STORY` (`buildStory`, progress, fixtures, hints) · `THE LIVING TOWN` (`genTown`, modifiers, marauders, survivors, companions, Peddler, events).
+- `STORY` (`buildStory`, progress, fixtures, `lessons`, `the play record`) · `THE LIVING TOWN` (`genTown`, modifiers, marauders, survivors, companions, Peddler, events).
 - `BAKED ART` (`loadArt`, `blit`, `tex`: sprites by name and frame, from the embedded sheets; each returns false when a sprite is missing, and the caller then draws in code) · `RENDERING` (cached tile chunks, ray-cast line of sight, sprites, camera, `frame`).
 - `UI` (HUD, bag, perk draft, pause) · `MINIMAP` · `INPUT` (keyboard, mouse, touch, gamepad) · `MAIN LOOP` · `SAVE / LOAD` · `FLOW` (boot, menu).
 
@@ -38,6 +38,7 @@ Search for these `/* ===== NAME` banners (and `/* ---------- name` sub-banners):
 - **RNG.** `mulberry32(seed)` is the deterministic PRNG. `curRng` is swapped to a seeded stream during `genMap`, `buildStory`, `genTown` and `spawnInitialZombies`, then reset to `Math.random` for gameplay. Order of draws is part of the seed: adding a draw to an existing seeded stream changes every existing town. New world features go on their own stream (as `genTown` does with `SEED^0x5EEDF00D`) and run after the existing generators. Art variation uses a stateless hash, never the seeded stream. Weather and event timers are live `Math.random`.
 - **Input.** Desktop vs touch is auto-detected and switches live (`setInputMode`). Touch events set a timestamp that suppresses synthetic mouse events. Keys are read from a `keys` map (lowercased `e.key`). Gamepad is polled each frame and also drives menus. Any new action needs all three: a key, a touch button and a gamepad binding, plus a README controls row.
 - **Audio.** Web Audio synth only (`tone`, noise buffer, rain/wind beds). `audio()` must be called from a user gesture. Master gain is `META.set.vol`. No audio files.
+- **Lessons.** `GUIDE` (ordered steps) and `MOMENTS` (first time something happens), remembered in `META.taught`. A new system that a player must understand gets a `MOMENTS` entry; write controls as `{name}` from `CTL` so the text fits keys, touch and gamepad.
 - **Rendering.** To change a sprite, change its model or scene in `art/`, bake, and embed; keep the code-drawn fallback. Tile art may spill at most one tile, since a chunk patch repaints one ring. The world is painted into cached tile chunks; keep per-frame work cheap and cap growing arrays (decals are capped). Zoom steps in 1/16 to stay pixel-aligned.
 - **Naming.** Short camelCase globals, tile ids as uppercase consts (`WA`, `DR`, `FX`), data tables as uppercase objects keyed by id. Everything lives in one script scope; add new code under the matching banner, or a new `/* ===== NAME` banner for a new system.
 

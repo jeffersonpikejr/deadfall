@@ -106,7 +106,24 @@ Ships candidate **I**. Someone at your side is now a person you direct, equip an
 
 ---
 
-## 🔜 Phase 9 — candidate directions (pick one to focus)
+## ✅ Phase 9 — First Night (2026-12-22)
+Ships candidate **K**: a guided opening for new players, and a balance pass.
+
+- **Lessons** — ten steps taught in the real town, each waiting until you have done it: walk, search, arm yourself, read the note, find your way out, doors, the first fight, shelter, boards, rest. A ring marks the thing in the world and the button it is talking about, in the wording of whatever is in your hands (keys, touch or gamepad).
+- **And nineteen more the first time they matter** — bleeding, a crowd, a gun pointed at you, a charge, the dark, a hold-out, a siege… Each comes once, ever. They replace the nine timed hints.
+- **Only for someone new** — on by default when there is no run on record, off for everyone else. *Skip lessons* on the card, and a switch in the main and pause menus that also replays them.
+- **A gentler first night, once** — in a first-ever guided run one walker comes to you alone, the first two sieges are 40% smaller, and the modifiers stay out of the way.
+- **Hold-outs** — waves stop piling onto a crowd you are still fighting, riot dead come one at a time instead of a whole wave of them, and the Line, the Sweep and the Signal's second hold are shorter (65–70 seconds).
+- **Sieges** — nights one to three send fewer; from night four they are as before.
+- **Marauders** — their first shot takes longer, their aim line turns white when it is time to roll, and a hit starts lighter and grows with the days. Raids of three come from day 5, not day 2.
+- **Prices and levels** — antibiotics cost a third less, a stack sold together loses nothing to rounding, and levels past six need a little less experience.
+- **Play record** — each run keeps what hurt you, how every hold went and where you stood at each dawn, on your device only. *Copy play record* puts it on the clipboard. The game sends nothing.
+- **How it was tuned** — on simulated runs, about 300 before and 300 after, not on real play yet. The play record is there so the next pass can use the real thing.
+- Seeds are unchanged and earlier saves still load.
+
+---
+
+## 🔜 Phase 10 — candidate directions (pick one to focus)
 
 **E2. Safehouse network** — claim **multiple** safehouses and **fast-travel** between them when the coast is clear; sieges that probe your weakest wall; more stations (garden, radio, watch post).
 
@@ -114,7 +131,7 @@ Ships candidate **I**. Someone at your side is now a person you direct, equip an
 
 **J. The river** — docks, a boat route in towns that have a river, and flooding in storms.
 
-**K. First-run tutorial and balance pass** — a guided opening for new players, and tuning from real play data (prices, marauder damage, hold-out waves, XP curve).
+**L. Balance from real play** — a second pass on prices, waves and damage, using the play records of real runs.
 
 ## 🧊 Backlog / smaller polish
 - Vehicles (risk/reward: fast + very loud).
@@ -124,4 +141,4 @@ Ships candidate **I**. Someone at your side is now a person you direct, equip an
 
 ---
 
-_Steering: tell me which Phase 9 letter (or backlog item) to build next, and I'll spec + implement it as the next phase._
+_Steering: tell me which Phase 10 letter (or backlog item) to build next, and I'll spec + implement it as the next phase._

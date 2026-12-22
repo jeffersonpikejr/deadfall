@@ -42,7 +42,7 @@ The game **auto-detects your device** and swaps controls + UI to match, live.
 | `Shift` | Sprint (loud) |
 | `Tab` / `I` / `B` · `C` · `J` | Pack · Craft · Journal |
 | `M` | Map — click it to drop a waypoint |
-| `Esc` / `P` | Pause — volume, screen shake, damage numbers, save & quit |
+| `Esc` / `P` | Pause — volume, screen shake, damage numbers, lessons, copy play record, save & quit |
 
 ### 📱 Mobile (touch, landscape)
 Left thumb drives a floating stick. Right pad: **Attack** (hold to keep swinging, **drag to aim**; otherwise it auto-faces the nearest threat) · **💨 Dodge** · **✋ Search/Use** · **🏃 Sprint** · **🎒 Pack**, with a quick row for **swap · heal · throw · reload · light**, **📣 orders** when someone is with you, and a contextual **🔨 Build** button. Tap the minimap for the full map.
@@ -52,6 +52,7 @@ Left stick move · right stick aim · `RT` attack · `A` use · `B` dodge · `X`
 
 ## Systems
 
+- **Lessons.** A first run teaches itself: ten steps in the real town, each waiting until you have done it, then a short card the first time something new happens to you. On by default only if you have never played; skip them on the card, or switch them on and off in the main and pause menus.
 - **Procedural towns.** A ring road and a recursively split street grid, an optional river with bridges, districts (Downtown, Suburbs, Industrial Row, the Rural Fringe), and landmarks — police station, hospital, supermarket, school, church, fire station, garage, gas station, radio tower, army checkpoint, park. Buildings have furnished multi-room interiors. A final pass guarantees everything the story needs is reachable. Enter a seed to replay a town.
 - **Line of sight.** You only see what you could actually see. Light doesn't pass through walls, and whatever is behind a closed door stays hidden until you open it. Night is dark: a flashlight cone, streetlights (until the grid dies), fire and muzzle flash are all you get.
 - **Combat.** Melee arcs with knockdown, crits, cleave and hit-stop; firearms with magazines, reloads, spread and noise (pistol, revolver, SMG, shotgun, rifle, crossbow). Dodge through lunges and charges. Brutes charge and stun themselves on walls; spitters lob acid; screamers call the horde; bloaters burst into gas; Howlers speed up everything near them until you put them down.
@@ -62,11 +63,12 @@ Left stick move · right stick aim · `RT` attack · `A` use · `B` dodge · `X`
 - **Survivors.** Three or four people are hiding in every town — some call out as you pass, some fire a distress flare. Help them (a few need water, food or a bandage first), then take one along as a fighting companion or settle them at your safehouse, where each role earns its keep: the **medic** patches you up, the **mechanic** repairs your weapon and counts as a workbench, the **lookout** weakens sieges, the **cook**, **hunter** and **scavenger** stock the stash every morning. Settled survivors fight for the house when the dead get in. Survivors who are with you or at home when you escape leave with you.
 - **Companions.** Tell whoever is with you to follow, **hold** (stay put and quiet), **guard** (keep a spot clear; the dead they meet turn on them) or **search the building** and bring back what they find — keys and notes are left for you. Give them weapons, armor and ammunition; it shows on them and wears out. They learn from fights, searches and every morning they survive: up to five times, you choose one of three things they have picked up. If they go down you have 45 seconds to help them up.
 - **The Peddler.** An armoured van parked somewhere in town buys almost anything and sells ammunition, medicine, gear, a town map and tips. His stock changes every morning.
-- **Marauders.** One building is held by armed people. They aim before they fire — break line of sight or dodge the shot — and they are sitting on military-grade loot. Leave them alone for long enough and they send a party looking for you.
+- **Marauders.** One building is held by armed people. They aim before they fire — break line of sight, or roll when the line turns white — and they are sitting on military-grade loot. Leave them alone for long enough and they send a party looking for you.
 - **Town events.** Herds migrate along the main roads (tracked on your map), buildings catch fire and pull the dead toward the smoke, and survivors send up flares.
 - **Run modifiers & the Daily Run.** Five optional modifiers (*The Swarm*, *Lean Times*, *The Long Dark*, *Glass Bones*, *Hunted*) stack for a higher score multiplier. The **Daily Run** gives everyone the same town and modifier for the day and keeps your best score.
 - **Safehouse.** Claim a building, barricade it, stash gear, rest until dawn — and survive the siege. Build stations: workbench, cot, rain collector, tripwire alarm. Optional **safehouse respawn** (off by default; permadeath is the default).
 - **Story.** Lore threads scattered through the right buildings; finish one and a hidden cache appears on your map. The journal tracks objectives, notes and a chronicle of the run.
+- **Play record.** Your last twenty runs keep what hurt you, how each hold-out went and where you stood at each dawn. It stays on your device; *Copy play record* puts it on the clipboard.
 - Your run auto-saves; **Continue** resumes it from the menu. See [ROADMAP.md](ROADMAP.md) for what's next.
 
 ## Tech
