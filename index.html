@@ -5292,13 +5292,17 @@ function tintLight(c,x,y,r,rgb,a){
 function busLit(){   // the running bus: where its middle is, in world pixels
   if(!story||story.route!=='bus'||story.step<4) return null; const p=pois.find(q=>q.t==='bus'); return p?{x:p.x*TS,y:p.y*TS}:null;
 }
-function beam(g,x,y,len,half,stops){ const gr=g.createRadialGradient(x,y,4,x,y,len); for(const [k,col] of stops) gr.addColorStop(k,col); g.fillStyle=gr; g.beginPath(); g.moveTo(x,y); g.arc(x,y,len,-half,half); g.closePath(); g.fill(); }
+function convoyLit(){   // the trucks' headlights: the front one's light the road ahead, the last one's fall on the tailgate in front
+  if(!convoy) return null; const d=convoy.down, at=(f,s)=>({x:convoy.x+(d?s:f),y:convoy.y+(d?f:s)});
+  return {a:d?Math.PI/2:0, near:at(106,0), front:at(204,0), lamps:[at(200,-9),at(200,9)]};
+}
+function beam(g,x,y,len,half,stops,a=0){ const gr=g.createRadialGradient(x,y,4,x,y,len); for(const [k,col] of stops) gr.addColorStop(k,col); g.fillStyle=gr; g.beginPath(); g.moveTo(x,y); g.arc(x,y,len,a-half,a+half); g.closePath(); g.fill(); }
 function drawLighting(ox,oy,df){
   const fw=Math.ceil(WW*FOG_S), fh=Math.ceil(WH*FOG_S);
   if(fogC.width!==fw||fogC.height!==fh){ fogC.width=fw; fogC.height=fh; glowC.width=fw; glowC.height=fh; }
   const bolt=lightning>0?clamp(lightning/.3,0,1):0;
   const N=clamp(df*.9*(1-.75*bolt),0,.95), U=Math.max(.42,N+.06);
-  const f=fcx, wl=weatherLightMul(), now=performance.now(), flash=hasFlash(), bus=busLit();
+  const f=fcx, wl=weatherLightMul(), now=performance.now(), flash=hasFlash(), bus=busLit(), col=convoyLit();
   f.setTransform(1,0,0,1,0,0); f.globalCompositeOperation='source-over'; f.clearRect(0,0,fw,fh);
   f.fillStyle='rgba(4,6,12,'+U.toFixed(3)+')'; f.fillRect(0,0,fw,fh);
   f.setTransform(FOG_S,0,0,FOG_S,ox*FOG_S,oy*FOG_S);
@@ -5323,6 +5327,7 @@ function drawLighting(ox,oy,df){
     }
     if(heli&&heli.landed) cutLight(f,heli.x,heli.y,10,170,.9,.6);
     if(bus){ cutLight(f,bus.x+18,bus.y+20,6,78,.9,.55); for(const s of [-10,8]) beam(f,bus.x+42,bus.y+s,210,.3,[[0,'rgba(0,0,0,.85)'],[.55,'rgba(0,0,0,.6)'],[1,'rgba(0,0,0,0)']]); }
+    if(col){ cutLight(f,col.near.x,col.near.y,4,46,.85,.5); cutLight(f,col.front.x,col.front.y,6,64,.9,.55); for(const L of col.lamps) beam(f,L.x,L.y,230,.3,[[0,'rgba(0,0,0,.85)'],[.55,'rgba(0,0,0,.6)'],[1,'rgba(0,0,0,0)']],col.a); }
     f.restore();
   }
   f.globalCompositeOperation='source-over';
@@ -5343,6 +5348,7 @@ function drawLighting(ox,oy,df){
     for(const fl of flares) if(!fl.decoy) tintLight(g,fl.x,fl.y,fl.smoke?60:105,'255,70,90',.26);
     if(power && N>.12) for(const L of lamps){ if(!L.on||L.x<vx0||L.y<vy0||L.x>vx1||L.y>vy1) continue; tintLight(g,L.x,L.y,105,'255,190,110',(.1*N).toFixed(3)); }
     if(bus && N>.12){ tintLight(g,bus.x+18,bus.y+20,70,'255,200,120',(.2*N).toFixed(3)); for(const s of [-10,8]) beam(g,bus.x+42,bus.y+s,200,.3,[[0,'rgba(255,240,200,'+(.16*N).toFixed(3)+')'],[1,'rgba(255,240,200,0)']]); }
+    if(col && N>.12){ tintLight(g,col.near.x,col.near.y,40,'255,225,160',(.18*N).toFixed(3)); tintLight(g,col.front.x,col.front.y,56,'255,225,160',(.2*N).toFixed(3)); for(const L of col.lamps) beam(g,L.x,L.y,220,.3,[[0,'rgba(255,240,200,'+(.16*N).toFixed(3)+')'],[1,'rgba(255,240,200,0)']],col.a); }
     if(muzzleT>0) tintLight(g,P.x+Math.cos(P.face)*22,P.y+Math.sin(P.face)*22,130,'255,220,150',.4);
     g.restore();
     cx.globalCompositeOperation='lighter'; cx.drawImage(glowC,0,0,WW,WH); cx.globalCompositeOperation='source-over';
