@@ -762,19 +762,19 @@ const ITEMS = {
   shotgun: {n:'Pump Shotgun', ico:'🔫', t:'gun', dmg:17, cd:.85, mag:4, rl:2.2, ammo:'shells', noise:60, spread:.3, range:210, pellets:6, kd:.6, spr:'long'},
   rifle:   {n:'Hunting Rifle', ico:'🔫', t:'gun', dmg:120, cd:1.1, mag:5, rl:2.3, ammo:'rifleammo', noise:65, spread:.012, range:540, pierce:2, spr:'long'},
   xbow:    {n:'Crossbow', ico:'🏹', t:'gun', dmg:72, cd:.25, mag:1, rl:1.4, ammo:'bolts', noise:5, spread:.02, range:380, pierce:1, quiet:true, spr:'xbow'},
-  // armor: slot, bite/scratch block chance, dr (flat), enc (speed penalty), stam (extra stamina drain), cond (max condition)
+  // armor: slot, bite/scratch block chance, dr (flat), enc (share of your speed it costs), stam (extra stamina drain); Fitness and Pack Mule carry part of both, cond (max condition)
   hardhat: {n:'Hard Hat', ico:'⛑️', t:'armor', slot:'head', bite:.40, scr:.20, dr:2, enc:0,   stam:0,  cond:40},
-  helmet:  {n:'Motorcycle Helmet', ico:'🪖', t:'armor', slot:'head', bite:.90, scr:.80, dr:4, enc:.05, stam:.1, cond:55},
-  firehelm:{n:'Fire Helmet', ico:'⛑️', t:'armor', slot:'head', bite:.70, scr:.60, dr:3, enc:.02, stam:.05, cond:70},
-  riothelm:{n:'Riot Helmet', ico:'🪖', t:'armor', slot:'head', bite:.95, scr:.90, dr:5, enc:.05, stam:.1, cond:90},
+  helmet:  {n:'Motorcycle Helmet', ico:'🪖', t:'armor', slot:'head', bite:.90, scr:.80, dr:4, enc:.03, stam:.05, cond:55},
+  firehelm:{n:'Fire Helmet', ico:'⛑️', t:'armor', slot:'head', bite:.70, scr:.60, dr:3, enc:.01, stam:.03, cond:70},
+  riothelm:{n:'Riot Helmet', ico:'🪖', t:'armor', slot:'head', bite:.95, scr:.90, dr:5, enc:.03, stam:.05, cond:90},
   denim:   {n:'Denim Jacket', ico:'🧥', t:'armor', slot:'torso', bite:.20, scr:.50, dr:1, enc:0,   stam:0,  cond:45},
-  leather: {n:'Leather Jacket', ico:'🧥', t:'armor', slot:'torso', bite:.55, scr:.85, dr:2, enc:.05, stam:.1, cond:55},
-  turnout: {n:'Turnout Coat', ico:'🧥', t:'armor', slot:'torso', bite:.60, scr:.90, dr:3, enc:.08, stam:.15, cond:75},
-  vest:    {n:'Police Vest', ico:'🦺', t:'armor', slot:'torso', bite:.70, scr:.40, dr:5, enc:.10, stam:.25,cond:80},
-  flak:    {n:'Flak Vest', ico:'🦺', t:'armor', slot:'torso', bite:.80, scr:.50, dr:6, enc:.10, stam:.25,cond:110},
+  leather: {n:'Leather Jacket', ico:'🧥', t:'armor', slot:'torso', bite:.55, scr:.85, dr:2, enc:.02, stam:.05, cond:55},
+  turnout: {n:'Turnout Coat', ico:'🧥', t:'armor', slot:'torso', bite:.60, scr:.90, dr:3, enc:.04, stam:.08, cond:75},
+  vest:    {n:'Police Vest', ico:'🦺', t:'armor', slot:'torso', bite:.70, scr:.40, dr:5, enc:.05, stam:.12,cond:80},
+  flak:    {n:'Flak Vest', ico:'🦺', t:'armor', slot:'torso', bite:.80, scr:.50, dr:6, enc:.05, stam:.12,cond:110},
   jeans:   {n:'Work Jeans', ico:'👖', t:'armor', slot:'legs', bite:.10, scr:.35, dr:1, enc:0,   stam:0,  cond:45},
-  pads:    {n:'Shin Pads', ico:'🛡️', t:'armor', slot:'legs', bite:.45, scr:.60, dr:2, enc:.05, stam:.1, cond:50},
-  cargo:   {n:'Tactical Pants', ico:'👖', t:'armor', slot:'legs', bite:.35, scr:.65, dr:2, enc:0,   stam:.05, cond:70},
+  pads:    {n:'Shin Pads', ico:'🛡️', t:'armor', slot:'legs', bite:.45, scr:.60, dr:2, enc:.02, stam:.05, cond:50},
+  cargo:   {n:'Tactical Pants', ico:'👖', t:'armor', slot:'legs', bite:.35, scr:.65, dr:2, enc:0,   stam:.02, cond:70},
   // throwables + placeables
   flare:   {n:'Road Flare', ico:'🧨', t:'throw', kind:'flare'},
   molotov: {n:'Molotov', ico:'🔥', t:'throw', kind:'fire'},
@@ -823,7 +823,7 @@ const AFFIX = {
   suppressed:{n:'Suppressed',f:'gun',   d:'60% quieter',        ap:s=>{ s.noise*=.4; }},
   steady:   {n:'Steady',    f:'gun',    d:'tighter, +8% critical',ap:s=>{ s.spread*=.5; s.crit=(s.crit||0)+.08; }},
   padded:   {n:'Padded',    f:'armor',  d:'+1 damage reduction', ap:s=>{ s.dr+=1; }},
-  light:    {n:'Light',     f:'armor',  d:'no encumbrance',     ap:s=>{ s.enc=0; s.stam=0; }},
+  light:    {n:'Light',     f:'armor',  d:'weighs nothing',     ap:s=>{ s.enc=0; s.stam=0; }},
   reinforced:{n:'Reinforced',f:'armor', d:'+50% condition',     ap:s=>{ s.condMax=Math.round(s.condMax*1.5); }},
   biteproof:{n:'Bite-proof',f:'armor',  d:'+15% bite block',    ap:s=>{ s.bite=Math.min(.97,s.bite+.15); }},
 };
@@ -839,7 +839,7 @@ const UNIQUES = {
   lastword:   {base:'revolver',n:'The Last Word',  d:'Its criticals are final.',           st:{dmg:92, crit:.3, critMul:3}},
   thunderclap:{base:'shotgun', n:'Thunderclap',    d:'Nine pellets. Nobody stays standing.',st:{pellets:9, kd:1, mag:6}},
   whisper:    {base:'xbow',    n:'Whisper',        d:'Silent, and the bolt keeps going.',  st:{dmg:110, pierce:3, noise:1, rl:.9}},
-  warden:     {base:'vest',    n:"Warden's Vest",  d:'It has stopped worse than teeth.',   st:{dr:7, bite:.9, scr:.8, enc:.05, stam:.1, condMax:170}},
+  warden:     {base:'vest',    n:"Warden's Vest",  d:'It has stopped worse than teeth.',   st:{dr:7, bite:.9, scr:.8, enc:.03, stam:.05, condMax:170}},
   nightwatch: {base:'riothelm',n:'Nightwatch',     d:'Nothing gets through the visor.',    st:{dr:6, bite:.99, scr:.95, enc:0, stam:0, condMax:160}},
 };
 const UNIQ_BY_BASE = {};
@@ -930,7 +930,7 @@ const PERKS = {
   thick:   {n:'Thick Skin',   ico:'🛡️', max:3, d:'Take 2 less damage from every hit, per rank.'},
   tough:   {n:'Tough',        ico:'❤️', max:2, d:'+20 max health per rank.'},
   stomach: {n:'Iron Stomach', ico:'🥫', max:2, d:'Hunger and thirst drain 20% slower per rank.'},
-  mule:    {n:'Pack Mule',    ico:'🎒', max:2, d:'+3 carry slots per rank.'},
+  mule:    {n:'Pack Mule',    ico:'🎒', max:2, d:'+3 carry slots per rank, and armor weighs a quarter less.'},
   scav:    {n:'Scavenger',    ico:'🔍', max:2, d:'Search twice as fast; 30% chance per rank to find something extra.'},
   lucky:   {n:'Lucky',        ico:'🍀', max:2, d:'Better odds of fine, superior and legendary gear.'},
   medic:   {n:'Field Medic',  ico:'➕', max:2, d:'Healing items restore 40% more per rank.'},
@@ -1916,9 +1916,9 @@ function freshPlayer(x,y){
     ws:[null,null], wi:0,                      // two weapon slots; wi is the one in your hands
     inv:[], bag:null, atkCd:0, hurtT:0, moving:false, stepT:0,
     armor:{head:null, torso:null, legs:null},
-    fracture:0, fractureT:0,                 // 0 none, 1 unsplinted (-30%), 2 splinted/healing (-15%)
+    fracture:0, fractureT:0, boneT:0,        // 0 none, 1 unsplinted, 2 splinted and mending (see pace()); boneT: minutes before a mended leg can break again
     contam:0, contamP:0, contamKind:'',      // wound infection window
-    flashBatt:100, flashOn:true, encSpd:1, encStam:0,
+    flashBatt:100, flashOn:true, enc:0, encStam:0,
     skills:makeSkills(), xp:0, lvl:1, perks:{}, origin:'drifter', swDay:0,
     dodgeT:0, dodgeCd:0, iframe:0, ddx:0, ddy:0, reloadT:0, reloadDur:0, act:null,
     walkPh:0, swingT:0, recoil:0, vx:0, vy:0, stimT:0,
@@ -2005,7 +2005,7 @@ function idesc(row){
   const d=ITEMS[row.id];
   if(d.t==='weapon'){ const s=wstats(row); return `DMG ${Math.round(s.dmg)} · ${(1/s.cd).toFixed(1)}/s`+(s.cleave>1?` · hits ${s.cleave}`:'')+(s.reach?' · reach':'')+(s.crush?' · crush':'')+(s.pry?' · pries locks':'')+(s.bleed?' · bleed':'')+(s.burn?' · burns':'')+(s.lifesteal?' · lifesteal':''); }
   if(d.t==='gun'){ const s=wstats(row); return `DMG ${Math.round(s.dmg)}${s.pellets?'×'+s.pellets:''} · mag ${row.mag||0}/${s.mag} · ${ITEMS[s.ammo].n}`+(s.pierce?' · pierces':'')+(s.noise<10?' · quiet':''); }
-  if(d.t==='armor'){ const s=astats(row); return `${d.slot} · bite -${Math.round(s.bite*100)}% · DR ${s.dr}`; }
+  if(d.t==='armor'){ const s=astats(row); return `${d.slot} · bite -${Math.round(s.bite*100)}% · DR ${s.dr} · ${s.enc>0?`weight −${Math.round(s.enc*100)}% pace`:'no weight'}`; }
   if(d.t==='bag') return `+${d.cap} carry slots`;
   if(d.t==='material') return row.id==='planks'?'barricades & crafting':'crafting material';
   if(d.t==='throw') return d.kind==='fire'?'fire field':d.kind==='bomb'?'explosion — very loud':d.kind==='decoy'?'pure noise decoy':'light + noise decoy';
@@ -2046,10 +2046,36 @@ function curW(){ return P.ws[P.wi]; }
 function weap(){ return wstats(curW()); }
 function ammoCount(w){ return (w&&w.ammo)?countItem(w.ammo):0; }
 function hasFlash(){ return P.flashOn && P.flashBatt>0 && P.inv.some(r=>r.id==='flash'); }
-function recomputeEnc(){   // sum armor penalties into speed + stamina modifiers
+function recomputeEnc(){   // what the armor weighs, before you carry it (see carryMul)
   let enc=0, stam=0;
   for(const slot of ['head','torso','legs']){ const a=P.armor[slot]; if(a){ const d=astats(a); enc+=d.enc||0; stam+=d.stam||0; } }
-  P.encSpd=clamp(1-enc,.5,1); P.encStam=stam;
+  P.enc=enc; P.encStam=stam;
+}
+/* How fast you move, and why. Armor, a bad leg and a reload used to multiply together, which left a
+   well-armored survivor slower than the runners. Now the worse of leg and reload counts, armor comes
+   off that, and nothing takes you below PACE_MIN. */
+const PACE_MIN=.75, MEND_MIN=1440;   // MEND_MIN: game minutes for a splinted leg to heal
+function carryMul(){ return (1-.05*skillLvl('fitness'))*(1-.25*perk('mule')); }   // a fit body carries weight better
+function legMul(){ return P.fracture===1?.8 : P.fracture===2?1-.1*clamp(P.fractureT/MEND_MIN,0,1) : 1; }   // splinted, it eases as the bone knits
+function pace(){ return Math.max(PACE_MIN,(1-P.enc*carryMul())*Math.min(legMul(),P.reloadT>0?.85:1)); }
+function breakLeg(ch){   // a heavy hit may break a leg: shin guards help, and a leg that has just mended holds for a day
+  if(P.fracture||P.boneT>0) return false;
+  if(Math.random()>=ch*(P.armor.legs?1-.6*astats(P.armor.legs).scr:1)) return false;
+  P.fracture=1; msg('💥 Something gives with a crack. You are limping.','#e77'); return true;
+}
+function setBone(){ P.fracture=2; P.fractureT=MEND_MIN; }
+function mendLeg(min){   // game minutes of healing; sleep counts too
+  if(P.boneT>0) P.boneT-=min;
+  if(P.fracture!==2) return;
+  P.fractureT-=min;
+  if(P.fractureT<=0){ P.fracture=0; P.boneT=MEND_MIN; msg('Your leg feels whole again.','#9c8'); }
+}
+function paceText(){   // for the pack: your pace, and each thing taking from it
+  const c=P.enc*carryMul(), why=[], raw=Math.round(P.enc*100), now=Math.round(c*100);
+  if(raw>0) why.push(`armor −${now}%`+(now<raw?` (fitness carries the other ${raw-now}%)`:''));
+  if(P.fracture) why.push(P.fracture===1?'broken leg −20%, needs a splint':`mending leg −${Math.max(1,Math.round((1-legMul())*100))}%`);
+  const r=P.reloadT; P.reloadT=0; const p=Math.round(pace()*100); P.reloadT=r;
+  return {p,why:why.join(' · ')||'nothing is slowing you down'};
 }
 function equipWeapon(i){
   const row=P.inv[i]; if(!row) return;
@@ -2121,7 +2147,7 @@ function useRow(i){
       msg(was?'💉 The fever breaks. You are going to live — today.':'💉 Whatever was in the wound, it will not take.','#9c8'); if(was) chron('Beat the infection with antibiotics.'); }
     else msg('Save these. You will know when you need them.','#998');
   } else if(id==='splint'){
-    if(P.fracture===1){ P.fracture=2; P.fractureT=2*1440; consume(i); addSkill('firstaid',4); SFX.pick(); msg('🩼 You set the bone. It will mend with time.','#9c8'); }
+    if(P.fracture===1){ setBone(); consume(i); addSkill('firstaid',4); SFX.pick(); msg('🩼 You set the bone. It will mend with time.','#9c8'); }
     else msg('Nothing here needs splinting.','#998');
   } else if(id==='battery'){
     P.flashBatt=100; consume(i); SFX.pick(); msg('🔋 Flashlight recharged.','#9c8');
@@ -2356,8 +2382,8 @@ function restUntilDawn(){
     gameMin+=60; if(gameMin>=1440){ gameMin-=1440; newDay(); }
     hours++;
     if(siegeArmed && safehouse && darkness()>.75){ interrupted=true; break; }   // a siege is about to hit
-    P.hp=clamp(P.hp+heal,0,maxHp()); P.sta=100;
-    if(hasResident('medic')){ P.bleeding=false; if(P.fracture===1){ P.fracture=2; P.fractureT=2*1440; } }
+    P.hp=clamp(P.hp+heal,0,maxHp()); P.sta=100; mendLeg(60);
+    if(hasResident('medic')){ P.bleeding=false; if(P.fracture===1){ setBone(); } }
     P.sat=clamp(P.sat-4,0,100); P.hyd=clamp(P.hyd-5,0,100);
     if(P.sat<=0||P.hyd<=0) break;                          // wake hungry / parched
     if(darkness()<.35) break;                              // slept through to daylight
@@ -2823,7 +2849,7 @@ function zombieHitsPlayer(z){
   if(!hurtPlayer(dmg,boss?(z.kind==='brood'?'the Brood Mother':'the Alpha'):'a zombie',z.x,z.y)) return;
   if(state!=='play') return;
   // heavy impacts can fracture a leg
-  if((z.kind==='brute'||boss) && !P.fracture && Math.random()<.15){ P.fracture=1; msg('💥 Something gives with a crack. You are limping.','#e77'); }
+  if(z.kind==='brute'||boss) breakLeg(.15);
   if(kind==='bite'){
     P.bleeding=true; setContam('bite',.85);
     msg('🦷 IT BIT YOU. Clean the wound before it turns.','#e55');
@@ -3039,7 +3065,7 @@ function updateZombies(dt){
         if(Math.hypot(z.x-P.x,z.y-P.y)<z.rad+15){
           z.chg=0;
           if(P.iframe>0) floater(P.x,P.y-18,'dodged','#bd9');
-          else { const a=z.chgA; if(hurtPlayer(z.dmg*1.7,S.boss?'the Alpha':'a zombie',z.x,z.y) && state==='play'){ moveBody(P,Math.cos(a)*26,Math.sin(a)*26,PR); if(!P.fracture&&Math.random()<.2){ P.fracture=1; msg('💥 Something gives with a crack. You are limping.','#e77'); } else msg('It runs you down.','#e88'); } }
+          else { const a=z.chgA; if(hurtPlayer(z.dmg*1.7,S.boss?'the Alpha':'a zombie',z.x,z.y) && state==='play'){ moveBody(P,Math.cos(a)*26,Math.sin(a)*26,PR); if(!breakLeg(.2)) msg('It runs you down.','#e88'); } }
         } else if(hitT>=0){
           z.chg=0;
           const bt=tiles[hitT];
@@ -3333,10 +3359,8 @@ function updatePlayer(dt){
   if(m>1){ ix/=m; iy/=m; }
   moveVec.x=ix; moveVec.y=iy;
   const sprinting = P.moving && (P.sprint||keys['shift']||padSprint) && P.sta>0 && !P.exhausted && P.dodgeT<=0;
-  const fracMul = P.fracture===1?.7 : P.fracture===2?.85 : 1;
-  let spd=(sprinting?150:88)*P.encSpd*fracMul;
+  let spd=(sprinting?150:88)*pace(), stam=P.encStam*carryMul();   // armor, a bad leg, a reload
   if(perk('adren') && P.hp<maxHp()*.3) spd*=1.15;
-  if(P.reloadT>0) spd*=.85;
   if(P.stimT>0){ P.stimT-=dt; spd*=1.25; if(P.stimT<=0) msg('The rush drains out of you.','#998'); }
   // facing: mouse / right stick / attack-drag aim; otherwise the direction of travel
   if(inputMode==='desktop' && hasMouse && !padAim) P.face=Math.atan2(mouseY/Z-(P.y-cam.y),mouseX/Z-(P.x-cam.x));
@@ -3353,12 +3377,12 @@ function updatePlayer(dt){
     moveBody(P,ix*spd*dt,iy*spd*dt,PR);
     P.walkPh+=spd*dt*.085;
     P.stepT-=dt;
-    if(P.stepT<=0){ P.stepT=sprinting?.28:.5; emitNoise(P.x,P.y,((sprinting?9:3.5)+P.encStam*4)*(1-.3*perk('quiet'))); if(sprinting) SFX.step(); }
+    if(P.stepT<=0){ P.stepT=sprinting?.28:.5; emitNoise(P.x,P.y,((sprinting?9:3.5)+stam*4)*(1-.3*perk('quiet'))); if(sprinting) SFX.step(); }
   }
   P.vx=(P.x-ox)/Math.max(dt,.001); P.vy=(P.y-oy)/Math.max(dt,.001);
   // stamina
   if(sprinting && P.stimT>0) P.sta=Math.min(100,P.sta+6*dt);
-  else if(sprinting){ P.sta-=(15+P.encStam*10)*(1-0.03*skillLvl('fitness'))*(1-.25*perk('marathon'))*dt; addSkill('fitness',0.12*dt); }
+  else if(sprinting){ P.sta-=(15+stam*10)*(1-0.03*skillLvl('fitness'))*(1-.25*perk('marathon'))*dt; addSkill('fitness',0.12*dt); }
   else P.sta+=(P.moving?7:14)*dt*((weather==='rain'||weather==='storm')?.7:1);
   P.sta=clamp(P.sta,0,100);
   if(P.sta<=0 && !P.exhausted){ P.exhausted=true; P.sprint=false; $('btnRun').classList.remove('on'); msg('You are winded.','#998'); }
@@ -3400,7 +3424,7 @@ function updatePlayer(dt){
     }
   }
   // fracture mends only once splinted
-  if(P.fracture===2){ P.fractureT-=dt*2.5; if(P.fractureT<=0){ P.fracture=0; msg('Your leg feels whole again.','#9c8'); } }
+  mendLeg(dt*2.5);
   // flashlight battery drains after dark while switched on
   if(P.flashOn && P.flashBatt>0 && darkness()>.35 && P.inv.some(r=>r.id==='flash')){
     P.flashBatt=Math.max(0,P.flashBatt-1.1*dt*(perk('owl')?.5:1));
@@ -3483,7 +3507,7 @@ function die(cause){
     const sp=randFloorIn(safehouse)||{x:(safehouse.x+safehouse.w/2)*TS,y:(safehouse.y+safehouse.h/2)*TS};
     P.x=sp.x; P.y=sp.y;
     P.hp=40; P.sat=Math.max(P.sat,25); P.hyd=Math.max(P.hyd,25);
-    P.bleeding=false; P.infected=false; P.contam=0; P.fracture=0; P.iframe=2; P.act=null; P.reloadT=0;
+    P.bleeding=false; P.infected=false; P.contam=0; P.fracture=0; P.boneT=0; P.iframe=2; P.act=null; P.reloadT=0;
     SFX.hurt(); shake=Math.max(shake,9);
     msg(`You should have died of ${cause}… but you wake in your safehouse. Your pack is where you fell — go get it.`,'#e55');
     chron(`Nearly died of ${cause}. Woke in the safehouse.`);
@@ -4065,7 +4089,7 @@ function npcSettle(n){
 }
 function npcService(n){
   if(n.role==='medic'){
-    P.hp=maxHp(); P.bleeding=false; if(P.contam>0){ P.contamP*=.2; } if(P.fracture===1){ P.fracture=2; P.fractureT=2*1440; }
+    P.hp=maxHp(); P.bleeding=false; if(P.contam>0){ P.contamP*=.2; } if(P.fracture===1){ setBone(); }
     n.say=P.infected?`"I've done what I can. That fever, though — that needs antibiotics. I don't have any."`:`"There. Good as I can make you. Try not to undo it."`; SFX.pick();
   } else {
     const w=curW(), s=w&&wstats(w);
@@ -5578,7 +5602,7 @@ function syncHUD(){
   if(P.bleeding) st+='<span title="bleeding">🩸</span>';
   if(P.infected) st+='<span title="infected — find antibiotics">☠️</span>';
   if(P.contam>0 && !P.infected) st+='<span title="wound may infect — use antiseptic">🩹</span>';
-  if(P.fracture) st+='<span title="fracture — find a splint">🦴</span>';
+  if(P.fracture) st+=P.fracture===1?'<span title="broken leg — find a splint">🦴</span>':'<span title="leg mending" style="opacity:.55">🦴</span>';
   if(P.exhausted) st+='<span>😮‍💨</span>';
   if(P.inv.some(r=>r.id==='flash') && P.flashBatt<=35) st+='<span title="flashlight battery low">🔋</span>';
   setH('statusIcons',st);
@@ -5679,6 +5703,7 @@ function renderPack(list){
     else cell.innerHTML=`<div class="aico dim">${icoH('daypack')}</div><div class="alabel">bag</div>`;
     arow.appendChild(cell); }
   list.appendChild(arow);
+  { const t=paceText(); list.appendChild(el('div','jline',`👣 Pace ${t.p}% — ${esc(t.why)}`)); }
   const inSafe=isInSafehouse();
   P.inv.forEach((r,i)=>{
     const d=ITEMS[r.id], row=el('div','item');
@@ -6181,7 +6206,7 @@ function serialize(){
     v:SCHEMA, gen:7, seed:SEED, day, gameMin, kills, hordeArmed, hintI, hinted, raidDay,
     p:{x:P.x,y:P.y,face:P.face,hp:P.hp,sat:P.sat,hyd:P.hyd,sta:P.sta,bleeding:P.bleeding,infected:P.infected,infMsg:P.infMsg,healPool:P.healPool,
        ws:P.ws,wi:P.wi,inv:P.inv,bag:P.bag,armor:P.armor,skills:P.skills,xp:P.xp,lvl:P.lvl,perks:P.perks,origin:P.origin,swDay:P.swDay,
-       fracture:P.fracture,fractureT:P.fractureT,contam:P.contam,contamP:P.contamP,contamKind:P.contamKind,flashBatt:P.flashBatt,flashOn:P.flashOn},
+       fracture:P.fracture,fractureT:P.fractureT,boneT:P.boneT,contam:P.contam,contamP:P.contamP,contamKind:P.contamKind,flashBatt:P.flashBatt,flashOn:P.flashOn},
     ground:groundItems, traps, weather, weatherT, weatherStrength,
     doorsOpen:[...doorOpen], doorHp:[...doorHp], tiles:[...dirtyTiles], barricades:[...barricades],
     safehouse, stash, respawnMode, siegeArmed, looted, left, dyn,
@@ -6276,6 +6301,7 @@ function applySave(s){
   P=freshPlayer(s.p.x,s.p.y);
   Object.assign(P,s.p);
   if(!P.ws) P.ws=[null,null]; if(!P.perks) P.perks={}; if(!P.skills) P.skills=makeSkills(); if(!P.armor) P.armor={head:null,torso:null,legs:null};
+  P.fractureT=Math.min(P.fractureT||0,MEND_MIN);   // older saves were written when a splint took two days
   recomputeEnc();
   weather=s.weather||'clear'; weatherT=s.weatherT||60; weatherStrength=s.weatherStrength||0;
   hordeArmed=!!s.hordeArmed; hinted=s.hinted||{}; hintI=(s.hintI!=null?s.hintI:HINTS.length); hintT=9;
