@@ -36,6 +36,7 @@
   #obj .os { color:#a89f8a; font-size:10.5px; }
   #obj .oh { color:#e85a4a; font-weight:bold; letter-spacing:1px; }
   #obj .of { color:#9cd0e6; font-size:10.5px; margin-top:2px; }
+  #obj .of.dn { color:#f0806a; font-weight:bold; } #obj .of b { color:#e6c86e; }
 
   #clock { position:absolute; top:calc(10px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%); text-align:center; font-size:13px; letter-spacing:1px; text-shadow:0 1px 2px #000; }
   #clock .day { font-size:15px; font-weight:bold; color:#d8d2bd; }
@@ -178,10 +179,10 @@
   #pauseScreen { z-index:16; }
   #talkScreen, #tradeScreen { z-index:15; }
   #talkName { font-size:clamp(16px,4vw,22px); letter-spacing:5px; color:#9cd0e6; }
-  #talkPerk { margin-top:6px; max-width:460px; color:#6d675a; font-size:11px; line-height:1.5; }
+  #talkPerk { margin-top:6px; max-width:460px; color:#6d675a; font-size:11px; line-height:1.5; white-space:pre-line; }
   #talkText { max-width:480px; margin-top:14px; padding:14px 18px; border-left:2px solid rgba(140,200,230,.5); background:rgba(20,26,30,.7); color:#d8d2bd; font-size:13.5px; line-height:1.7; text-align:left; white-space:pre-wrap; }
   #talkOpts { display:flex; flex-direction:column; align-items:center; }
-  #talkOpts .ghost { margin-top:10px; min-width:260px; }
+  #talkOpts .ghost { margin-top:10px; min-width:260px; max-width:min(560px,92vw); line-height:1.5; }
   #talkOpts .ghost:disabled { opacity:.45; }
   #tradeScreen { align-items:stretch; overflow:hidden; text-align:left; padding:calc(14px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
   #tradeHdr { display:flex; align-items:center; gap:14px; border-bottom:1px solid rgba(200,190,160,.3); padding-bottom:8px; }
@@ -272,6 +273,9 @@
     #stickZone { height:76%; width:46%; }
     #btns { transform:scale(.86); transform-origin:100% 100%; bottom:calc(8px + env(safe-area-inset-bottom)); }
     #quick { bottom:calc(158px + env(safe-area-inset-bottom)); transform:scale(.9); transform-origin:100% 100%; }
+    #talkName { font-size:15px; } #talkText { max-width:720px; margin-top:8px; padding:8px 14px; font-size:12.5px; line-height:1.5; }
+    #talkOpts { display:grid; grid-template-columns:1fr 1fr; gap:6px; width:min(720px,92vw); margin:8px auto 0; }
+    #talkOpts .ghost { margin:0; min-width:0; max-width:none; padding:9px 8px; font-size:11px; letter-spacing:1px; }
     #btnBuild { bottom:calc(12px + env(safe-area-inset-bottom)); right:calc(190px + env(safe-area-inset-right)); width:52px; height:52px; }
     #bars .bar .track, #xpRow .track { width:92px; }
     #mini { width:78px; height:78px; }
@@ -337,6 +341,7 @@
 </div>
 <button class="btn" id="btnBuild"><span class="glyph">🔨</span><span class="lbl" id="buildLbl">BUILD</span></button>
 <div id="quick">
+  <button class="qb off" id="qOrder" aria-label="orders">📣</button>
   <button class="qb" id="qReload">↻</button>
   <button class="qb" id="qLight">🔦</button>
   <button class="qb" id="qThrow"><span class="g">🧨</span><span class="c"></span></button>
@@ -420,8 +425,8 @@
   <button id="dailyBtn" type="button" class="ghost">DAILY RUN</button>
   <div id="metaLine"></div>
   <div class="ctrl">
-    <div class="hint-touch">LEFT THUMB — MOVE &nbsp;·&nbsp; ✊ ATTACK (DRAG TO AIM) &nbsp;·&nbsp; 💨 DODGE &nbsp;·&nbsp; ✋ SEARCH / DOORS / WINDOWS<br>🏃 SPRINT (LOUD) &nbsp;·&nbsp; 🔨 BARRICADE / SALVAGE / CLAIM &nbsp;·&nbsp; 🎒 PACK · CRAFT · JOURNAL</div>
-    <div class="hint-desktop"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE &nbsp;·&nbsp; MOUSE AIM &nbsp;·&nbsp; <kbd>CLICK</kbd> ATTACK &nbsp;·&nbsp; <kbd>SPACE</kbd> DODGE &nbsp;·&nbsp; <kbd>E</kbd> SEARCH · DOORS &nbsp;·&nbsp; <kbd>Q</kbd> BUILD<br><kbd>SHIFT</kbd> SPRINT &nbsp;·&nbsp; <kbd>R</kbd> RELOAD &nbsp;·&nbsp; <kbd>1</kbd><kbd>2</kbd> WEAPONS &nbsp;·&nbsp; <kbd>H</kbd> HEAL &nbsp;·&nbsp; <kbd>G</kbd> THROW &nbsp;·&nbsp; <kbd>F</kbd> LIGHT &nbsp;·&nbsp; <kbd>TAB</kbd> PACK &nbsp;·&nbsp; <kbd>M</kbd> MAP &nbsp;·&nbsp; <kbd>ESC</kbd> PAUSE<br>GAMEPAD SUPPORTED — STICKS MOVE / AIM · RT ATTACK · B DODGE · A USE</div>
+    <div class="hint-touch">LEFT THUMB — MOVE &nbsp;·&nbsp; ✊ ATTACK (DRAG TO AIM) &nbsp;·&nbsp; 💨 DODGE &nbsp;·&nbsp; ✋ SEARCH / DOORS / WINDOWS<br>🏃 SPRINT (LOUD) &nbsp;·&nbsp; 🔨 BARRICADE / SALVAGE / CLAIM &nbsp;·&nbsp; 🎒 PACK · CRAFT · JOURNAL &nbsp;·&nbsp; 📣 ORDERS</div>
+    <div class="hint-desktop"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE &nbsp;·&nbsp; MOUSE AIM &nbsp;·&nbsp; <kbd>CLICK</kbd> ATTACK &nbsp;·&nbsp; <kbd>SPACE</kbd> DODGE &nbsp;·&nbsp; <kbd>E</kbd> SEARCH · DOORS &nbsp;·&nbsp; <kbd>Q</kbd> BUILD<br><kbd>SHIFT</kbd> SPRINT &nbsp;·&nbsp; <kbd>R</kbd> RELOAD &nbsp;·&nbsp; <kbd>1</kbd><kbd>2</kbd> WEAPONS &nbsp;·&nbsp; <kbd>H</kbd> HEAL &nbsp;·&nbsp; <kbd>G</kbd> THROW &nbsp;·&nbsp; <kbd>F</kbd> LIGHT &nbsp;·&nbsp; <kbd>TAB</kbd> PACK &nbsp;·&nbsp; <kbd>M</kbd> MAP &nbsp;·&nbsp; <kbd>T</kbd> ORDERS &nbsp;·&nbsp; <kbd>ESC</kbd> PAUSE<br>GAMEPAD SUPPORTED — STICKS MOVE / AIM · RT ATTACK · B DODGE · A USE</div>
   </div>
 </div></div>
 
@@ -941,7 +946,7 @@ const PERKS = {
   adren:   {n:'Adrenaline',   ico:'⚡', max:1, d:'Kills restore stamina. Below 30% health you move 15% faster.'},
   second:  {n:'Second Wind',  ico:'🕊️', max:1, d:'Once per day, a killing blow leaves you at 20 health instead.'},
   pyro:    {n:'Firebug',      ico:'🔥', max:1, d:'Your fires burn bigger and longer, and burn you half as much.'},
-  leader:  {n:'Shepherd',     ico:'🫂', max:1, d:'People who follow you hit harder, and two can follow at once.'},
+  leader:  {n:'Shepherd',     ico:'🫂', max:1, d:'People who follow you hit half again as hard, and two can follow at once, each with their own orders.'},
   haggler: {n:'Silver Tongue',ico:'🗣️', max:1, d:'The Peddler pays more for what you sell and charges less for what you buy.'},
 };
 
@@ -2540,8 +2545,8 @@ function scanInteract(){
     if(n.state==='dead') continue;
     const d=dist2(P.x,P.y,n.x,n.y);
     if(d>(TS*1.7)*(TS*1.7)) continue;
-    const sc=n.state==='follow'?d+4000:d-5000;
-    if(sc<bs){ bs=sc; best={kind:'npc',n,label:'TALK'}; }
+    const sc=n.down>0?d-9000:n.state==='follow'?d+4000:d-5000;
+    if(sc<bs){ bs=sc; best={kind:'npc',n,label:n.down>0?'HELP UP':'TALK'}; }
   }
   return best;
 }
@@ -2580,7 +2585,9 @@ function doInteract(){
     syncBag();
   } else if(it.kind==='fx'){
     fxInteract(it.i,it.f);
-  } else if(it.kind==='npc') talkTo(it.n);
+  } else if(it.kind==='npc'){
+    const n=it.n; if(!(n.down>0)) talkTo(n); else if(!(P.act&&P.act.n===n)) P.act={kind:'help',n,i:tileIdxAt(n.x,n.y),t:0,dur:1.6,noisy:0,nt:0,verb:'Helping '+n.name};
+  }
 }
 // Searching takes a moment, and you have to stay put. Locks take longer — and tools.
 function startSearch(i,c){
@@ -2599,23 +2606,29 @@ function startSearch(i,c){
   if(perk('scav')) dur*=.5;
   P.act={kind:'search',i,t:0,dur,noisy,pick:usePick,nt:0,verb};
 }
+function openCont(i,c,extra){   // first time in: roll quality now, so luck and the day count matter
+  if(c.left) return;
+  c.left=(c.items||[]).map(id=>mkRow(id,c.tier||0,!!c.fixed));
+  if(mod('scarce')&&!c.fixed&&c.table!=='stash') c.left=c.left.filter(()=>Math.random()>.35);
+  const T=LT[c.table];
+  if(extra && !c.fixed && T && Math.random()<extra) c.left.push(mkRow(resolveId(pick(T.p)),c.tier||0));
+  gainXP(2); run.looted++;
+}
 function finishSearch(a){
+  if(a.kind==='help'){ finishHelp(a.n); return; }
   const i=a.i, c=conts.get(i); if(!c) return;
   if(a.pick) takeItem('lockpick',1);
   c.locked=false;
-  if(!c.left){   // first time in: roll quality now, so luck and the day count matter
-    c.left=(c.items||[]).map(id=>mkRow(id,c.tier||0,!!c.fixed));
-    if(mod('scarce')&&!c.fixed&&c.table!=='stash') c.left=c.left.filter(()=>Math.random()>.35);
-    const sc=perk('scav'), T=LT[c.table];
-    if(sc && !c.fixed && T && Math.random()<.3*sc) c.left.push(mkRow(resolveId(pick(T.p)),c.tier||0));
-    gainXP(2); run.looted++;
+  if(!c.left){
+    openCont(i,c,.3*perk('scav'));
     if(tiles[i]===CAR && Math.random()<.12){ SFX.alarm(); emitNoise(P.x,P.y,45); msg('🚨 The car alarm goes off. Everything heard that.','#e55'); }
   }
+  const yours=!!(c.key||c.note);
   if(c.key){ const k=c.key; c.key=null; storyKey(k); }
   if(c.note){ const n=c.note; c.note=null; foundNote(n); }
   const rest=[]; let any=false;
   for(const row of c.left){ if(addRow(row)){ any=true; lootMsg(row); } else rest.push(row); }
-  if(!c.left.length && !any) msg('Empty. Someone got here first.','#998');
+  if(!c.left.length && !any && !yours) msg('Empty. Someone got here first.','#998');
   c.left=rest;
   if(!rest.length){ c.looted=true; if(c.dyn||c.lock){ const k=pois.findIndex(p=>p.i===i); if(k>=0) pois.splice(k,1); } } else msg('Backpack is full — the rest stays here.','#c96');
   chunkDirtyAt(i); miniDirty=true; emitNoise(P.x,P.y,2);
@@ -2822,6 +2835,7 @@ function checkDeath(cause){
 function hurtPlayer(dmg,cause,sx,sy){   // direct damage with dodge frames, Thick Skin and a direction cue
   if(P.iframe>0||state!=='play') return false;
   dmg=Math.max(1,dmg-2*perk('thick'));
+  if(npcs.some(n=>n.state==='follow'&&!(n.down>0)&&cperk(n,'watch')&&npcNear(n,4))) dmg*=.8;
   P.hp-=dmg; P.hurtT=.35; shake=Math.max(shake,6); SFX.hurt(); P.act=null;
   if(sx!=null) hurtDir={a:Math.atan2(sy-P.y,sx-P.x),t:.7};
   floater(P.x,P.y-16,'-'+Math.round(dmg),'#ff6a5a');
@@ -2942,7 +2956,8 @@ function updateFlow(dt){
   }
   dial([pi],flowCost,110,flow);
 }
-function flowStep(z){   // the neighbouring tile that leads toward the player, or -1
+function flowStep(z){ return stepOn(flow,z); }
+function stepOn(flow,z){   // the neighbouring tile that leads toward the field's source, or -1
   const tx=Math.floor(z.x/TS), ty=Math.floor(z.y/TS);
   if(tx<1||ty<1||tx>=MW-1||ty>=MH-1) return -1;
   const i=ty*MW+tx; let best=flow[i], bi=-1;
@@ -3084,15 +3099,20 @@ function updateZombies(dt){
       if(z.roarT<=0 && z.state==='chase'){ z.roarT=R(11,15); emitNoise(z.x,z.y,34); if(near){ SFX.roar(); ripple(z.x,z.y); shake=Math.max(shake,4); }
         for(const o of zombies) if(o!==z && dist2(o.x,o.y,z.x,z.y)<(12*TS)*(12*TS)){ o.state='chase'; o.seenT=0; o.track=Math.max(o.track,10); } }
     }
+    if(z.prey){   // turned on a companion: goes straight for them until it loses them, or you step in close
+      const n=z.prey; z.preyT-=dt;
+      if(z.preyT<=0||n.state==='dead'||n.state==='wait'||n.down>0||(z.sees&&dcur<TS*1.5)) z.prey=null;
+      else { z.state='chase'; z.tx=n.x; z.ty=n.y; z.seenT=Math.max(z.seenT,4); z.track=0; }
+    }
     // movement
     let vx=0, vy=0;
     if(z.state!=='idle'){
       let gx=z.tx, gy=z.ty;
-      if(hunting && !(dcur<TS*2.3 && z.sees)){ const j=flowStep(z); if(j>=0){ gx=((j%MW)+.5)*TS; gy=(((j/MW)|0)+.5)*TS; } }
+      if(hunting && !z.prey && !(dcur<TS*2.3 && z.sees)){ const j=flowStep(z); if(j>=0){ gx=((j%MW)+.5)*TS; gy=(((j/MW)|0)+.5)*TS; } }
       let dx=gx-z.x, dy=gy-z.y, m=Math.hypot(dx,dy);
       if(m>4){
         let sp=(z.state==='chase'? z.spd*1.35 : z.spd*.6) * z.lungeV * (z.hasteT>0?1.3:1);
-        if(S.spit && z.sees && dcur<140){ dx=z.x-P.x; dy=z.y-P.y; m=Math.hypot(dx,dy)||1; sp*=.8; }   // keep its distance
+        if(S.spit && z.sees && !z.prey && dcur<140){ dx=z.x-P.x; dy=z.y-P.y; m=Math.hypot(dx,dy)||1; sp*=.8; }   // keep its distance
         vx=dx/m*sp; vy=dy/m*sp;
         z.face+=clamp(angN(Math.atan2(dy,dx)-z.face),-7*dt,7*dt);
       }
@@ -3955,6 +3975,7 @@ function genTown(){
     const need=curRng()<.55?pick(Object.keys(NEEDS)):null;
     const n={id:k,name:names[k]||('Survivor '+(k+1)),role:roles[k%roles.length],x:s.x,y:s.y,hp:80,maxhp:80,state:'wait',need,needDone:!need,
       met:false,called:false,flared:false,used:0,face:R(-3,3),atkCd:0,swingT:0,vis:0,ph:R(0,6),walkPh:0,stuckT:0,jam:0,lx:s.x,ly:s.y,moving:false,
+      order:'follow',post:null,job:null,quiet:false,gear:{w:null,ammo:0,head:null,torso:null,legs:null},finds:[],lvl:0,xp:0,pend:0,perks:[],offer:null,days:0,kills:0,down:0,safeT:0,gritDay:0,lost:0,told:true,
       skin:pick(NPC_SKIN),shirt:pick(NPC_SHIRT),hair:pick(NPC_HAIR),bi:buildings.indexOf(B)};
     n.poi={t:'survivor',n:n.name+' — '+ROLES[n.role].n,x:s.x/TS,y:s.y/TS,bi:-1,found:false,hidden:true};
     npcs.push(n); pois.push(n.poi);
@@ -4012,15 +4033,267 @@ function humanAI(z,dt,dcur,near){
 /* ---------- survivors ---------- */
 function hasResident(role){ return npcs.some(n=>n.state==='home'&&n.role===role); }
 function followers(){ return npcs.filter(n=>n.state==='follow'); }
+/* ---------- companions: orders, gear, and what they learn ----------
+   n.order only matters while n.state is 'follow' (they are in your party):
+     follow    keep up with you
+     hold      stay on the spot and keep quiet; fight only what comes at them
+     guard     keep the ground around a post clear. The dead they meet turn on them, not you
+     scavenge  search one building, a container at a time, then come back with what they found
+   n.gear holds what you gave them: {w, ammo, head, torso, legs}. Everything here is live, never seeded. */
+const ORDERS={follow:{n:'with you',ico:'',c:'140,200,230'}, hold:{n:'holding',ico:'✋',c:'190,184,168'}, guard:{n:'on guard',ico:'🛡️',c:'230,180,90'}, scavenge:{n:'searching',ico:'🔍',c:'150,210,130'}};
+const CPERKS={
+  tough: {n:'Hard to Kill',      ico:'❤️', d:'+40 health.'},
+  steady:{n:'Steady Hands',      ico:'🎯', d:'Hits and shots do 30% more damage.'},
+  light: {n:'Light Feet',        ico:'🤫', d:'Searches without a sound, and shots carry half as far.'},
+  quick: {n:'Quick Hands',       ico:'⏱️', d:'Searches twice as fast, and sometimes turns up something extra.'},
+  back:  {n:'Strong Back',       ico:'🎒', d:'Carries twice as many finds. Armor lasts twice as long on them.'},
+  locks: {n:'Knows Locks',       ico:'🗝️', d:'Opens locked cabinets and safes when searching.'},
+  watch: {n:'Watches Your Back', ico:'👁️', d:'While they are close, you take 20% less damage.'},
+  binds: {n:'Binds Wounds',      ico:'🩹', d:'Stops your bleeding in a few seconds when they are beside you.'},
+  loud:  {n:'Draws Them Off',    ico:'📢', d:'The dead near them go for them before you.'},
+  grit:  {n:'Not Today',         ico:'🕊️', d:'Once a day, gets back up without help.'},
+};
+const NPC_MAXLVL=5, DOWN_S=45;
+const NPC_PIPE={t:'weapon',n:'Lead Pipe',reach:46,cd:.75,lo:13,hi:20,kd:.2}, NPC_RIFLE={t:'gun',n:'Hunting Rifle',range:250,cd:1.3,lo:34,hi:48,kd:.25,noise:28,spr:'long'};   // what they carry until you give them better
+const NPC_SAY={
+  follow:[`"Right behind you."`,`"Coming."`,`"With you."`], hold:[`"Not moving."`,`"I'll be right here. Quiet as I can."`,`"Go. I'm fine."`],
+  guard:[`"Nothing gets past me."`,`"I've got this side."`,`"Go on. I'll watch it."`], scavenge:[`"I'll go through it. Shout if you need me."`,`"Give me a minute in here."`,`"Let's see what they left."`],
+};
+function cperk(n,id){ return n.perks.includes(id); }
+function npcMax(n){ return 80+6*n.lvl+(cperk(n,'tough')?40:0); }
+function npcCap(n){ return (n.role==='scavenger'?10:6)*(cperk(n,'back')?2:1); }
+function npcNear(n,t){ return dist2(n.x,n.y,P.x,P.y)<(t*TS)*(t*TS); }
+function npcNeed(l){ return 40+40*l; }
+function npcXP(n,x){   // they learn by fighting, by searching, and by seeing another morning
+  if(n.lvl>=NPC_MAXLVL) return;
+  n.xp+=x;
+  while(n.lvl<NPC_MAXLVL && n.xp>=npcNeed(n.lvl)){
+    n.xp-=npcNeed(n.lvl); n.lvl++; n.pend++; n.maxhp=npcMax(n); n.hp=Math.min(n.maxhp,n.hp+20); hudDirty=true;
+    SFX.level(); msg(`▲ ${n.name} has learned something. Talk to them to choose what.`,'#e6c86e');
+  }
+}
+function npcArm(n){   // the stat block for whatever is in their hands
+  const w=n.gear.w, own=n.role==='hunter'?NPC_RIFLE:NPC_PIPE;
+  if(!w) return own;
+  const s=wstats(w);
+  return s.t==='gun'&&!(n.gear.ammo>0)?own:s;   // out of rounds: back to what they had
+}
 function npcHurt(n,dmg){
-  n.hp-=dmg; burst(n.x,n.y,4,'#7a1414',90,.3); floater(n.x,n.y-16,'-'+Math.round(dmg),'#e8a08a');
+  const r=Math.random(), loc=r<.2?'head':r<.7?'torso':'legs', a=n.gear[loc];
+  if(a){
+    dmg=Math.max(2,dmg-(astats(a).dr||0)); a.cond-=cperk(n,'back')?.5:1;
+    if(a.cond<=0){ n.gear[loc]=null; msg(`${n.name}'s ${iname(a)} is destroyed.`,'#c96'); }
+  }
+  n.hp-=dmg; burst(n.x,n.y,4,'#7a1414',90,.3); floater(n.x,n.y-16,'-'+Math.round(dmg),'#e8a08a'); hudDirty=true;
   if(n.hp>0) return;
-  n.state='dead'; n.poi.n=n.name+' (dead)';
+  if(n.state!=='follow'){ npcDie(n); return; }
+  if(cperk(n,'grit') && n.gritDay!==day){ n.gritDay=day; n.hp=n.maxhp*.4; n.safeT=2; msg(`🕊️ ${n.name} goes down — and gets back up.`,'#bd9'); return; }
+  n.hp=0; n.down=DOWN_S; n.job=null; n.moving=false; addDecal(n.x,n.y,10,.7); SFX.hurt(); ripple(n.x,n.y,'rgba(230,90,74,');
+  msg(`${n.name} is down. Get to them and help them up.`,'#e55');
+}
+function npcDie(n){
+  n.state='dead'; n.down=0; n.poi.n=n.name+' (dead)'; n.poi.x=n.x/TS; n.poi.y=n.y/TS;
+  const g=n.gear; if(g.w&&g.ammo>0) unloadGun(n,true);
+  for(const s of ['w','head','torso','legs']) if(g[s]){ dropRowAt(g[s],n.x,n.y); g[s]=null; }   // what they carried stays with them
+  for(const row of n.finds) dropRowAt(row,n.x,n.y); n.finds=[];
   corpses.push({x:n.x,y:n.y,rot:n.face,skin:n.skin,shirt:n.shirt,rad:10,k:n.role}); addDecal(n.x,n.y,14,.85);
   msg(`${n.name} is gone.`,'#e55'); chron(`${n.name} the ${ROLES[n.role].n.toLowerCase()} did not make it.`); SFX.hurt(); hudDirty=true;
 }
+function finishHelp(n){   // you got to them in time
+  if(n.state!=='follow'||!(n.down>0)) return;
+  const id=['bandage','medkit'].find(k=>countItem(k)>0); if(id) takeItem(id,1);
+  n.down=0; n.hp=n.maxhp*(id==='medkit'?.75:id?.5:.25); n.safeT=2; n.order='follow'; n.jam=0; hudDirty=true; SFX.pick(); addSkill('firstaid',4);
+  msg(id?`${ITEMS[id].ico} You get ${n.name} back on their feet.`:`You haul ${n.name} up. They need rest, or a bandage next time.`,'#9c8'); syncBag();
+}
+
+/* getting about: a path field of their own when they are not simply following you */
+const _npcCost=new Uint8Array(MW*MH);
+function npcField(n,goal,dt){
+  n._ft=(n._ft||0)-dt;
+  if(n._goal===goal && n._ft>0 && n._fld) return;
+  n._goal=goal; n._ft=1.2; if(!n._fld) n._fld=new Uint16Array(MW*MH);
+  for(let i=MW*MH-1;i>=0;i--) _npcCost[i]=!(blk[i]&1)?1:tiles[i]===DR&&!(barricades.get(i)>0)?3:0;   // people use doors, not windows
+  dial([goal],_npcCost,160,n._fld);
+}
+function npcGo(n,gx,gy,sp,dt,turn){
+  const dx=gx-n.x, dy=gy-n.y, m=Math.hypot(dx,dy)||1, st=Math.min(sp*dt,m);
+  const hit=moveBody(n,dx/m*st,dy/m*st,9);
+  if(turn) n.face+=clamp(angN(Math.atan2(dy,dx)-n.face),-8*dt,8*dt);
+  n.walkPh+=sp*dt*.085; n.moving=true;
+  if(hit>=0 && tiles[hit]===DR && !doorOpen.has(hit) && !(barricades.get(hit)>0)){ setDoor(hit,true); if(npcNear(n,14)) SFX.door(); }
+}
+function npcWalk(n,gx,gy,near,sp,dt,turn){   // true once within `near` of the point. n.lost counts the seconds without progress
+  if(Math.hypot(gx-n.x,gy-n.y)<=near){ n.moving=false; n.lost=0; return true; }
+  let tx=gx, ty=gy;
+  if(Math.hypot(gx-n.x,gy-n.y)>TS){
+    npcField(n,tileIdxAt(gx,gy),dt); const j=stepOn(n._fld,n);
+    if(j<0){ n.lost+=dt; n.moving=false; return false; }
+    tx=((j%MW)+.5)*TS; ty=(((j/MW)|0)+.5)*TS;
+  }
+  const x0=n.x, y0=n.y; npcGo(n,tx,ty,sp,dt,turn);
+  n.lost=Math.hypot(n.x-x0,n.y-y0)<sp*dt*.2?n.lost+dt:Math.max(0,n.lost-dt);
+  return false;
+}
+function setPrey(z,n){ const S=ZTYPE[z.kind]||{}; if(S.human||S.boss) return; z.prey=n; z.preyT=3; }
+function npcAttack(n,tz,arm,d){
+  const mul=(1+.5*perk('leader'))*(cperk(n,'steady')?1.3:1)*(1+.05*n.lvl), row=arm._row, mine=[];
+  if(arm.t==='gun'){
+    let dmg=row?arm.dmg*R(.8,1.1)*.85*(arm.pellets?arm.pellets*(d>arm.range*.55?.4:.7):1):R(arm.lo,arm.hi);
+    n.atkCd=row?Math.max(.45,arm.cd*1.4):arm.cd;
+    if(row){ n.gear.ammo--; n.shots=(n.shots||0)+1; if(n.shots%arm.mag===0) n.atkCd=arm.rl*1.4; if(n.gear.ammo<=0) msg(`${n.name}: "I'm out of rounds."`,'#c96'); hudDirty=true; }
+    tracers.push({x0:n.x,y0:n.y,x1:tz.x,y1:tz.y,t:.08,bolt:!!arm.quiet}); if(!arm.quiet&&npcNear(n,40)) SFX.shot();
+    emitNoise(n.x,n.y,arm.noise*(cperk(n,'light')?.5:1)); mine.push([tz,dmg,{}]);
+  } else {
+    n.atkCd=row?Math.max(.45,arm.cd*1.25):arm.cd; n.swingT=.15; if(npcNear(n,20)) SFX.thud();
+    const hit=[tz]; if(arm.cleave>1) for(const z of zombies){ if(hit.length>=arm.cleave) break; if(z!==tz&&dist2(z.x,z.y,n.x,n.y)<(arm.rng+8)*(arm.rng+8)&&Math.abs(angN(Math.atan2(z.y-n.y,z.x-n.x)-n.face))<arm.arc/2+.25&&!losBlocked(n.x,n.y,z.x,z.y)) hit.push(z); }
+    for(const z of hit){ let dmg=row?arm.dmg*R(.8,1.1)*.9:R(arm.lo,arm.hi); if(z.resist&&row&&!arm.crush) dmg*=1-z.resist*.6; mine.push([z,dmg,{melee:true,bleed:arm.bleed,burn:arm.burn}]); }
+    if(row&&!arm.unbreak){ row.dur-=perk('tinker')?.3:.6; if(row.dur<=0){ n.gear.w=null; msg(`${n.name}'s ${iname(row)} breaks.`,'#c96'); SFX.smash(); } }
+  }
+  for(const [z,dmg,o] of mine){
+    const S=ZTYPE[z.kind]||ZTYPE.walker;
+    hitZombie(z,dmg*mul,Math.atan2(z.y-n.y,z.x-n.x),row?(arm.kd||.1):arm.kd,o);
+    if(z.hp<=0){ n.kills++; npcXP(n,Math.round(S.xp*(z.elite?2.5:1))); }
+    else if(n.state==='follow'||!npcNear(n,14)){ if(dist2(z.x,z.y,n.x,n.y)<dist2(z.x,z.y,P.x,P.y)){ setPrey(z,n); if(z.prey) z.track=0; } }   // it turns on whoever hit it
+  }
+}
+
+/* searching a building for you */
+function searchSpot(){   // the building you are in, or the one you are standing against
+  const B=buildingInteriorAt(P.x,P.y); if(B) return B;
+  let best=null, bd=(2.6*TS)*(2.6*TS);
+  for(const b of buildings){ const d=dist2(P.x,P.y,clamp(P.x,b.x*TS,(b.x+b.w)*TS),clamp(P.y,b.y*TS,(b.y+b.h)*TS)); if(d<bd){ bd=d; best=b; } }
+  return best;
+}
+function npcOpens(n){ return cperk(n,'locks')||!!(n.gear.w&&wstats(n.gear.w).pry); }
+function scavLeft(B,n){ return contsIn(B,c=>!c.looted && !(c.lock&&!c.open) && (!c.locked||npcOpens(n)) && !(c.left&&!c.left.length)); }
+function npcSearch(n,i){   // one container. Keys and notes are left for you to find: they are your story
+  const c=conts.get(i); if(!c||c.looted) return;
+  c.locked=false; openCont(i,c,cperk(n,'quick')?.25:0);
+  const rest=[], cap=npcCap(n);
+  for(const row of c.left){
+    const ex=!isGear(ITEMS[row.id])&&n.finds.find(r=>r.id===row.id);
+    if(ex) ex.q+=row.q||1; else if(n.finds.length<cap) n.finds.push(row); else { rest.push(row); continue; }
+    if(row.rar>=3) msg(`${n.name}: "You'll want to see this."`,icol(row));
+  }
+  c.left=rest; if(!rest.length&&!c.key&&!c.note) c.looted=true;
+  npcXP(n,4); chunkDirtyAt(i); miniDirty=true; hudDirty=true;
+}
+function npcScavDone(n,full){
+  const B=buildings[n.job.bi], k=n.finds.length; n.order='follow'; n.job=null; n.told=false; n.jam=0; hudDirty=true;
+  const yours=contsIn(B,c=>!!(c.key||c.note)&&!c.looted&&!(c.lock&&!c.open)), shut=contsIn(B,c=>c.locked&&!c.looted&&!(c.lock&&!c.open)).length;
+  msg(`${n.name}: "${full?'My hands are full.':'That\'s the place done.'} ${k?`I've got ${k} thing${k>1?'s':''} for you.`:'Nothing worth carrying.'}${shut&&!full?' Something\'s locked, too.':''}"`,'#9cd');
+  if(yours.length&&!full){ const i=yours[0], mark=!waypoint; if(mark){ waypoint={x:(i%MW)+.5,y:((i/MW)|0)+.5}; miniDirty=true; } msg(`${n.name}: "And there's something in there you need to see yourself."${mark?' Marked on your map.':''}`,'#e6c86e'); }
+}
+function npcScavenge(n,dt){
+  const J=n.job, B=J&&buildings[J.bi]; if(!B){ n.order='follow'; n.job=null; return; }
+  if(J.i==null){
+    if(n.finds.length>=npcCap(n)){ npcScavDone(n,true); return; }
+    let best=-1, bd=1e12;
+    for(const i of scavLeft(B,n)){ if(J.skip.includes(i)||npcs.some(o=>o!==n&&o.job&&o.job.i===i)) continue; const d=dist2(n.x,n.y,((i%MW)+.5)*TS,(((i/MW)|0)+.5)*TS); if(d<bd){ bd=d; best=i; } }
+    if(best<0){ npcScavDone(n,false); return; }
+    J.i=best; J.t=0; J.nt=0; n.lost=0;
+  }
+  const c=conts.get(J.i); if(!c||c.looted){ J.i=null; return; }   // you got there first
+  const gx=((J.i%MW)+.5)*TS, gy=(((J.i/MW)|0)+.5)*TS;
+  if(npcWalk(n,gx,gy,TS*1.45,112,dt,true)){
+    n.face=Math.atan2(gy-n.y,gx-n.x); J.t+=dt; J.nt-=dt; J.dur=(c.locked?5:3)*(n.role==='scavenger'?.5:1)*(cperk(n,'quick')?.5:1);
+    if(J.nt<=0){ J.nt=1; if(!cperk(n,'light')) emitNoise(n.x,n.y,c.locked?6:3); }
+    if(J.t>=J.dur){ npcSearch(n,J.i); J.i=null; }
+  } else { J.t=0; if(n.lost>2){ J.skip.push(J.i); J.i=null; } }
+}
+function handOver(n,toStash){   // what they found becomes yours
+  const rest=[]; let k=0;
+  for(const row of n.finds){
+    if(toStash){ const ex=!isGear(ITEMS[row.id])&&stash.find(r=>r.id===row.id); if(ex) ex.q+=row.q||1; else stash.push(row); k++; }
+    else if(addRow(row)){ k++; if(row.rar>=3) lootMsg(row,'From '+n.name); } else rest.push(row);
+  }
+  n.finds=rest; hudDirty=true; if(k) SFX.pick();
+  n.say=rest.length?`"That's all you can carry. I'll hang on to the rest."`:toStash?`"All put away."`:`"There. Better in your pack than in that place."`;
+  if(k) msg(toStash?`${k} thing${k>1?'s':''} into the stash.`:`Took ${k} thing${k>1?'s':''} from ${n.name}.`,'#9c8');
+  syncBag(); syncAtkGlyph();
+}
+
+/* gear */
+function gearText(n){
+  const g=n.gear, a=npcArm(n), w=g.w, on=['head','torso','legs'].map(s=>g[s]).filter(Boolean);
+  return `In hand: ${w?iname(w)+(wstats(w).t==='gun'?` (${g.ammo||0} round${g.ammo===1?'':'s'})`:wstats(w).unbreak?'':` (${Math.round(clamp(w.dur/wstats(w).durMax,0,1)*100)}%)`):a.n+(n.role==='hunter'?', their own':', their own')}\nWearing: ${on.length?on.map(r=>`${iname(r)} (${Math.round(clamp(r.cond/astats(r).condMax,0,1)*100)}%)`).join(', '):'nothing that would stop teeth'}`;
+}
+function unloadGun(n,drop){   // rounds go back to you with the gun
+  const g=n.gear, s=g.w&&wstats(g.w); if(!s||s.t!=='gun'){ g.ammo=0; return; }
+  g.w.mag=Math.min(s.mag,g.ammo||0); const q=(g.ammo||0)-g.w.mag; g.ammo=0;
+  if(q>0){ const row={id:s.ammo,q}; if(drop||!addRow(row)) dropRowAt(row,n.x,n.y); }
+}
+function giveGear(n,i){
+  const row=P.inv[i]; if(!row) return; const d=ITEMS[row.id], s=d.t==='armor'?d.slot:'w', prev=n.gear[s];
+  P.inv.splice(i,1);
+  if(prev){ if(s==='w') unloadGun(n); P.inv.push(prev); }
+  n.gear[s]=row; if(s==='w'){ n.gear.ammo=0; n.shots=0; if(d.t==='gun'){ n.gear.ammo=row.mag||0; row.mag=0; } }
+  SFX.pick(); hudDirty=true; syncBag(); syncAtkGlyph();
+}
+function takeGear(n,s){
+  const row=n.gear[s]; if(!row) return;
+  if(P.inv.length>=invCap()){ msg('Backpack is full.','#c96'); return; }
+  P.inv.push(row); if(s==='w') unloadGun(n); n.gear[s]=null; SFX.pick(); hudDirty=true; syncBag(); syncAtkGlyph();
+}
+function talkGear(n){
+  const o=[], g=n.gear, gun=g.w&&wstats(g.w).t==='gun'?wstats(g.w):null;
+  if(gun){ const have=countItem(gun.ammo), q=Math.min(have,gun.mag*2); o.push(q?[`Give ${q} of your ${have} ${ITEMS[gun.ammo].n.toLowerCase()}`,()=>{ g.ammo+=takeItem(gun.ammo,q); hudDirty=true; SFX.pick(); syncBag(); syncAtkGlyph(); talkGear(n); }]:[`(You have no ${ITEMS[gun.ammo].n.toLowerCase()} to give)`,null]); }
+  P.inv.forEach((r,i)=>{ const t=ITEMS[r.id].t; if(t==='weapon'||t==='gun'||t==='armor') o.push([`Give ${iname(r)} — ${idesc(r)}`,()=>{ giveGear(n,i); talkGear(n); },icol(r)]); });
+  if(!P.inv.some(r=>['weapon','gun','armor'].includes(ITEMS[r.id].t))) o.push(['(No spare weapons or armor in your pack)',null]);
+  for(const s of ['w','head','torso','legs']) if(g[s]) o.push([`Take back ${iname(g[s])}`,()=>{ takeGear(n,s); talkGear(n); }]);
+  o.push(['Back',()=>talkTo(n)]);
+  showTalk(n.name.toUpperCase(),'GEAR','They fight with what you give them, and it wears out as yours does. Guns use the rounds you hand over.',gearText(n),o);
+}
+function talkLearn(n){
+  if(!n.offer||!n.offer.length) n.offer=shuffle(Object.keys(CPERKS).filter(k=>!n.perks.includes(k))).slice(0,3);
+  const o=n.offer.map(k=>[`${CPERKS[k].ico} ${CPERKS[k].n} — ${CPERKS[k].d}`,()=>{ n.perks.push(k); n.pend--; n.offer=null; n.maxhp=npcMax(n); if(k==='tough') n.hp=Math.min(n.maxhp,n.hp+40); SFX.level(); hudDirty=true; n.say=`"All right. I can do that."`; chron(`${n.name} learned: ${CPERKS[k].n}.`); talkTo(n); }]);
+  o.push(['Not now',()=>talkTo(n)]);
+  showTalk(n.name.toUpperCase(),`LEVEL ${n.lvl} — WHAT HAVE THEY LEARNED?`,'',`"I've been thinking about how we do this. I'm getting better at some of it."`,o);
+}
+
+/* orders: T, the 📣 button, or a click of the right stick. The world waits while you decide */
+let ordWho=-1, ordersOpen=false;
+function giveOrder(n,o){
+  if(n.state!=='follow'||n.down>0) return false;
+  let job=null, post=null;
+  if(o==='scavenge'){ const B=searchSpot(); if(!B||!scavLeft(B,n).length) return false; job={bi:buildings.indexOf(B),i:null,t:0,skip:[]}; }
+  else if(o==='hold') post={x:n.x,y:n.y}; else if(o==='guard') post={x:P.x,y:P.y};
+  n.order=o; n.job=job; n.post=post; n.lost=0; n.jam=0; n.stuckT=0; n.lx=n.x; n.ly=n.y; n._goal=-1; hudDirty=true;
+  return true;
+}
+function orderParty(o){
+  const fl=followers().filter(n=>!(n.down>0)), who=ordWho>=0&&fl.length>1?fl.filter(n=>n.id===ordWho):fl; let far=false, any=null;
+  for(const n of who) if(giveOrder(n,o)){ any=n; if(!npcNear(n,8)) far=true; }
+  closeTalk(); if(!any) return;
+  SFX.click(); msg(`${any.name}: ${NPC_SAY[o][Math.floor(Math.random()*NPC_SAY[o].length)]}`,'#9cd');
+  if(far){ emitNoise(P.x,P.y,9); ripple(P.x,P.y,'rgba(140,200,230,'); }   // you have to raise your voice
+}
+function callOrders(){ ordWho=-1; openOrders(); }   // from play, you are talking to everyone with you
+function openOrders(){
+  if(state!=='play'||!P||paused||mapOpen||perkOpen||noteOpen||pauseOpen||tradeOpen) return;
+  const all=followers(), fl=all.filter(n=>!(n.down>0));
+  if(!all.length){ msg('Nobody is with you to take orders.','#998'); return; }
+  talkOpen=true; ordersOpen=true; P.act=null;
+  if(fl.length<2||!fl.some(n=>n.id===ordWho)) ordWho=-1;
+  const who=ordWho>=0?fl.filter(n=>n.id===ordWho):fl, B=searchSpot(), left=B&&who.length?Math.max(...who.map(n=>scavLeft(B,n).length)):0;
+  const o=[];
+  if(who.length){
+    o.push(['Follow me',()=>orderParty('follow')],['Hold where you are — stay quiet',()=>orderParty('hold')],['Guard this spot — keep it clear',()=>orderParty('guard')]);
+    o.push(left?[`Search this building — ${left} place${left>1?'s':''} to look`,()=>orderParty('scavenge')]:[B?'(Nothing left to search here)':'(No building here to search)',null]);
+    const g=who.filter(n=>npcArm(n).t==='gun'); if(g.length){ const q=g.every(n=>n.quiet); o.push([q?'Fire at will':'Hold your fire unless they are on us',()=>{ for(const n of g) n.quiet=!q; hudDirty=true; closeTalk(); msg(`${g[0].name}: ${q?'"Good. I was getting itchy."':'"Quiet it is."'}`,'#9cd'); }]); }
+    for(const n of who) if(n.finds.length) o.push(npcNear(n,4)?[`Take what ${n.name} found (${n.finds.length})`,()=>{ handOver(n); n.say=null; openOrders(); }]:[`(${n.name} has ${n.finds.length} find${n.finds.length>1?'s':''}, too far off to hand over)`,null]);
+    if(fl.length>1){ const k=fl.findIndex(n=>n.id===ordWho), nx=k<0?fl[0]:fl[k+1]; o.push([`Telling: ${ordWho<0?'everyone':who[0].name} — switch to ${nx?nx.name:'everyone'}`,()=>{ ordWho=nx?nx.id:-1; openOrders(); }]); }
+  }
+  o.push(['Never mind',closeTalk]);
+  showTalk('ORDERS',who.length>1?'EVERYONE WITH YOU':who.length?who[0].name.toUpperCase():'','',all.map(n=>`${ROLES[n.role].ico} ${n.name} — ${npcStatus(n)}`).join('\n'),o);
+}
+function npcStatus(n){   // one line, for the orders screen and the journal
+  const s=[n.down>0?`down, ${Math.ceil(n.down)}s left`:n.state==='follow'?ORDERS[n.order].n:'at the safehouse',`${Math.round(n.hp/n.maxhp*100)}% health`];
+  if(n.lvl) s.push('level '+n.lvl); if(n.finds.length) s.push(n.finds.length+' found'); if(n.gear.w&&wstats(n.gear.w).t==='gun') s.push((n.gear.ammo||0)+' rounds'); if(n.quiet&&npcArm(n).t==='gun') s.push('holding fire'); if(n.pend>0) s.push('▲ ready to learn');
+  return s.join(' · ');
+}
+
 function updateNpcs(dt){
-  const lead=perk('leader');
   for(const n of npcs){
     if(n.state==='dead') continue;
     if(n.swingT>0) n.swingT-=dt;
@@ -4032,43 +4305,54 @@ function updateNpcs(dt){
       }
       continue;
     }
-    const atHome=n.state==='home';   // settled people hold their ground and fight for the place
-    n.atkCd-=dt;
-    const hunter=n.role==='hunter', reach=hunter?250:46;
+    if(n.down>0){ n.moving=false; n.down-=dt; if(n.down<=0) npcDie(n); continue; }   // the dead lose interest in someone lying still
+    const party=n.state==='follow', ord=party?n.order:'home';   // settled people hold their ground and fight for the place
+    n.atkCd-=dt; if(n.safeT>0) n.safeT-=dt;
+    const arm=npcArm(n), gun=arm.t==='gun', hush=gun&&party&&(n.quiet||ord==='hold');
+    const reach=gun?Math.min(arm.range,300):arm.reach||arm.rng+8, lure=party&&(ord==='guard'||ord==='scavenge'||cperk(n,'loud')), look=Math.max(reach,lure?6*TS:0,40);
     let tz=null, bd=reach*reach;
     for(const z of zombies){
-      const d2=dist2(z.x,z.y,n.x,n.y);
-      if(d2<(z.rad+15)*(z.rad+15) && z.state==='chase' && z.stun<=0 && !(ZTYPE[z.kind]||{}).human){   // whatever reaches you reaches them
+      const d2=dist2(z.x,z.y,n.x,n.y); if(d2>look*look) continue;
+      const S=ZTYPE[z.kind]||ZTYPE.walker;
+      if(d2<(z.rad+15)*(z.rad+15) && z.state==='chase' && z.stun<=0 && !S.human && !(n.safeT>0)){   // whatever reaches you reaches them
         z.natk=(z.natk||0)-dt;
-        if(z.natk<=0){ z.natk=1.2; npcHurt(n,z.dmg*.8); if(n.state==='dead') break; }
+        if(z.natk<=0){ z.natk=1.2; npcHurt(n,z.dmg*.8); if(n.state==='dead'||n.down>0) break; }
       }
-      if(d2<bd && !losBlocked(n.x,n.y,z.x,z.y)){ bd=d2; tz=z; }
+      if(d2<bd && !(hush&&(z.state!=='chase'||d2>(3.2*TS)*(3.2*TS))) && !losBlocked(n.x,n.y,z.x,z.y)){ bd=d2; tz=z; }
+      if(lure && z.ai===0 && !z.prey && d2<(6*TS)*(6*TS) && (cperk(n,'loud')||d2<dist2(z.x,z.y,P.x,P.y)*.7) && !losBlocked(n.x,n.y,z.x,z.y)) setPrey(z,n);
     }
-    if(n.state==='dead') continue;
+    if(n.state==='dead'||n.down>0) continue;
     if(tz){
       n.face=Math.atan2(tz.y-n.y,tz.x-n.x);
-      if(n.atkCd<=0){
-        const mul=1+.5*lead;
-        if(hunter){ n.atkCd=1.3; tracers.push({x0:n.x,y0:n.y,x1:tz.x,y1:tz.y,t:.08}); SFX.shot(); emitNoise(n.x,n.y,28); hitZombie(tz,R(34,48)*mul,n.face,.25,{}); }
-        else { n.atkCd=.75; n.swingT=.15; SFX.thud(); hitZombie(tz,R(13,20)*mul,n.face,.2,{melee:true}); }
-      }
+      if(n.atkCd<=0) npcAttack(n,tz,arm,Math.sqrt(bd));
     } else if(n.hp<n.maxhp) n.hp=Math.min(n.maxhp,n.hp+3*dt);
-    // keep up: follow the same path field the dead use, open doors, and never get lost behind a window
-    if(atHome){ n.moving=false; continue; }
-    const d=Math.hypot(P.x-n.x,P.y-n.y), engaged=tz&&!hunter;
-    if(d>TS*2.1 && !engaged){
-      let gx=P.x, gy=P.y;
-      if(d>TS*2.6){ const j=flowStep(n); if(j>=0){ gx=((j%MW)+.5)*TS; gy=(((j/MW)|0)+.5)*TS; } }
-      const dx=gx-n.x, dy=gy-n.y, m=Math.hypot(dx,dy)||1, sp=d>TS*7?158:104;
-      const hit=moveBody(n,dx/m*sp*dt,dy/m*sp*dt,9);
-      if(!tz) n.face+=clamp(angN(Math.atan2(dy,dx)-n.face),-8*dt,8*dt);
-      n.walkPh+=sp*dt*.085; n.moving=true;
-      if(hit>=0 && tiles[hit]===DR && !doorOpen.has(hit) && !(barricades.get(hit)>0)){ setDoor(hit,true); SFX.door(); }
-    } else n.moving=false;
+    if(party && P.bleeding && cperk(n,'binds') && !tz && npcNear(n,3)){ n.bindT=(n.bindT||0)+dt; if(n.bindT>4){ n.bindT=0; P.bleeding=false; SFX.pick(); msg(`🩹 ${n.name} binds the wound.`,'#9c8'); } } else n.bindT=0;
+    if(!party){ n.moving=false; continue; }
+    const engaged=tz&&!gun;
+    if((ord==='guard'||ord==='scavenge') && n.hp<n.maxhp*.3){ n.order='follow'; n.job=null; n.jam=0; hudDirty=true; msg(`${n.name}: "Too many of them — I'm coming back to you!"`,'#e88'); }
+    if(n.order==='hold'){ if(engaged||!n.post||npcWalk(n,n.post.x,n.post.y,20,104,dt,!tz)) n.moving=false; }
+    else if(n.order==='guard'){
+      let t=null, td=(6.5*TS)*(6.5*TS);
+      if(!gun && !engaged) for(const z of zombies){ const d2=dist2(z.x,z.y,n.post.x,n.post.y); if(d2<td && !losBlocked(n.x,n.y,z.x,z.y)){ td=d2; t=z; } }   // go out and meet it
+      if(engaged) n.moving=false;
+      else if(t && n.lost<1) npcWalk(n,t.x,t.y,reach*.75,124,dt,true);
+      else if(npcWalk(n,n.post.x,n.post.y,14,104,dt,!tz)||n.lost>3){ n.moving=false; if(n.lost>3) n.post={x:n.x,y:n.y}; n.lost=0; }
+    }
+    else if(n.order==='scavenge'){ if(engaged) n.moving=false; else npcScavenge(n,dt); }
+    else {   // keep up: follow the same path field the dead use, open doors, and never get lost behind a window
+      const d=Math.hypot(P.x-n.x,P.y-n.y);
+      if(d>TS*2.1 && !engaged){
+        let gx=P.x, gy=P.y;
+        if(d>TS*2.6){ const j=flowStep(n); if(j>=0){ gx=((j%MW)+.5)*TS; gy=(((j/MW)|0)+.5)*TS; } }
+        npcGo(n,gx,gy,d>TS*7?158:104,dt,!tz);
+      } else n.moving=false;
+      n.stuckT+=dt;
+      if(n.stuckT>1){ const moved=dist2(n.x,n.y,n.lx,n.ly); n.lx=n.x; n.ly=n.y; n.stuckT=0; n.jam=(d>TS*3.5&&moved<64)?n.jam+1:0; }
+      if(n.jam>=3 || d>TS*20){ const s=nearFree(P.x,P.y,2); if(s){ burst(n.x,n.y,5,'#9a927e',50,.4); n.x=s.x; n.y=s.y; n.jam=0; } }
+      if(n.finds.length && !n.told && d<TS*3){ n.told=true; msg(`${n.name} has ${n.finds.length} find${n.finds.length>1?'s':''} for you. Take them with ORDERS${inputMode==='desktop'&&!padAim?' [T]':''}.`,'#9cd'); }
+    }
+    for(const o of npcs) if(o!==n&&o.state==='follow'&&!(o.down>0)){ const d2=dist2(o.x,o.y,n.x,n.y); if(d2<20*20&&d2>.01){ const d=Math.sqrt(d2); moveBody(n,(n.x-o.x)/d*30*dt,(n.y-o.y)/d*30*dt,9); } }   // two of them do not share one spot
     n.poi.x=n.x/TS; n.poi.y=n.y/TS;
-    n.stuckT+=dt;
-    if(n.stuckT>1){ const moved=dist2(n.x,n.y,n.lx,n.ly); n.lx=n.x; n.ly=n.y; n.stuckT=0; n.jam=(d>TS*3.5&&moved<64)?n.jam+1:0; }
-    if(n.jam>=3 || d>TS*20){ const s=nearFree(P.x,P.y,2); if(s){ burst(n.x,n.y,5,'#9a927e',50,.4); n.x=s.x; n.y=s.y; n.jam=0; } }
   }
 }
 function needIdx(need){ const ids=NEEDS[need].ids; for(const id of ids){ const i=P.inv.findIndex(r=>r.id===id); if(i>=0) return i; } return -1; }
@@ -4076,14 +4360,16 @@ function npcInSafe(n){ if(!safehouse) return false; const tx=Math.floor(n.x/TS),
 function npcFollow(n){
   const cap=1+perk('leader');
   const fl=followers().filter(o=>o!==n);
-  while(fl.length>=cap){ const o=fl.shift(); o.state=(o.settled&&npcInSafe(o))?'home':'wait'; msg(`${o.name} stays behind.`,'#998'); }
-  n.state='follow'; n.jam=0; n.stuckT=0; n.lx=n.x; n.ly=n.y; hudDirty=true;
-  n.say=`"Right behind you. Don't run where I can't follow."`;
+  const hurt=fl.find(o=>o.down>0); if(hurt&&fl.length>=cap){ n.say=`"What about ${hurt.name}? They're still down out there. Go."`; return; }
+  while(fl.length>=cap){ const o=fl.shift(); o.order='follow'; o.job=null; o.state=(o.settled&&npcInSafe(o))?'home':'wait'; msg(`${o.name} stays behind.`,'#998'); }
+  n.state='follow'; n.order='follow'; n.job=null; n.jam=0; n.stuckT=0; n.lx=n.x; n.ly=n.y; hudDirty=true;
+  n.say=`"Right behind you. Tell me where you want me."`;
+  if(!hinted.orders){ hinted.orders=1; msg(inputMode==='desktop'?(padAim?'Give orders with a click of the right stick.':'Give orders with T: follow, hold, guard, search a building.'):'Give orders with 📣: follow, hold, guard, search a building.','#b0a88f'); }
 }
-function npcWait(n){ n.state=(n.settled&&npcInSafe(n))?'home':'wait'; hudDirty=true; n.say=`"I'll stay put. Come back for me."`; }
+function npcWait(n){ n.order='follow'; n.job=null; n.state=(n.settled&&npcInSafe(n))?'home':'wait'; hudDirty=true; n.say=`"I'll stay put. Come back for me."`; }
 function npcSettle(n){
   const first=!n.settled;
-  n.state='home'; n.settled=true; hudDirty=true; miniDirty=true;
+  n.state='home'; n.order='follow'; n.job=null; n.settled=true; hudDirty=true; miniDirty=true;
   n.say=`"Walls, a roof, somebody watching the door. I'd forgotten. I'll earn my keep."`;
   if(first){ gainXP(60); run.saved=(run.saved||0)+1; metaCount('saved',1); chron(`Brought ${n.name} the ${ROLES[n.role].n.toLowerCase()} home to the safehouse.`); SFX.objective(); }
 }
@@ -4099,8 +4385,8 @@ function npcService(n){
   n.used=day;
 }
 function talkTo(n){
-  talkOpen=true; P.act=null;
-  const Rl=ROLES[n.role], first=!n.met; let text; talkOpts=[];
+  talkOpen=true; ordersOpen=false; P.act=null;
+  const Rl=ROLES[n.role], first=!n.met, near=npcNear(n,4), o=[]; let text;
   if(first){
     n.met=true; n.poi.found=true; n.poi.hidden=false; miniDirty=true; gainXP(15);
     chron(`Found ${n.name}, a ${Rl.n.toLowerCase()}, hiding in ${DISTRICT_NAME[districtAt(Math.floor(n.x/TS),Math.floor(n.y/TS))]}.`);
@@ -4108,29 +4394,39 @@ function talkTo(n){
   if(!n.needDone){
     const N=NEEDS[n.need], i=needIdx(n.need);
     text=(first?NPC_FIRST[n.role]+'\n\n':'')+N.ask;
-    if(i>=0) talkOpts.push([`Give ${ITEMS[P.inv[i].id].n.toLowerCase()}`,()=>{ consume(i); n.needDone=true; gainXP(20); SFX.pick(); n.say=`"Thank you. I mean it. Tell me what you need."`; syncBag(); talkTo(n); }]);
-    else talkOpts.push([`(You have no ${N.label} to give)`,null]);
+    if(i>=0) o.push([`Give ${ITEMS[P.inv[i].id].n.toLowerCase()}`,()=>{ consume(i); n.needDone=true; gainXP(20); SFX.pick(); n.say=`"Thank you. I mean it. Tell me what you need."`; syncBag(); talkTo(n); }]);
+    else o.push([`(You have no ${N.label} to give)`,null]);
   } else {
     text=n.say||(first?NPC_FIRST[n.role]:n.state==='home'?NPC_HOME[n.role]:n.state==='follow'?`"What is it?"`:`"Still here. Still breathing."`);
     n.say=null;
-    if((n.role==='medic'||n.role==='mechanic')) talkOpts.push(n.used===day?[n.role==='medic'?'(Already patched you up today)':'(Already fixed something today)',null]:[n.role==='medic'?'Patch me up':'Fix the weapon in my hands',()=>{ npcService(n); talkTo(n); }]);
+    const mine=n.state==='follow'||n.state==='home';
+    if(mine&&n.pend>0) o.push(['▲ They have learned something — choose what',()=>talkLearn(n)]);
+    if(n.finds.length&&near){ o.push([`Take what they found (${n.finds.length})`,()=>{ handOver(n); talkTo(n); }]); if(isInSafehouse()) o.push(['Put it all in the stash',()=>{ handOver(n,true); talkTo(n); }]); }
+    if((n.role==='medic'||n.role==='mechanic')&&near) o.push(n.used===day?[n.role==='medic'?'(Already patched you up today)':'(Already fixed something today)',null]:[n.role==='medic'?'Patch me up':'Fix the weapon in my hands',()=>{ npcService(n); talkTo(n); }]);
+    if(mine) o.push(near?['Weapons and armor',()=>talkGear(n)]:['(Too far off to hand anything over)',null]);
     if(n.state==='follow'){
-      if(npcInSafe(n)) talkOpts.push(['This is home now — stay here',()=>{ npcSettle(n); talkTo(n); }]);
-      talkOpts.push(['Wait here',()=>{ npcWait(n); talkTo(n); }]);
-    } else talkOpts.push(['Come with me',()=>{ npcFollow(n); talkTo(n); }]);
+      o.push(['Orders',()=>{ ordWho=n.id; openOrders(); }]);
+      if(npcInSafe(n)) o.push(['This is home now — stay here',()=>{ npcSettle(n); talkTo(n); }]);
+      o.push(['Hide here until I come back for you',()=>{ npcWait(n); talkTo(n); }]);
+    } else o.push(['Come with me',()=>{ npcFollow(n); talkTo(n); }]);
   }
-  talkOpts.push(['Leave',closeTalk]);
-  $('talkName').textContent=n.name.toUpperCase();
-  $('talkRole').textContent=`${Rl.ico} ${Rl.n.toUpperCase()} · ${Math.round(n.hp)}/${n.maxhp} health`;
-  $('talkPerk').textContent=Rl.perk;
-  $('talkText').textContent=text;
+  o.push(['Leave',closeTalk]);
+  showTalk(n.name.toUpperCase(),`${Rl.ico} ${Rl.n.toUpperCase()} · ${Math.round(n.hp)}/${n.maxhp} health${n.lvl?' · level '+n.lvl:''}`,Rl.perk+(n.perks.length?'\nLearned: '+n.perks.map(k=>CPERKS[k].ico+' '+CPERKS[k].n).join(' · '):''),text,o);
+}
+function showTalk(name,role,perk,text,opts){   // the one conversation screen: people, orders, gear. opts: [label, action or null, colour]
+  talkOpts=opts;
+  if($('talkRole').textContent!==role) $('talkScreen').scrollTop=0;
+  $('talkName').textContent=name; $('talkRole').textContent=role; $('talkPerk').textContent=perk; $('talkText').textContent=text;
   const box=$('talkOpts'); box.innerHTML='';
-  talkOpts.forEach(([label,fn],k)=>{ const b=el('button','ghost'+(fn?' on':''),`${(fn&&inputMode==='desktop'&&!padAim)?'[ '+(k+1)+' ]  ':''}${esc(label)}`); if(fn) b.addEventListener('click',fn); else b.disabled=true; box.appendChild(b); });
+  opts.forEach(([label,fn,col],k)=>{ const b=el('button','ghost'+(fn?' on':''),`${(fn&&k<9&&inputMode==='desktop'&&!padAim)?'[ '+(k+1)+' ]  ':''}${esc(label)}`); if(col) b.style.color=col; if(fn) b.addEventListener('click',fn); else b.disabled=true; box.appendChild(b); });
   $('talkScreen').style.display='flex';
 }
-function closeTalk(){ talkOpen=false; $('talkScreen').style.display='none'; hudDirty=true; }
+function closeTalk(){ talkOpen=false; ordersOpen=false; $('talkScreen').style.display='none'; hudDirty=true; }
 function townNewDay(){   // what the people at home did overnight
   evtHours={herd:8+Math.random()*10,fire:9+Math.random()*12,flare:10+Math.random()*4};
+  for(const n of npcs){   // another morning alive, and they are better at this than they were
+    if(n.state==='follow'){ n.days++; npcXP(n,20); if(n.days===3) chron(`${n.name} has been at your side for three days.`); } else if(n.state==='home') npcXP(n,10);
+  }
   if(!safehouse) return;
   const give=(id,q)=>{ const ex=!isGear(ITEMS[id])&&stash.find(r=>r.id===id); if(ex) ex.q+=q; else { const r=mkRow(id,1); if(!isGear(ITEMS[id])) r.q=q; stash.push(r); } };
   if(hasResident('cook')){ give('soup',2); msg('🍲 The cook left two hot meals in the stash.','#9bd'); }
@@ -5168,8 +5464,11 @@ function drawPerson(px,py,o){   // survivors and marauders: the living
   const c=cx;
   if(o.look&&SPR[o.look+'.torso']){
     c.save(); c.globalAlpha=o.a; shade(c,px,py,9.5); c.translate(px,py); c.rotate(o.face);
-    const h={look:o.look,walk:o.walk,moving:o.moving,flash:o.flash,bag:o.pack&&SPR[o.look+'.bag']?o.look:null};
-    if(o.gun){ h.armUnder=true; h.armR=2; h.armL=1; h.item=(x,y)=>drawGun(c,'long',x,y); }
+    const g=o.gear, w=g&&o.arm._row?o.arm:null, T=g&&g.torso&&SPR[g.torso.id+'.torso']?g.torso.id:o.look;   // what you gave them shows
+    const h={look:T,head:o.look,legs:g&&g.legs&&SPR[g.legs.id+'.legs']?g.legs.id:o.look,hat:g&&g.head&&g.head.id,walk:o.walk,moving:o.moving,flash:o.flash,bag:o.pack&&SPR[o.look+'.bag']?o.look:null};
+    if(w&&w.t==='gun'){ h.armUnder=true; if(w.spr==='pistol'){ h.armR=1; h.armL=2; } else { h.armR=2; h.armL=1; } h.item=(x,y)=>drawGun(c,w.spr,x,y); }
+    else if(w){ h.armR=o.swing>0?1:0; h.rot=o.swing>0?lerp(-.9,.9,1-o.swing/.15):.12; h.item=(x,y)=>drawTool(c,w,x,y); }
+    else if(o.gun){ h.armUnder=true; h.armR=2; h.armL=1; h.item=(x,y)=>drawGun(c,'long',x,y); }
     else { h.armR=o.swing>0?1:0; h.rot=o.swing>0?lerp(-.9,.9,1-o.swing/.15):.12; h.item=(x,y)=>{ if(!blit(c,'held.pipe',0,x,y)){ c.strokeStyle='#8f969c'; c.lineWidth=3; seg(c,x-1,y,x+14,y); } }; }
     drawHuman(c,h); c.restore(); return;
   }
@@ -5439,11 +5738,20 @@ function draw(dt){
     n.vis=clamp(n.vis+(can?1:-1)*dt*6,0,1);
     if(n.vis<.02) continue;
     const px=n.x+ox, py=n.y+oy;
-    if(n.state==='follow'){ cx.strokeStyle='rgba(140,200,230,'+(.55*n.vis).toFixed(2)+')'; cx.lineWidth=1.5; cx.beginPath(); cx.arc(px,py,14,0,7); cx.stroke(); }
-    drawPerson(px,py,{a:n.vis,face:n.face,moving:n.moving,walk:n.walkPh,skin:n.skin,shirt:n.shirt,hair:n.hair,gun:n.role==='hunter',swing:n.swingT,pack:n.role==='scavenger',look:n.role});
+    if(n.down>0){   // down, not gone: the ring is how long they have
+      if(!(SPR[n.role+'.x']&&(cx.save(),cx.translate(px,py),cx.rotate(n.face),cx.globalAlpha=n.vis,blit(cx,n.role+'.x',0,0,0),cx.restore(),true))) drawPerson(px,py,{a:n.vis*.6,face:n.face,skin:n.skin,shirt:n.shirt,hair:n.hair});
+      cx.lineWidth=3; cx.strokeStyle='rgba(0,0,0,.5)'; cx.beginPath(); cx.arc(px,py,20,0,6.2832); cx.stroke();
+      cx.strokeStyle='rgba(232,90,74,.95)'; cx.beginPath(); cx.arc(px,py,20,-1.5708,-1.5708+6.2832*n.down/DOWN_S); cx.stroke();
+      cx.font='bold 9px "Courier New", monospace'; cx.textAlign='center'; cx.textBaseline='alphabetic'; cx.fillStyle='rgba(0,0,0,.7)'; cx.fillText(n.name.toUpperCase()+' IS DOWN',px+1,py-24); cx.fillStyle='#f0a090'; cx.fillText(n.name.toUpperCase()+' IS DOWN',px,py-25);
+      continue;
+    }
+    if(n.state==='follow'){ const O=ORDERS[n.order];
+      cx.strokeStyle='rgba('+O.c+','+(.55*n.vis).toFixed(2)+')'; cx.lineWidth=1.5; cx.beginPath(); cx.arc(px,py,14,0,7); cx.stroke();
+      if(n.order==='scavenge'&&n.job&&n.job.t>0){ cx.strokeStyle='rgba('+O.c+',.95)'; cx.lineWidth=3; cx.beginPath(); cx.arc(px,py,17,-1.5708,-1.5708+6.2832*Math.min(1,n.job.t/(n.job.dur||3))); cx.stroke(); } }
+    drawPerson(px,py,{gear:n.gear,arm:npcArm(n),a:n.vis,face:n.face,moving:n.moving,walk:n.walkPh,skin:n.skin,shirt:n.shirt,hair:n.hair,gun:npcArm(n).t==='gun',swing:n.swingT,pack:n.role==='scavenger'||n.finds.length>0,look:n.role});
     if(n.vis>.5){
       cx.font='bold 9px "Courier New", monospace'; cx.textAlign='center'; cx.textBaseline='alphabetic';
-      cx.fillStyle='rgba(0,0,0,.7)'; cx.fillText(n.met?n.name.toUpperCase():'?',px+1,py-17); cx.fillStyle='#9cd0e6'; cx.fillText(n.met?n.name.toUpperCase():'?',px,py-18);
+      const nm=n.met?(n.state==='follow'&&ORDERS[n.order].ico?ORDERS[n.order].ico+' ':'')+n.name.toUpperCase()+(n.pend>0?' ▲':''):'?'; cx.fillStyle='rgba(0,0,0,.7)'; cx.fillText(nm,px+1,py-17); cx.fillStyle='#9cd0e6'; cx.fillText(nm,px,py-18);
       if(n.hp<n.maxhp-1){ cx.fillStyle='rgba(0,0,0,.5)'; cx.fillRect(px-11,py-15,22,3); cx.fillStyle='#5aa0c0'; cx.fillRect(px-11,py-15,22*clamp(n.hp/n.maxhp,0,1),3); }
     }
   }
@@ -5612,7 +5920,7 @@ function syncHUD(){
   if(_hc.boss!==bb){ _hc.boss=bb; $('bossBar').style.display=bb?'block':'none'; $('hud').classList.toggle('boss',!!bb); }
   if(bb){ setT('bossName',boss.name||'THE ALPHA'); setW('bossF',clamp(boss.hp/boss.maxhp*100,0,100)); }
   const o=objective();
-  let fh=''; for(const n of npcs) if(n.state==='follow') fh+=`<div class="of">${ROLES[n.role].ico} ${esc(n.name)} · ${Math.round(n.hp/n.maxhp*100)}%</div>`;
+  let fh=''; for(const n of npcs) if(n.state==='follow') fh+=n.down>0?`<div class="of dn">${ROLES[n.role].ico} ${esc(n.name)} IS DOWN · ${Math.ceil(n.down)}s</div>`:`<div class="of">${ROLES[n.role].ico} ${esc(n.name)} · ${Math.round(n.hp/n.maxhp*100)}%${n.order!=='follow'?' · '+ORDERS[n.order].ico+' '+ORDERS[n.order].n:''}${n.finds.length?' · 🎒'+n.finds.length:''}${n.pend>0?' · <b>▲</b>':''}</div>`;
   setH('obj',(o?`<div class="ot">◆ ${esc(o.t)}</div>`+(o.s?`<div class="os">${esc(o.s).replace(/\n/g,'<br>')}</div>`:''):'')+fh);
   if(hudDirty||frameNo%15===0){ syncWeaponHud(); hudDirty=false; }
 }
@@ -5641,6 +5949,7 @@ function syncWeaponHud(){
   $('qThrow').classList.toggle('off',ti<0); if(ti>=0){ setIco($('qThrow').querySelector('.g'),P.inv[ti].id); $('qThrow').querySelector('.c').textContent=P.inv[ti].q; }
   $('qReload').classList.toggle('off',!isGun);
   $('qLight').classList.toggle('off',!hasL); $('qLight').classList.toggle('dim',hasL&&!hasFlash());
+  $('qOrder').classList.toggle('off',!npcs.some(n=>n.state==='follow'));
   $('btnDodge').classList.toggle('cd',P.dodgeCd>0||P.sta<9);
 }
 
@@ -5772,9 +6081,9 @@ function renderJournal(list){
   if(known.length||story.metTrader){
     list.appendChild(el('div','secHdr','PEOPLE'));
     for(const n of known){
-      const status=n.state==='dead'?'dead':n.state==='follow'?'with you':n.state==='home'?'at the safehouse':n.met?(n.needDone?'waiting where you left them':'needs '+NEEDS[n.need].label):'signalled — not reached yet';
+      const status=n.state==='dead'?'dead':n.state==='follow'||n.state==='home'?npcStatus(n):n.met?(n.needDone?'waiting where you left them':'needs '+NEEDS[n.need].label):'signalled — not reached yet';
       const row=el('div','item'+(n.state==='follow'?' equipped':''));
-      row.innerHTML=`<div class="iico">${ROLES[n.role].ico}</div><div class="inm"${n.state==='dead'?' style="color:#6d675a;text-decoration:line-through"':''}>${esc(n.name)} — ${ROLES[n.role].n} · ${status} <small>${esc(ROLES[n.role].perk)}</small></div>`;
+      row.innerHTML=`<div class="iico">${ROLES[n.role].ico}</div><div class="inm"${n.state==='dead'?' style="color:#6d675a;text-decoration:line-through"':''}>${esc(n.name)} — ${ROLES[n.role].n} · ${status} <small>${esc(ROLES[n.role].perk)}${n.perks.length?'<br>'+n.perks.map(k=>CPERKS[k].ico+' '+esc(CPERKS[k].n)).join(' · '):''}</small></div>`;
       if(n.state==='follow') row.appendChild(btn('use','TALK',()=>{ toggleBag(); talkTo(n); }));
       list.appendChild(row);
     }
@@ -6005,7 +6314,7 @@ window.addEventListener('keydown',e=>{
   if(perkOpen){ if(k==='1'||k==='2'||k==='3'){ const c=perkChoices[+k-1]; if(c) choosePerk(c); } e.preventDefault(); return; }
   if(noteOpen){ if(!e.repeat&&(k==='escape'||k==='e'||k===' '||k==='enter')) closeNote(); e.preventDefault(); return; }
   if(pauseOpen){ if(k==='escape'||k==='p') closePause(); return; }
-  if(talkOpen){ if(!e.repeat){ if(k==='escape') closeTalk(); else if(k>='1'&&k<='9'){ const o=talkOpts[+k-1]; if(o&&o[1]) o[1](); } } e.preventDefault(); return; }
+  if(talkOpen){ if(!e.repeat){ if(k==='escape'||(k==='t'&&ordersOpen)) closeTalk(); else if(k>='1'&&k<='9'){ const o=talkOpts[+k-1]; if(o&&o[1]) o[1](); } } e.preventDefault(); return; }
   if(tradeOpen){ if(k==='escape'||k==='e') { if(!e.repeat) closeTrade(); } return; }
   if(mapOpen){ if(k==='m'||k==='escape') closeMap(); return; }
   if(paused){
@@ -6022,6 +6331,7 @@ window.addEventListener('keydown',e=>{
     case 'h': if(!e.repeat) quickHeal(); break;
     case 'g': if(!e.repeat) quickThrow(); break;
     case 'x': if(!e.repeat) swapWeapon(); break;
+    case 't': if(!e.repeat) callOrders(); break;                                  // orders for whoever is with you
     case '1': swapWeapon(0); break;
     case '2': swapWeapon(1); break;
     case 'enter': doAttack(); break;
@@ -6049,6 +6359,7 @@ bindBtn($('btnBag'),()=>toggleBag());
 bindBtn($('btnBuild'),()=>doBuild());
 bindBtn($('btnDodge'),()=>tryDodge());
 bindBtn($('qSwap'),()=>swapWeapon());
+bindBtn($('qOrder'),()=>callOrders());
 bindBtn($('qHeal'),()=>quickHeal());
 bindBtn($('qThrow'),()=>quickThrow());
 bindBtn($('qReload'),()=>startReload());
@@ -6077,7 +6388,7 @@ $('hb3').addEventListener('click',quickHeal); $('hb4').addEventListener('click',
 
 /* ---------- gamepad ----------
    Left stick moves, right stick aims, RT attacks, A uses, B dodges, X reloads, Y opens the pack,
-   LB heals, RB swaps, LT sprints, d-pad: map / build / throw / light, Start pauses.
+   LB heals, RB swaps, LT sprints, d-pad: map / build / throw / light, right stick click: orders, Start pauses.
    Inside any menu the d-pad moves a focus ring, A presses it and B backs out. */
 let gpPrev=[], gpNavT=0, gpFocus=null;
 function uiRoot(){
@@ -6131,7 +6442,7 @@ function pollPad(dt){
       if(hit(0)) doInteract(); if(hit(1)) tryDodge(); if(hit(2)) startReload(); if(hit(3)) openBag('pack');
       if(hit(4)) quickHeal(); if(hit(5)) swapWeapon();
       if(hit(12)) openMap(); if(hit(13)) doBuild(); if(hit(14)) quickThrow(); if(hit(15)) toggleFlash();
-      if(hit(9)) openPause(); if(hit(8)) openBag('journal');
+      if(hit(9)) openPause(); if(hit(8)) openBag('journal'); if(hit(11)) callOrders();
     }
   }
   for(let i=0;i<g.buttons.length;i++) gpPrev[i]=b(i);
@@ -6211,7 +6522,8 @@ function serialize(){
     doorsOpen:[...doorOpen], doorHp:[...doorHp], tiles:[...dirtyTiles], barricades:[...barricades],
     safehouse, stash, respawnMode, siegeArmed, looted, left, dyn,
     story:{step:story.step,have:story.have,notes:story.notes,hold:story.hold,credit:story.credit,sold:story.sold,cleared:story.cleared,mapSold:story.mapSold,metTrader:story.metTrader,warned:story.warned},
-    npcs:npcs.map(n=>({s:n.state,x:n.x,y:n.y,hp:n.hp,met:n.met,nd:n.needDone,u:n.used,fl:n.flared,st:n.settled,c:n.called})), herdDay, fireDay, flareDay,
+    npcs:npcs.map(n=>({s:n.state,x:n.x,y:n.y,hp:n.hp,met:n.met,nd:n.needDone,u:n.used,fl:n.flared,st:n.settled,c:n.called,
+      o:n.order,po:n.post,jb:n.job&&{bi:n.job.bi,skip:n.job.skip},qt:n.quiet,g:n.gear,fi:n.finds,lv:n.lvl,xp:n.xp,pd:n.pend,pk:n.perks,of:n.offer,dy:n.days,kl:n.kills,dn:n.down,gd:n.gritDay})), herdDay, fireDay, flareDay,
     pois:found, dynPois:pois.filter(p=>p.t==='airdrop'),
     chron:chronicle, run, power, alphaDay, dropDay, pendingPerks, waypoint,
     explored:packExplored(),
@@ -6289,6 +6601,10 @@ function applySave(s){
   story.step=ss.step||0; story.have=ss.have||{}; story.notes=ss.notes||[]; story.hold=ss.hold||null;
   story.credit=ss.credit||0; story.sold=ss.sold||null; story.cleared=!!ss.cleared; story.mapSold=!!ss.mapSold; story.metTrader=!!ss.metTrader; story.warned=!!ss.warned;
   (s.npcs||[]).forEach((d,k)=>{ const n=npcs[k]; if(!n) return; n.state=d.s||'wait'; n.x=d.x; n.y=d.y; n.lx=d.x; n.ly=d.y; n.hp=d.hp; n.met=!!d.met; n.needDone=!!d.nd; n.used=d.u||0; n.flared=!!d.fl; n.settled=!!d.st; n.called=!!d.c;
+    const okRow=r=>r&&ITEMS[r.id]?r:null, g=d.g||{};   // saves from before companions had orders, gear and perks simply lack these
+    n.gear={w:okRow(g.w),ammo:g.ammo||0,head:okRow(g.head),torso:okRow(g.torso),legs:okRow(g.legs)}; n.finds=(d.fi||[]).filter(okRow); n.told=false;
+    n.lvl=d.lv||0; n.xp=d.xp||0; n.pend=d.pd||0; n.perks=(d.pk||[]).filter(k=>CPERKS[k]); n.offer=d.of?d.of.filter(k=>CPERKS[k]):null; n.days=d.dy||0; n.kills=d.kl||0; n.down=d.dn||0; n.gritDay=d.gd||0; n.quiet=!!d.qt; n.maxhp=npcMax(n);
+    n.order=ORDERS[d.o]?d.o:'follow'; n.post=d.po||null; n.job=d.jb&&buildings[d.jb.bi]?{bi:d.jb.bi,i:null,t:0,skip:d.jb.skip||[]}:null; if((n.order==='scavenge'&&!n.job)||((n.order==='hold'||n.order==='guard')&&!n.post)) n.order='follow';
     n.poi.x=n.x/TS; n.poi.y=n.y/TS; if(n.met||n.flared){ n.poi.hidden=false; } if(n.state==='dead') n.poi.n=n.name+' (dead)'; });
   if(story.cleared){ const hp=pois.find(p=>p.t==='holdout'); if(hp){ hp.n='Holdout (cleared)'; hp.hidden=false; } }
   herdDay=s.herdDay||0; fireDay=s.fireDay||0; flareDay=s.flareDay||0; raidDay=s.raidDay||0;

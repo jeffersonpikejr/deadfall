@@ -2,7 +2,7 @@
 
 Deadfall is a single-file, top-down survival-horror roguelite. Each run builds a town from a seed, hides one of five ways out (The Signal, The Long Road, The Line, The Last Bus, The Sweep), and scores the run. It is playable on desktop (keyboard + mouse), touch (mobile, landscape) and gamepad. Live at https://jeffersonpikejr.github.io/deadfall/ (GitHub Pages, served from `main`).
 
-Read [README.md](README.md) for the player-facing feature list and controls, and [ROADMAP.md](ROADMAP.md) for shipped phases and the open Phase 8 candidates. Do not repeat them here or in commits.
+Read [README.md](README.md) for the player-facing feature list and controls, and [ROADMAP.md](ROADMAP.md) for shipped phases and the open Phase 9 candidates. Do not repeat them here or in commits.
 
 ## Layout
 
@@ -20,7 +20,7 @@ Search for these `/* ===== NAME` banners (and `/* ---------- name` sub-banners):
 - `DATA`: `ITEMS`, rarity/affixes/uniques, loot tables, crafting, perks, `ORIGINS`, the dead, story text.
 - `WORLD STATE`, then `WORLD GENERATION` (`genMap`: roads, districts, blocks, buildings, landmarks, connectivity).
 - `ENTITIES & SYSTEMS`: player, inventory, crafting, barricades/safehouse, combat, damage, zombie AI, flow field, director/spawning, time and weather.
-- `STORY` (`buildStory`, progress, fixtures, hints) · `THE LIVING TOWN` (`genTown`, modifiers, marauders, survivors, Peddler, events).
+- `STORY` (`buildStory`, progress, fixtures, hints) · `THE LIVING TOWN` (`genTown`, modifiers, marauders, survivors, companions, Peddler, events).
 - `BAKED ART` (`loadArt`, `blit`, `tex`: sprites by name and frame, from the embedded sheets; each returns false when a sprite is missing, and the caller then draws in code) · `RENDERING` (cached tile chunks, ray-cast line of sight, sprites, camera, `frame`).
 - `UI` (HUD, bag, perk draft, pause) · `MINIMAP` · `INPUT` (keyboard, mouse, touch, gamepad) · `MAIN LOOP` · `SAVE / LOAD` · `FLOW` (boot, menu).
 

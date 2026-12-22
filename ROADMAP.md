@@ -94,13 +94,23 @@ A balance fix from play: late in a run, good armor made you slow enough for the 
 
 ---
 
-## 🔜 Phase 8 — candidate directions (pick one to focus)
+## ✅ Phase 8 — Deeper Companions (2026-12-22)
+Ships candidate **I**. Someone at your side is now a person you direct, equip and bring along, not an escort.
+
+- **Orders** — `T`, 📣 or a click of the right stick; the world waits while you choose. **Follow. Hold** — stay put and quiet; the dead pass them by. **Guard** — keep the ground around a post clear, going out to meet what comes. **Search this building** — they work through it a container at a time and come back with up to six finds (ten for the scavenger); they leave keys and notes for you and mark the spot, and leave locks unless they have a crowbar or the knack. Orders to someone far off have to be shouted, which is heard. Anyone with a gun can be told to hold fire. With Shepherd, each of the two can have their own orders.
+- **Gear** — hand them any weapon, armor or ammunition from your pack. It shows on them, wears out as yours does, and you can take it back. With an empty gun they fall back on what they had. Residents at the safehouse can be armed too.
+- **What they learn** — fights, searches and each morning they live through bring up to five levels; each lets you choose one of three from ten companion perks (Knows Locks, Watches Your Back, Draws Them Off, Not Today…).
+- **Down, not gone** — someone with you who falls has 45 seconds for you to reach them and help them up, better with a bandage or first aid kit. If you don't, what they carried is left where they fell. A guard or searcher losing badly breaks off and comes back to you.
+- **The dead** — they can now turn on a companion who hits them, instead of always walking past to you.
+- Seeds are unchanged and earlier saves still load; companions in them start with no orders, gear or levels.
+
+---
+
+## 🔜 Phase 9 — candidate directions (pick one to focus)
 
 **E2. Safehouse network** — claim **multiple** safehouses and **fast-travel** between them when the coast is clear; sieges that probe your weakest wall; more stations (garden, radio, watch post).
 
 **H. Factions with memory** — a second trader who competes with the Peddler, survivors with their own requests and grudges, reputation that changes prices and who will follow you; marauders you can pay off instead of fight.
-
-**I. Deeper companions** — orders (hold, guard, scavenge this building), giving them gear, and their own perks as they survive with you.
 
 **J. The river** — docks, a boat route in towns that have a river, and flooding in storms.
 
@@ -114,4 +124,4 @@ A balance fix from play: late in a run, good armor made you slow enough for the 
 
 ---
 
-_Steering: tell me which Phase 8 letter (or backlog item) to build next, and I'll spec + implement it as the next phase._
+_Steering: tell me which Phase 9 letter (or backlog item) to build next, and I'll spec + implement it as the next phase._
