@@ -1,0 +1,32 @@
+partdown 2
+part "Mast head" {
+  material "PLA"
+  made by print
+  color "#7a8084"
+  // Origin: middle of the four tiles, floor. A small grated deck, the lamp stand and a ladder down one side
+  body = sculpt([
+    slab(rect(50, 50, corner: 3), 3.4, on: xy, round: 1.2, at: [0, 0, 181]),
+    cut(slab(rect(4, 34, corner: 1), 12, on: xy, at: [-18, 0, 181]), blend: 0.3),
+    cut(slab(rect(4, 34, corner: 1), 12, on: xy, at: [-11, 0, 181]), blend: 0.3),
+    cut(slab(rect(4, 34, corner: 1), 12, on: xy, at: [11, 0, 181]), blend: 0.3),
+    cut(slab(rect(4, 34, corner: 1), 12, on: xy, at: [18, 0, 181]), blend: 0.3),
+    slab(circle(d: 15), 6, on: xy, round: 1.5, at: [0, 0, 185]),
+    limb([[-7, -101.36, 8], [-7, -23.91, 178]], d: 3),
+    limb([[7, -101.36, 8], [7, -23.91, 178]], d: 3),
+    limb([[-7, -97.71, 16], [7, -97.71, 16]], d: 2.8),
+    limb([[-7, -92.24, 28], [7, -92.24, 28]], d: 2.8),
+    limb([[-7, -86.78, 40], [7, -86.78, 40]], d: 2.8),
+    limb([[-7, -81.31, 52], [7, -81.31, 52]], d: 2.8),
+    limb([[-7, -75.84, 64], [7, -75.84, 64]], d: 2.8),
+    limb([[-7, -70.38, 76], [7, -70.38, 76]], d: 2.8),
+    limb([[-7, -64.91, 88], [7, -64.91, 88]], d: 2.8),
+    limb([[-7, -59.44, 100], [7, -59.44, 100]], d: 2.8),
+    limb([[-7, -53.98, 112], [7, -53.98, 112]], d: 2.8),
+    limb([[-7, -48.51, 124], [7, -48.51, 124]], d: 2.8),
+    limb([[-7, -43.04, 136], [7, -43.04, 136]], d: 2.8),
+    limb([[-7, -37.58, 148], [7, -37.58, 148]], d: 2.8),
+    limb([[-7, -32.11, 160], [7, -32.11, 160]], d: 2.8),
+    limb([[-7, -26.64, 172], [7, -26.64, 172]], d: 2.8)
+  ], blend: 0.6, detail: 1.1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

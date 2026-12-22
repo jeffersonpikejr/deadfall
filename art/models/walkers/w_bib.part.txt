@@ -1,0 +1,16 @@
+partdown 2
+part "Race number card" {
+  material "PLA"
+  made by print
+  color "#d9d5c6"
+  // The origin is the middle of the hips; the neck is at z 41
+  shape = sculpt([
+    limb([[0, 0, -2], [0, 0.5, 13], [0, 1, 29], [0, 1.5, 38]], d: [[25, 16, 9], [22, 14, 12], [30, 17.6, 16], [22, 13, 9]]),
+    limb([[8, 1.5, 38], [17.5, 1, 36]], d: [9.5, 10.5], pair: true, blend: 3),
+    ball([19, 0.5, 34.5], d: [11.5, 11.5, 13], pair: true, blend: 2),
+    limb([[0, 3, 36], [0, 2, 44]], d: [11, 10]),
+    ball([8, 8.4, 30.5], d: [10, 5, 14], turn: [0, 0, -10 deg], pair: true, blend: 2.5),
+    raise(ball([0, 0, 20], d: [120, 120, 160]), by: 1.9),
+    keep(group([slab(rect(17, 13, corner: 1), 30, on: xz, at: [0, 15, 18], turn: [0, 4 deg, 0]), slab(rect(16, 12, corner: 1), 30, on: xz, at: [0, -15, 17], turn: [0, -5 deg, 0])], blend: 0.2), blend: 0.3)
+  ], blend: 4, detail: 0.4)
+}

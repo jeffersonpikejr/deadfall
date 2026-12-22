@@ -1,0 +1,11 @@
+partdown 2
+part "Lid of a small tool tin" {
+  material "PLA"
+  made by print
+  color "#4a7a8c"
+  // Origin at the middle of the lid's lower edge; the lid stands up, its inside toward -y
+  sketch plan on xz { outline = rect(80, 50, center: [0, 25], corner: 8) }
+  lid = extrude(plan, 9)
+  hollow = shell(open: lid.front, wall: 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

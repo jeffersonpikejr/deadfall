@@ -1,0 +1,15 @@
+partdown 2
+part "Bars on a pill bottle label" {
+  material "PLA"
+  made by print
+  color "#4a6a9a"
+  // Origin at the middle of the base
+  sketch half on xz {
+    a = polygon([[17, 28], [20.7, 28], [20.7, 34], [17, 34]])
+    b = polygon([[17, 15], [20.7, 15], [20.7, 19], [17, 19]])
+  }
+  rings = revolve(half, axis: y)
+  sketch trim_plan on xz { trim = rect(24, 60, center: [-2, 25]) }
+  bars = cut(trim_plan, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,27 @@
+partdown 2
+part "Tow truck deck" {
+  material "PLA"
+  made by print
+  color "#77777a"
+  // The flat steel deck behind the cab, top at z 58. Same origin as the cab
+  sketch deck_plan on xy(48) { deck = rect(162, 122, center: [-93, 0], corner: 4) }
+  deck = extrude(deck_plan, 9)
+  // Tread plate
+  sketch tread_plan on deck.top {
+    studs = repeat(rect(9, 2.6, turn: 45 deg), at: grid(center: [-93, 0], count: [11, 8], step: [14, 14]))
+    studs2 = repeat(rect(9, 2.6, turn: -45 deg), at: grid(center: [-86, 7], count: [10, 7], step: [14, 14]))
+  }
+  tread = extrude(tread_plan, 1.3)
+  // Side rails and the headboard behind the cab
+  sketch rail_plan on deck.top {
+    near_rail = rect(162, 6, center: [-93, -58], corner: 2)
+    far_rail = rect(162, 6, center: [-93, 58], corner: 2)
+  }
+  rails = extrude(rail_plan, 6)
+  sketch head_plan on deck.top { headboard = rect(6, 112, center: [-15, 0], corner: 2) }
+  headboard = extrude(head_plan, 26)
+  // Frame below
+  sketch frame_plan on xy(26) { beams = rect(180, 40, center: [-86, 0]) }
+  beams = extrude(frame_plan, 23)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

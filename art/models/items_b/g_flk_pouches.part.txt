@@ -1,0 +1,16 @@
+partdown 2
+part "Pouches of the olive body armor" {
+  material "PLA"
+  made by print
+  color "#6c763c"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  pouches = sculpt([
+    slab(rect(17, 22, corner: 3), 14, on: xy, round: 6, at: [-19, -13, 20]),
+    slab(rect(17, 22, corner: 3), 14, on: xy, round: 6, at: [0, -13, 21]),
+    slab(rect(17, 22, corner: 3), 14, on: xy, round: 6, at: [19, -13, 20]),
+    slab(rect(18.4, 9, corner: 2.5), 17, on: xy, round: 4, at: [-19, -6, 20]),
+    slab(rect(18.4, 9, corner: 2.5), 17, on: xy, round: 4, at: [0, -6, 21]),
+    slab(rect(18.4, 9, corner: 2.5), 17, on: xy, round: 4, at: [19, -6, 20])
+  ], blend: 0.4, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

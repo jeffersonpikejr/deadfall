@@ -1,0 +1,13 @@
+partdown 2
+part "Push handle" {
+  material "PLA"
+  made by print
+  color "#a8a8a4"
+  // Origin: floor, middle of the chest. A bent tube on its right side
+  body = sculpt([
+    limb([[41, -15, 74], [49, -15, 76]], d: 4.6),
+    limb([[41, 19, 74], [49, 19, 76]], d: 4.6),
+    limb([[50, -15, 76], [50, 19, 76]], d: 4.8)
+  ], blend: 1.5, detail: 0.55)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

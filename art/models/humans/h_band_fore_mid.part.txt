@@ -1,0 +1,10 @@
+partdown 2
+part "Reflective band, silver cuff middle" {
+  material "PLA"
+  made by print
+  color "#c4c8c8"
+  // The origin is the elbow; the wrist is at z -16, the palm at z -20. The left arm: its outside is +x
+  solid = sculpt([
+    limb([[0.2, 0, -10.1], [0, 0, -11.7]], d: [[12.2, 12.2, 1], [11.8, 11.8, 1]])
+  ], blend: 0.4, detail: 0.35)
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "Sandbag" {
+  material "PLA"
+  made by print
+  color "#a8946c"
+  // A filled burlap bag along X; the origin is the middle of its underside
+  bag = sculpt([
+    slab(rect(42, 28, corner: 9), 17, on: xy, round: 15, at: [0, 0, 8.4], turn: [0 deg, -3 deg, 0 deg]),
+    limb([[-18, -1, 9], [-21.5, 2, 9]], d: [[9, 18, 8], [3, 15, 5]]),
+    limb([[-17, -9, 10], [-18.5, 0, 13], [-17, 9, 10]], d: 2.2, blend: 0.8),
+    raise(limb([[-12, -6, 16], [2, 2, 17], [14, 8, 15]], d: 4), by: -1.6, blend: 4),
+    raise(limb([[16, -10, 12], [19, 0, 13], [16, 10, 12]], d: 3), by: 1.2, blend: 2.4),
+    raise(limb([[-8, 13, 9], [4, 14, 10], [16, 11, 9]], d: 2.4), by: 0.9, blend: 1.4),
+    raise(ball([0, 0, 8], d: [70, 60, 40]), by: 0.8, rough: 7)
+  ], blend: 2, detail: 0.55)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

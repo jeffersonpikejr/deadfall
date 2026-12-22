@@ -1,0 +1,17 @@
+partdown 2
+part "Gate leaf frame" {
+  material "PLA"
+  made by print
+  color "#7a8084"
+  // Origin: floor under the hinge edge. It reaches to x 55.5: two box rails, uprights and a foot wheel
+  body = sculpt([
+    slab(rect(55.5, 8, corner: 0.8), 11, on: xz, round: 2, at: [27.75, 0, 74]),
+    slab(rect(55.5, 7, corner: 0.8), 9, on: xz, round: 2, at: [27.75, 0, 13]),
+    slab(rect(6, 64, corner: 0.8), 9, on: xz, round: 1.6, at: [3.4, 0, 43]),
+    slab(rect(6, 64, corner: 0.8), 9, on: xz, round: 1.6, at: [52.2, 0, 43]),
+    slab(circle(d: 11), 5, on: yz, round: 1.5, at: [47, 0, 5.5]),
+    limb([[0, -1, 20], [0, 1, 20]], d: 7),
+    limb([[0, -1, 66], [0, 1, 66]], d: 7)
+  ], blend: 0.8, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

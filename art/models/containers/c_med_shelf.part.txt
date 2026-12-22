@@ -1,0 +1,12 @@
+partdown 2
+part "Medical cabinet shelves" {
+  material "PLA"
+  made by print
+  color "#a8b0ae"
+  // Origin: floor, middle of the cabinet. Two glass-edged shelves
+  body = sculpt([
+    slab(rect(64, 30), 2.6, on: xy, round: 0.6, at: [0, 1, 47]),
+    slab(rect(64, 30), 2.6, on: xy, round: 0.6, at: [0, 1, 80])
+  ], blend: 0.8, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

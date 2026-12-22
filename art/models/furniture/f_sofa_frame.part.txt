@@ -1,0 +1,20 @@
+partdown 2
+part "Sofa frame" {
+  material "PLA"
+  made by print
+  color "#8a6a5a"
+  // The origin is the middle of the floor under the sofa; the front faces -Y
+  body = sculpt([
+    slab(rect(98, 68, corner: 8), 24, on: xy, round: 5, at: [0, 0, 19]),
+    slab(rect(92, 18, corner: 8), 54, on: xy, round: 9, at: [0, 26, 40], turn: [-3 deg, 0, 0]),
+    limb([[-42, 28, 65], [0, 29.5, 71], [42, 28, 65]], d: [15, 17, 15]),
+    slab(rect(13, 64, corner: 5), 34, on: xy, round: 4, at: [45, -1, 27], pair: true),
+    limb([[46, -26, 45], [46.5, 0, 46], [45, 24, 48]], d: [18, 17, 17], pair: true),
+    slab(circle(d: 18), 5, on: xz, round: 3, at: [46, -33.5, 45], pair: true, blend: 1),
+    cut(limb([[-60, -36.5, 16], [0, -36, 16], [60, -36.5, 16]], d: 3), blend: 1),
+    cut(limb([[-22, 20, 78], [-23, 29, 81], [-22, 40, 74]], d: 3), blend: 2),
+    cut(limb([[22, 20, 78], [21, 29, 81], [22, 40, 74]], d: 3), blend: 2),
+    raise(ball([0, 0, 40], d: [200, 200, 200]), by: 0.6, rough: 11)
+  ], blend: 2.4, detail: 0.85)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Food can label band" {
+  material "PLA"
+  made by print
+  color "#e8dcc0"
+  // Origin at the middle of the base
+  sketch half on xz { half = polygon([[23, 20], [26, 20], [26, 39], [23, 39]]) }
+  band = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Gold pins on a circuit board" {
+  material "PLA"
+  made by print
+  color "#d8b04a"
+  // Origin at the board's middle, on the floor
+  sketch plan on xy(4) {
+    high = repeat(rect(3, 30), at: row(from: [-31, -5], to: [-9, -5], count: 4))
+    edge = repeat(rect(4, 9), at: row(from: [14, -28], to: [32, -28], count: 4))
+  }
+  pins = extrude(plan, 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Leather straps of an army rucksack" {
+  material "PLA"
+  made by print
+  color "#8a5a34"
+  // Origin at the middle of the rucksack's base
+  straps = sculpt([
+    limb([[15, 4, 73.5], [15, -18, 71], [15, -28, 58], [15, -29, 38], [15, -31, 24]], d: [[8, 5, 5]], pair: true)
+  ], blend: 0.5, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

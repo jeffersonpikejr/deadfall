@@ -1,0 +1,12 @@
+partdown 2
+part "Folded map" {
+  material "PLA"
+  made by print
+  color "#e6d8b0"
+  // Origin at the map's middle
+  sketch side_view on xz { sheet = polygon([[-50, 0], [-25, 11], [0, 0], [25, 11], [50, 0], [50, 3], [25, 14], [0, 3], [-25, 14], [-50, 3]]) }
+  sheet = extrude(side_view, 70, both: true)
+  sketch corner_plan on xy { nick = polygon([[52, 27], [44, 36], [52, 37]]) }
+  nick = cut(corner_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "Dried meat strips" {
+  material "PLA"
+  made by print
+  color "#8e4a34"
+  // Origin at the middle of the pouch's foot
+  strips = sculpt([
+    limb([[-14, 0, 20], [-17, -1, 52], [-23, -3, 78]], d: [[13, 5, 12]], blend: 0.5),
+    limb([[-1, 1, 20], [0, -1, 55], [-3, 3, 74], [2, 0, 92]], d: [[14, 5, 12]], blend: 0.5),
+    limb([[13, -1, 20], [16, 0, 50], [22, -4, 82]], d: [[13, 5, 12]], blend: 0.5),
+    raise(limb([[-15, -4, 45], [-22, -6, 80]], d: 3), by: -1.6, blend: 2),
+    raise(limb([[0, -4, 50], [-3, -1, 74], [2, -4, 92]], d: 3), by: -1.6, blend: 2),
+    raise(limb([[16, -4, 48], [22, -8, 82]], d: 3), by: -1.6, blend: 2),
+    raise(ball([0, 0, 50], d: [200, 200, 200]), by: 1.1, rough: 6)
+  ], blend: 0.5, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

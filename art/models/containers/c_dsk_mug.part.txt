@@ -1,0 +1,13 @@
+partdown 2
+part "Mug" {
+  material "PLA"
+  made by print
+  color "#a05a48"
+  // Origin: middle of its bottom
+  body = sculpt([
+    slab(circle(d: 11), 12, on: xy, round: 1, at: [0, 0, 6]),
+    cut(slab(circle(d: 8.6), 10, on: xy, round: 0.5, at: [0, 0, 9]), blend: 0.3),
+    limb([[5, 0, 9], [9, 0, 8], [9, 0, 4], [5, 0, 3]], d: 2.2)
+  ], blend: 0.8, detail: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Stencil bars" {
+  material "PLA"
+  made by print
+  color "#b0a878"
+  // Origin: middle, lying flat on XY. Three plain painted bars
+  body = sculpt([
+    slab(rect(44, 5.5), 1.6, on: xy, round: 0.4, at: [0, 9, 0.4]),
+    slab(rect(29, 5.5), 1.6, on: xy, round: 0.4, at: [-7.5, 0, 0.4]),
+    slab(rect(9, 5.5), 1.6, on: xy, round: 0.4, at: [17.5, 0, 0.4]),
+    slab(rect(44, 5.5), 1.6, on: xy, round: 0.4, at: [0, -9, 0.4])
+  ], blend: 0.8, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

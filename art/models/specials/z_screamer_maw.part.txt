@@ -1,0 +1,10 @@
+partdown 2
+part "Inside of the mouth" {
+  material "PLA"
+  made by print
+  color "#8c4442"
+  // Dark throat and tongue, fills the jaw arch; origin at the hinge
+  maw = sculpt([
+    slab(polygon([[-6.4, 1], [-6, -6], [-3.6, -11.6], [0, -13.4], [3.6, -11.6], [6, -6], [6.4, 1]], corner: 1.6), 2.4, on: xy, round: 1.4, at: [0, 0, -5], turn: [14 deg, 0, 0])
+  ], blend: 0.6, detail: 0.35)
+}

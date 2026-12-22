@@ -1,0 +1,13 @@
+partdown 2
+part "Open book" {
+  material "PLA"
+  made by print
+  color "#c2b899"
+  // Two curled stacks of pages, 38 by 27 mm; the origin is the middle underneath
+  pages = sculpt([
+    slab(polygon([[0.4, 0.6], [19, 0.6], [19, 2.6], [11, 4.8], [4, 5], [0.4, 2.4]], corner: 0.6), 26, on: xz, round: 0.4),
+    slab(polygon([[-0.4, 0.6], [-19, 0.6], [-19, 2.4], [-11, 4.4], [-4, 4.8], [-0.4, 2.4]], corner: 0.6), 26, on: xz, round: 0.4),
+    slab(rect(41, 29, corner: 1), 1.2, on: xy, round: 0.4, at: [0, 0, 0.6])
+  ], blend: 0.3, detail: 0.3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

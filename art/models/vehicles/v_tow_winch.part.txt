@@ -1,0 +1,23 @@
+partdown 2
+part "Winch and cable" {
+  material "PLA"
+  made by print
+  color "#8a8a88"
+  // The winch behind the cab, its cable over the boom pulley, down to the hook. Same origin as the cab
+  sketch drum_plan on xz(-24) { drum = circle(d: 22, center: [-34, 76]) }
+  drum = extrude(drum_plan, 48)
+  sketch flange_plan on xz(-26) { flange_a = circle(d: 32, center: [-34, 76]) }
+  flange_a = extrude(flange_plan, 5)
+  sketch flange_plan2 on xz(21) { flange_b = circle(d: 32, center: [-34, 76]) }
+  flange_b = extrude(flange_plan2, 5)
+  sketch turns_plan on xz(-20) { turns = circle(d: 25, center: [-34, 76]) - circle(d: 20, center: [-34, 76]) }
+  turns = extrude(turns_plan, 3)
+  more_turns = repeat(turns, count: 6, by: [0, -7, 0])
+  sketch base_plan on xy(56) { base = rect(30, 54, center: [-34, 0], corner: 3) }
+  base = extrude(base_plan, 10)
+  sketch sheave_plan on xz(-3.5) { sheave = circle(d: 20, center: [-158, 118]) }
+  sheave = extrude(sheave_plan, 7)
+  cable = tube(along: [[-34, 0, 88], [-157, 0, 128]], d: 3.6)
+  cable2 = tube(along: [[-157, 0, 128], [-168, -2, 120], [-160, -26, 72]], d: 3.6, bend: 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

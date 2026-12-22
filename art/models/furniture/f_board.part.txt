@@ -1,0 +1,21 @@
+partdown 2
+part "Cutting board" {
+  material "PLA"
+  made by print
+  color "#b08a58"
+  // Lies flat, 48 by 32 mm, with a hand hole at -X
+  sketch board_plan on xy {
+    plank = rect(48, 32, corner: 4)
+    grip = slot(from: [-19, -5], to: [-19, 5], width: 4)
+    board_shape = plank - grip
+  }
+  board = extrude(board_plan, 4)
+  board_edge = fillet(edges(board.top, board.sides), 1)
+  sketch cut_plan on xy(4) {
+    m1 = slot(from: [-6, -10], to: [8, 6], width: 0.9)
+    m2 = slot(from: [2, -11], to: [14, 3], width: 0.9)
+    m3 = slot(from: [-10, -2], to: [0, 9], width: 0.9)
+  }
+  marks = cut(cut_plan, depth: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

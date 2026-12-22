@@ -1,0 +1,12 @@
+partdown 2
+part "Flower middle" {
+  material "PLA"
+  made by print
+  color "#b08a3a"
+  // The button in the middle of a flower; same origin as the petals
+  eye = sculpt([
+    ball([0, 0, 2.2], d: [5, 5, 3.4]),
+    raise(ball([0, 0, 2.2], d: [9, 9, 9]), by: 0.4, rough: 1)
+  ], blend: 0.3, detail: 0.22)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

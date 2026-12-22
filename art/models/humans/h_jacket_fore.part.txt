@@ -1,0 +1,14 @@
+partdown 2
+part "Jacket sleeve, forearm" {
+  material "PLA"
+  made by print
+  color "#7d92a8"
+  // The origin is the elbow; the wrist is at z -16, the palm at z -20. The left arm: its outside is +x
+  solid = sculpt([
+    limb([[0, 0, 0.4], [0.6, 0.1, -6], [0, 0, -14]], d: [10.8, 11, 8.8]),
+    limb([[0, 0, -12.6], [0, 0, -15.6]], d: [[9.8, 9.8, 1.8], [9.8, 9.8, 1.8]], blend: 0.4),
+    raise(limb([[-5, -3, -1], [0, -5.8, -3.4], [5, -3, -2]], d: 1.7), by: -0.9, blend: 1.2),
+    raise(limb([[-5, -2, -6], [0, -5.4, -8.2], [5, -3, -7]], d: 1.6), by: -0.8, blend: 1.2),
+    raise(ball([0, 0, -8], d: [26, 26, 40]), by: 0.4, rough: 3.4)
+  ], blend: 2, detail: 0.38)
+}

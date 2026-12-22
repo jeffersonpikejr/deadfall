@@ -1,0 +1,12 @@
+partdown 2
+part "Bright heart of a road flare" {
+  material "PLA"
+  made by print
+  color "#fff2c0"
+  // Origin at the flare's middle, burning end toward +x
+  heart = sculpt([
+    ball([35, 0, 8], d: [20, 19, 14]),
+    limb([[38, 0, 9], [48, 1, 8], [57, 4, 7]], d: [13, 8, 2])
+  ], blend: 2, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

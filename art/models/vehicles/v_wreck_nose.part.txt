@@ -1,0 +1,30 @@
+partdown 2
+part "Crumpled car front" {
+  material "PLA"
+  made by print
+  color "#a89f8c"
+  // A head-on wreck, 110 long, nose toward +X, torn off behind the windscreen. The hood v_wreck_hood lies on top
+  body = sculpt([
+    slab(polygon([[-54, 10], [-55, 42], [-20, 45], [14, 44], [34, 39], [46, 32], [48, 10]], corner: 4), 84, on: xz, round: 10),
+    // Flared wheel arches
+    raise(slab(circle(d: 49), 12, on: xz, at: [14, -42, 17]), by: 1.2, blend: 2.5),
+    raise(slab(circle(d: 49), 12, on: xz, at: [14, 42, 17]), by: 1.2, blend: 2.5),
+    cut(slab(circle(d: 40), 26, on: xz, at: [14, -45, 16]), blend: 0.8),
+    cut(slab(circle(d: 40), 26, on: xz, at: [14, 45, 16]), blend: 0.8),
+    // Engine bay under the folded hood
+    cut(slab(rect(40, 60, corner: 5), 30, on: xy, at: [16, 0, 44]), blend: 0.6),
+    // Nose wrapped round something: a deep V in the middle
+    cut(limb([[60, 4, 0], [58, 4, 60]], d: 34), blend: 6),
+    // Roof edge and bent pillars
+    slab(rect(20, 62, corner: 6), 6, on: xy, round: 5, at: [-46, 0, 64], turn: [0, 6 deg, 0]),
+    limb([[-38, 29, 62], [-16, 37, 45]], d: 5),
+    limb([[-38, -29, 62], [-24, -38, 52], [-16, -37, 45]], d: 5),
+    raise(limb([[40, -38, 34], [26, -42, 38]], d: [16, 14]), by: -5, blend: 7),
+    raise(limb([[-30, -42, 30], [-6, -42, 32]], d: [14, 12]), by: -3, blend: 8),
+    raise(limb([[36, 34, 38], [44, 28, 34]], d: [14, 10]), by: -3, blend: 8),
+    raise(limb([[-18, -42, 12], [-18, -42, 44]], d: 2.4), by: -2.2, blend: 1.3),
+    raise(limb([[-18, 42, 12], [-18, 42, 44]], d: 2.4), by: -2.2, blend: 1.3),
+    raise(ball([0, 0, 40], d: [400, 400, 400]), by: 0.7, rough: 11)
+  ], blend: 2, detail: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

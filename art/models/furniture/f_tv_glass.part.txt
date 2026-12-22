@@ -1,0 +1,11 @@
+partdown 2
+part "Television screen" {
+  material "PLA"
+  made by print
+  color "#5a6466"
+  // The bulging tube face, in the front's place
+  glass = sculpt([
+    slab(rect(58, 47, corner: 10), 9, on: xz, round: 14, at: [-9, 5, 29])
+  ], blend: 0.5, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Plain foam" {
+  material "PLA"
+  made by print
+  color "#75777a"
+  // Origin: middle of its underside. A flat foam sheet with a soft egg-crate surface and nothing cut out of it
+  body = sculpt([
+    slab(rect(109, 33, corner: 5), 6, on: xy, round: 3, at: [0, 0, 3]),
+    raise(ball(placed(spread(rect(100, 26), step: 7), on: xy(6)), d: [5, 5, 5]), by: 1.4, blend: 2.4)
+  ], blend: 0.8, detail: 0.85)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

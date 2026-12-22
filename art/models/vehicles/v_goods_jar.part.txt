@@ -1,0 +1,12 @@
+partdown 2
+part "Jar" {
+  material "PLA"
+  made by print
+  color "#8a5a3a"
+  // A preserving jar. The origin is the middle of its foot
+  body = sculpt([
+    limb([[0, 0, 3.6], [0, 0, 8]], d: 8.6),
+    slab(circle(d: 7), 3.4, on: xy, round: 1, at: [0, 0, 13.4])
+  ], blend: 1, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

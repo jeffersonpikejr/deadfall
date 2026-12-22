@@ -1,0 +1,14 @@
+partdown 2
+part "Tins" {
+  material "PLA"
+  made by print
+  color "#a8a49a"
+  // Tins of food on the counter. The origin is the middle of the group, at the counter
+  sketch tins_plan on xy { tins = repeat(circle(d: 8), at: [[-5, 3], [4, 4], [0, -4]]) }
+  tins = extrude(tins_plan, 10)
+  sketch stack_plan on xy(9) { top_tin = circle(d: 8, center: [-0.5, 1]) }
+  stack = extrude(stack_plan, 10)
+  sketch lids_plan on xy(19) { lids = circle(d: 5.6, center: [-0.5, 1]) }
+  lids = cut(lids_plan, depth: 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

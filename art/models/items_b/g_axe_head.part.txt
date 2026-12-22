@@ -1,0 +1,12 @@
+partdown 2
+part "Fire axe head" {
+  material "PLA"
+  made by print
+  color "#c23428"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  head = sculpt([
+    slab(rect(21, 26, corner: 2.4), 17, on: xy, round: 4, at: [84, -6, 0]),
+    slab(polygon([[75, 2], [93, 2], [97, 14], [105, 28], [62, 28], [72, 14]], corner: 2), 10, on: xy, round: 5)
+  ], blend: 5, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

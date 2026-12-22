@@ -1,0 +1,10 @@
+partdown 2
+part "Pale eyes" {
+  material "PLA"
+  made by print
+  color "#d8d49a"
+  // Set in the sockets; origin at the base of the neck
+  eyes = sculpt([
+    ball([4, -10, 11.6], d: [3.8, 2.8, 2.6], pair: true)
+  ], blend: 0.2, detail: 0.3)
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Floor tile" {
+  material "PLA"
+  made by print
+  color "#a8b0ae"
+  // Origin at the middle of its underside
+  sketch plan on xy { outline = rect(61, 61, corner: 1.5) }
+  body = extrude(plan, 6)
+  rim = chamfer(edges(body.top, body.sides), 1.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

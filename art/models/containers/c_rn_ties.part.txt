@@ -1,0 +1,14 @@
+partdown 2
+part "Rope ties" {
+  material "PLA"
+  made by print
+  color "#b0a078"
+  // Origin: floor, middle of the barrel. Rope wound round each corner
+  body = sculpt([
+    slab(circle(d: 9), 7, on: xy, round: 1.8, at: [-51, 8, 107]),
+    slab(circle(d: 9), 7, on: xy, round: 1.8, at: [-51, 64, 116]),
+    slab(circle(d: 9), 7, on: xy, round: 1.8, at: [51, 8, 107]),
+    slab(circle(d: 9), 7, on: xy, round: 1.8, at: [51, 64, 116])
+  ], blend: 0.8, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Window glass" {
+  material "PLA"
+  made by print
+  color "#8ab4c4"
+  // Fits the window frame
+  sketch plan on xz { panes = rect(98, 54, center: [0, 69]) }
+  glass = extrude(plan, 1.5, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

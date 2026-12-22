@@ -1,0 +1,16 @@
+partdown 2
+part "Hospital bed frame" {
+  material "PLA"
+  made by print
+  color "#9aa0a4"
+  // The origin is the floor under the middle; the head is at +Y; 88 by 112 mm
+  head_hoop = tube(along: [[-36, 51, 14], [-36, 51, 66], [36, 51, 66], [36, 51, 14]], d: 5, bend: 9)
+  foot_hoop = tube(along: [[-36, -51, 14], [-36, -51, 50], [36, -51, 50], [36, -51, 14]], d: 5, bend: 9)
+  sketch deck_plan on xy(27) { deck = rect(76, 106, corner: 2) - rect(66, 96) }
+  deck = extrude(deck_plan, 7)
+  sketch bar_plan on xy(28) { bars = repeat(rect(74, 4), at: row(from: [0, -40], to: [0, 40], count: 6)) }
+  bars = extrude(bar_plan, 4)
+  sketch axle_plan on xy(10) { axles = repeat(rect(74, 5), at: [[0, -51], [0, 51]]) }
+  axles = extrude(axle_plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Gold altar trim" {
+  material "PLA"
+  made by print
+  color "#b8954a"
+  // Gold braid round the cloth's top and along its hem; in the altar's place
+  sketch braid_plan on xy(84.2) { braid = rect(103, 51, corner: 1) - rect(98.6, 46.6, corner: 1) }
+  braid = extrude(braid_plan, 1.3)
+  sketch hem_plan on xz(30) { hem = rect(110, 3.6, center: [0, 60]) }
+  hem = extrude(hem_plan, 5.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

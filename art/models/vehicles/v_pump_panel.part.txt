@@ -1,0 +1,10 @@
+partdown 2
+part "Pump lower panel" {
+  material "PLA"
+  made by print
+  color "#d8d0b4"
+  // The enamel panel on the lower door of v_pump_body, with the same origin
+  sketch panel_plan on xz(9) { panel = rect(29, 25, center: [0, 39], corner: 2) }
+  panel = extrude(panel_plan, 1.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

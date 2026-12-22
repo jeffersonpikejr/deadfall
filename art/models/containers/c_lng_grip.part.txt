@@ -1,0 +1,11 @@
+partdown 2
+part "Case handle" {
+  material "PLA"
+  made by print
+  color "#5a5a5a"
+  // Origin: middle, on the front face
+  body = sculpt([
+    limb([[-12, 1, 0], [-11, -6, 0], [11, -6, 0], [12, 1, 0]], d: [4, 5, 5, 4])
+  ], blend: 0.8, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

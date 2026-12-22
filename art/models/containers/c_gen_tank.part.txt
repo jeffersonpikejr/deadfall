@@ -1,0 +1,14 @@
+partdown 2
+part "Fuel tank" {
+  material "PLA"
+  made by print
+  color "#a89040"
+  // Origin: floor, middle of the generator. A rounded steel tank with a pressed panel
+  body = sculpt([
+    slab(rect(66, 42, corner: 8), 18, on: xy, round: 9, at: [-2, 1, 60]),
+    raise(slab(rect(44, 22, corner: 4), 4, on: xy, at: [-2, 1, 69]), by: -1.2, blend: 2),
+    raise(slab(rect(70, 46, corner: 8), 1.4, on: xy, at: [-2, 1, 57]), by: 0.9, blend: 0.8),
+    raise(ball([20, -14, 68], d: [18, 14, 8]), by: -1, blend: 5)
+  ], blend: 0.8, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

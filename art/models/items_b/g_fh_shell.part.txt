@@ -1,0 +1,16 @@
+partdown 2
+part "Firefighter helmet" {
+  material "PLA"
+  made by print
+  color "#cc3226"
+  // Origin at the middle of the base, front toward -y
+  shell = sculpt([
+    group([ball([0, 2, 12], d: [64, 76, 84]), cut(slab(rect(160, 160), 60, on: xy, at: [0, 0, -18]), blend: 0.6)]),
+    slab(spline([[0, -44], [29, -34], [38, -4], [34, 30], [22, 58], [0, 68], [-22, 58], [-34, 30], [-38, -4], [-29, -34]]), 5.4, on: xy, round: 3, turn: [-7 deg, 0, 0], at: [0, 0, 13], blend: 2.5),
+    raise(slab(rect(6.4, 160), 160, on: xy, at: [0, 2, 105]), by: 4, blend: 1.6),
+    raise(slab(rect(4.6, 160), 160, on: xy, turn: [0, 0, 60 deg], at: [0, 2, 107]), by: 3.2, blend: 1.6),
+    raise(slab(rect(4.6, 160), 160, on: xy, turn: [0, 0, -60 deg], at: [0, 2, 107]), by: 3.2, blend: 1.6),
+    ball([0, 2, 55], d: [13, 13, 9], blend: 1)
+  ], blend: 2, detail: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

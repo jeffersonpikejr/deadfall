@@ -1,0 +1,15 @@
+partdown 2
+part "Bedroll" {
+  material "PLA"
+  made by print
+  color "#b49a6c"
+  // Origin at the bedroll's middle, axis along x
+  roll = sculpt([
+    slab(circle(d: 26), 78, on: yz, round: 5),
+    cut(slab(circle(d: 19) - circle(d: 14), 8, on: yz, at: [39, 0, 0]), blend: 0.5),
+    cut(slab(circle(d: 8), 8, on: yz, at: [39, 0, 0]), blend: 0.5),
+    raise(limb([[-36, -8, 10], [0, -7, 11], [36, -8, 10]], d: 3), by: -2, blend: 2),
+    raise(ball([0, 0, 0], d: [200, 200, 200]), by: 0.8, rough: 9)
+  ], blend: 1, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

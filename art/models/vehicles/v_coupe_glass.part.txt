@@ -1,0 +1,11 @@
+partdown 2
+part "Coupe windows" {
+  material "PLA"
+  made by print
+  color "#5a6a74"
+  // Same origin as the coupe body. The windscreen slopes 36 degrees, the rear window 24
+  sketch s0 on xy(41) { outline = rect(118, 68, center: [-28, 0], corner: 9) }
+  sketch s1 on xy(63) { outline = rect(36, 56, center: [-18, 0], corner: 8) }
+  glass = loft([s0, s1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

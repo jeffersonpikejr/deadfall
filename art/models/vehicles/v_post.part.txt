@@ -1,0 +1,13 @@
+partdown 2
+part "Guard post" {
+  material "PLA"
+  made by print
+  color "#b89a40"
+  // A steel guard post. The origin is the middle of its foot
+  sketch post_plan on xy { post = circle(d: 11) }
+  post = extrude(post_plan, 34)
+  cap = fillet(edges(post.top, post.sides), 4)
+  sketch band_plan on xy(18) { band = circle(d: 12) }
+  band = extrude(band_plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

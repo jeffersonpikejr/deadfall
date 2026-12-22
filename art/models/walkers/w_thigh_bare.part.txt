@@ -1,0 +1,12 @@
+partdown 2
+part "Bare thigh" {
+  material "PLA"
+  made by print
+  color "#8f8f86"
+  // The origin is the hip; the knee is at z -23
+  shape = sculpt([
+    limb([[0, 0, 0], [0.4, 0, -9], [0, -0.2, -22.4]], d: [12, 10.8, 8.2]),
+    raise(limb([[3, -4, -6], [2.4, -4.4, -17]], d: 2.4), by: 0.6, blend: 1.6),
+    raise(ball([0, 0, -12], d: [26, 26, 40]), by: 0.3, rough: 3)
+  ], blend: 3, detail: 0.38)
+}

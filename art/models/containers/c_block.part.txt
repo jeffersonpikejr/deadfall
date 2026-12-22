@@ -1,0 +1,10 @@
+partdown 2
+part "Plain block" {
+  material "PLA"
+  made by print
+  color "#6a6a6a"
+  // A 10 mm cube round the origin. Scaled for shelves and dark backs that sit deep inside things
+  sketch plan on xy { outline = rect(10, 10) }
+  block = extrude(plan, 10, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

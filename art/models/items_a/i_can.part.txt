@@ -1,0 +1,12 @@
+partdown 2
+part "Food can" {
+  material "PLA"
+  made by print
+  color "#b9bdc0"
+  // Origin at the middle of the base
+  sketch half on xz { half = polygon([[0, 0], [25, 0], [27, 1.5], [27, 4.5], [24.5, 6.5], [24.5, 53], [27, 55], [27, 59], [25.5, 60.5], [23, 60.5], [23, 57], [0, 57]]) }
+  body = revolve(half, axis: y)
+  sketch step_plan on xy(57.5) { ring = circle(d: 38) - circle(d: 33) }
+  step = cut(step_plan, depth: 1.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,18 @@
+partdown 2
+part "Broken window glass, fallen" {
+  material "PLA"
+  made by print
+  color "#9cc4d0"
+  // Loose pieces lying on the floor
+  sketch plan on xy {
+    a = polygon([[-40, 10], [-26, 16], [-34, 26]])
+    b = polygon([[-18, -20], [-4, -16], [-12, -6]])
+    c = polygon([[6, 12], [22, 8], [14, 24]])
+    d = polygon([[24, -22], [38, -16], [28, -8]])
+    e = polygon([[-2, 0], [6, -2], [2, 7]])
+    f = polygon([[-44, -12], [-36, -14], [-38, -4]])
+    g = polygon([[36, 14], [44, 12], [42, 22]])
+  }
+  pieces = extrude(plan, 1.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

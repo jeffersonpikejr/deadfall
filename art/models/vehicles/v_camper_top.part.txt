@@ -1,0 +1,16 @@
+partdown 2
+part "Camper pop-top" {
+  material "PLA"
+  made by print
+  color "#b8ae90"
+  // The cream lifting roof. Same origin as the camper body
+  body = sculpt([
+    slab(rect(76, 34, corner: 9), 8, on: xy, round: 6, at: [-10, 21, 90]),
+    raise(limb([[-42, 13, 94], [22, 13, 94]], d: 2.6), by: -1.3, blend: 1.8),
+    raise(limb([[-42, 21, 94], [22, 21, 94]], d: 2.6), by: -1.3, blend: 1.8),
+    raise(limb([[-42, 29, 94], [22, 29, 94]], d: 2.6), by: -1.3, blend: 1.8),
+    slab(rect(13, 14, corner: 3), 6, on: xy, round: 3, at: [20, 21, 94]),
+    raise(ball([0, 0, 40], d: [400, 400, 400]), by: 0.3, rough: 12)
+  ], blend: 1.4, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

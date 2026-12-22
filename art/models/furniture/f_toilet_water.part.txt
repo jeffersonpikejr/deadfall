@@ -1,0 +1,10 @@
+partdown 2
+part "Toilet water" {
+  material "PLA"
+  made by print
+  color "#6f7a68"
+  // The water in the bowl, in the toilet's place
+  sketch water_plan on xy(23) { pool = ellipse(30, 40, center: [0, -13]) }
+  water = extrude(water_plan, 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

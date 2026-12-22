@@ -1,0 +1,12 @@
+partdown 2
+part "Amber warning lamps" {
+  material "PLA"
+  made by print
+  color "#d8923a"
+  // Two amber domes for the light bar, with the same origin
+  body = sculpt([
+    slab(rect(14, 22, corner: 6), 12, on: xy, round: 7, at: [0, 20, 10]),
+    slab(rect(14, 22, corner: 6), 12, on: xy, round: 7, at: [0, -20, 10])
+  ], blend: 1, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

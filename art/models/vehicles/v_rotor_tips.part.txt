@@ -1,0 +1,12 @@
+partdown 2
+part "Rotor blade tips" {
+  material "PLA"
+  made by print
+  color "#d8b850"
+  // The painted tips of the four blades. Same origin as the blades
+  sketch tip_plan on xy(-0.6) { tips = spin(polygon([[206, -11.4], [224, -11.4], [232.4, -6.2], [232.4, 7.2], [226, 9.4], [206, 9.4]], corner: 1.4), count: 4) }
+  tips = extrude(tip_plan, 6)
+  sketch band_plan on xy(-0.6) { bands = spin(rect(8, 20.8, center: [184, -1]), count: 4) }
+  bands = extrude(band_plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

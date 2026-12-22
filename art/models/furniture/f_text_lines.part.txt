@@ -1,0 +1,13 @@
+partdown 2
+part "Printed lines" {
+  material "PLA"
+  made by print
+  color "#6e685a"
+  // Lines of print on the open book, in its place
+  sketch line_plan on xy(3.2) {
+    left_lines = repeat(rect(11.5, 1.3), at: row(from: [-10, -8.6], to: [-10, 8.6], count: 6))
+    right_lines = repeat(rect(11.5, 1.3), at: row(from: [10, -8.6], to: [10, 8.6], count: 6))
+  }
+  lines = extrude(line_plan, 1.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

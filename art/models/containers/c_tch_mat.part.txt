@@ -1,0 +1,16 @@
+partdown 2
+part "Lid mat and grip" {
+  material "PLA"
+  made by print
+  color "#6a6a6a"
+  // Origin: the lid hinge. A ribbed rubber mat in the lid
+  body = sculpt([
+    slab(rect(64, 28, corner: 4), 2.4, on: xy, round: 1, at: [0, -24.5, 9.4]),
+    raise(slab(rect(58, 1.6), 3, on: xy, at: [0, -34, 10.6]), by: 0.9, blend: 0.9),
+    raise(slab(rect(58, 1.6), 3, on: xy, at: [0, -29.3, 10.6]), by: 0.9, blend: 0.9),
+    raise(slab(rect(58, 1.6), 3, on: xy, at: [0, -24.5, 10.6]), by: 0.9, blend: 0.9),
+    raise(slab(rect(58, 1.6), 3, on: xy, at: [0, -19.7, 10.6]), by: 0.9, blend: 0.9),
+    raise(slab(rect(58, 1.6), 3, on: xy, at: [0, -15, 10.6]), by: 0.9, blend: 0.9)
+  ], blend: 0.8, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Alpha upper arm" {
+  material "PLA"
+  made by print
+  color "#85493b"
+  // Origin at the shoulder; the elbow is at z -27
+  arm = sculpt([
+    limb([[0, 0, 2], [2, 0, -10], [0, 0, -27]], d: [[31, 33, 29], [27, 27, 24], [21, 21, 18]]),
+    ball([1, -7, -15], d: [20, 15, 22], blend: 3),
+    ball([0, 8, -14], d: [19, 14, 22], blend: 3),
+    raise(limb([[-13, -8, -3], [0, -16, -6], [13, -8, -4]], d: 3), by: -1.6, blend: 3),
+    raise(limb([[-3, -16, -8], [0, -14, -18], [2, -11, -27]], d: 3), by: -1.4, blend: 3),
+    raise(ball([0, 0, 20], d: [200, 200, 200]), by: 0.8, rough: 5)
+  ], blend: 4, detail: 0.6)
+}

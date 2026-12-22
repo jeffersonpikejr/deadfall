@@ -1,0 +1,26 @@
+partdown 2
+part "Store shelving" {
+  material "PLA"
+  made by print
+  color "#8b9296"
+  // 112 wide; three stepped shelves face -Y: decks at z 12, 44 and 76; the back panel is 122 tall. The origin is the floor under its middle
+  sketch base_plan on xy { plinth = rect(110, 78, center: [0, -5]) }
+  plinth = extrude(base_plan, 9)
+  sketch deck_plan on xy(9) { deck = rect(112, 82, center: [0, -5], corner: 1) }
+  deck = extrude(deck_plan, 3)
+  sketch mid_plan on xy(41) { mid = rect(108, 52, center: [0, 8], corner: 1) }
+  mid = extrude(mid_plan, 3)
+  sketch high_plan on xy(73) { high = rect(108, 30, center: [0, 19], corner: 1) }
+  high = extrude(high_plan, 3)
+  sketch panel_plan on xz(-36) { panel = rect(108, 116, center: [0, 62]) }
+  panel = extrude(panel_plan, 4)
+  sketch post_plan on xy { posts = repeat(rect(5, 7), at: [[-53.5, 34], [53.5, 34]]) }
+  posts = extrude(post_plan, 125)
+  sketch bracket_plan on yz(-55) {
+    low_arm = polygon([[34, 41], [-16, 41], [-16, 38], [34, 28]])
+    high_arm = polygon([[34, 73], [6, 73], [6, 70], [34, 60]])
+  }
+  arm = extrude(bracket_plan, 3)
+  other_arm = mirror(arm, across: yz)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

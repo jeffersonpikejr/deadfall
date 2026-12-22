@@ -1,0 +1,17 @@
+partdown 2
+part "Road wheel rim" {
+  material "PLA"
+  made by print
+  color "#9a9a98"
+  // Fits the tire v_wheel: the axle runs along Y and the origin is the middle of the hub
+  param size: length = 34 in 14..60 "Tire diameter"
+  param wide: length = 13 in 6..24 "Tire width"
+  let bore = size * 0.58
+  sketch rim_plan on xz { ring = circle(d: bore + 0.6) - circle(d: bore - 3) }
+  rim = extrude(rim_plan, wide * 0.94, both: true)
+  sketch disc_plan on xz { disc = circle(d: bore) - spin(circle(d: bore * 0.2, center: [bore * 0.3, 0]), count: 6) }
+  disc = extrude(disc_plan, wide * 0.7, both: true)
+  sketch cap_plan on xz { cap = circle(d: bore * 0.32) }
+  cap = extrude(cap_plan, wide * 0.96, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

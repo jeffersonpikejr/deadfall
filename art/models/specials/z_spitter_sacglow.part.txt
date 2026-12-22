@@ -1,0 +1,13 @@
+partdown 2
+part "Acid light through the sac" {
+  material "PLA"
+  made by print
+  color "#b8e060"
+  // Bright thin patches on the sac; the origin is the base of the neck
+  patches = sculpt([
+    ball([-14.2, -6.2, 5.4], d: [4, 6.6, 4.4]),
+    ball([13, -7.4, 5.4], d: [3.6, 5.6, 4.4]),
+    ball([3.4, -19.4, 1.8], d: [5, 3.6, 4.6]),
+    ball([-7, -16, 3.4], d: [3.6, 3, 3.4])
+  ], blend: 0.2, detail: 0.35)
+}

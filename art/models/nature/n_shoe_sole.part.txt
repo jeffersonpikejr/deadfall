@@ -1,0 +1,17 @@
+partdown 2
+part "Shoe sole and laces" {
+  material "PLA"
+  made by print
+  color "#c8c2b0"
+  // The rubber edge, the toe cap and the laces; same origin
+  sole = sculpt([
+    slab(spline([[-20, 0], [-15, -7.4], [-2, -7], [10, -8.8], [20.5, -4], [20.5, 4], [10, 8.6], [-2, 7], [-15, 7.4]]), 4, on: xy, round: 1.4, at: [0, 0, 1.8]),
+    ball([16.6, 0, 5], d: [9.4, 13, 7.4]),
+    limb([[-1.5, -4.6, 12], [3.4, 4, 11.6]], d: 1.9),
+    limb([[-1.5, 4.6, 12], [3.4, -4, 11.6]], d: 1.9),
+    limb([[3.5, -5, 10.8], [8, 4, 10.2]], d: 1.9),
+    limb([[3.5, 5, 10.8], [8, -4, 10.2]], d: 1.9),
+    limb([[-1, 5, 12], [-3, 11, 8], [-1, 15, 1.4], [4, 17, 1]], d: 1.8)
+  ], blend: 0.5, detail: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

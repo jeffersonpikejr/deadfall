@@ -1,0 +1,12 @@
+partdown 2
+part "Bare shin" {
+  material "PLA"
+  made by print
+  color "#8f8f86"
+  // The origin is the knee; the ankle is at z -22 and the ground at z -28
+  shape = sculpt([
+    limb([[0, 0, 0], [0.2, 1.2, -7], [0, 0.8, -15], [0, 0.8, -22]], d: [8.4, 9, 7, 5.4]),
+    ball([0, -3, -0.4], d: [5.6, 4, 6], blend: 1.6),
+    raise(ball([0, 0, -12], d: [26, 26, 40]), by: 0.3, rough: 3)
+  ], blend: 2, detail: 0.36)
+}

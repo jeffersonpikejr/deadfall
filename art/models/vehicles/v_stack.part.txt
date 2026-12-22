@@ -1,0 +1,11 @@
+partdown 2
+part "Exhaust stack" {
+  material "PLA"
+  made by print
+  color "#8a8a88"
+  // An upright exhaust. The origin is its foot
+  pipe = tube(along: [[0, 0, 0], [0, 0, 74], [-14, 4, 88]], d: 9, bend: 9)
+  sketch guard_plan on xy(18) { guard = circle(d: 14) - spin(rect(3, 2.6, center: [7, 0]), count: 8) }
+  guard = extrude(guard_plan, 36)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

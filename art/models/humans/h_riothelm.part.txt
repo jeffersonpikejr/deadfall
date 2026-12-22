@@ -1,0 +1,15 @@
+partdown 2
+part "Riot helmet" {
+  material "PLA"
+  made by print
+  color "#5a6068"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    group([ball([0, 1.6, 17], d: [27, 29.6, 27]), cut(slab(rect(80, 80), 30, on: xy, at: [0, 0, -7.6]), blend: 0.4), cut(ball([0, -15, 13], d: [22, 14, 22]), blend: 0.6)]),
+    limb([[-12.6, 3, 8], [-9, 12, 6], [0, 15.6, 5], [9, 12, 6], [12.6, 3, 8]], d: [[3, 3, 7], [3.6, 3.6, 8], [4, 4, 8], [3.6, 3.6, 8], [3, 3, 7]], blend: 1.4),
+    limb([[-12.6, -4, 21.4], [-8, -11.6, 23], [0, -14.4, 23.6], [8, -11.6, 23], [12.6, -4, 21.4]], d: [[2.4, 2.4, 3.4]], blend: 0.4),
+    ball([13, -3.4, 20.4], d: [3.4, 6, 6], pair: true, blend: 0.4),
+    raise(slab(rect(3.4, 60), 60, on: xy, at: [0, 3, 42]), by: 0.8, blend: 0.9),
+    raise(slab(rect(70, 60), 1, on: xy, at: [0, 20, 12]), by: -0.7, blend: 0.7)
+  ], blend: 1, detail: 0.4)
+}

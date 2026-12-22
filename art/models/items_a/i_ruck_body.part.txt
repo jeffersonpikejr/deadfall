@@ -1,0 +1,14 @@
+partdown 2
+part "Army rucksack" {
+  material "PLA"
+  made by print
+  color "#76804a"
+  // Origin at the middle of the base
+  bag = sculpt([
+    slab(rect(58, 66, corner: 9), 38, on: xz, round: 20, at: [0, 0, 33]),
+    slab(rect(19, 38, corner: 6), 30, on: xz, round: 13, at: [35, -1, 22], pair: true),
+    slab(rect(44, 30, corner: 7), 18, on: xz, round: 12, at: [0, -19, 18]),
+    raise(ball([0, 0, 33], d: [200, 200, 200]), by: 1, rough: 11)
+  ], blend: 1.5, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,22 @@
+partdown 2
+part "Suspenders" {
+  material "PLA"
+  made by print
+  color "#6a4a3a"
+  // The origin is the middle of the hips; the neck is at z 41
+  shape = sculpt([
+    limb([[0, 0, -3], [0, 0.5, 14], [0, 1, 30], [0, 1.5, 39]], d: [[27, 18, 10], [26.4, 17.4, 12], [33, 20, 16], [26, 15, 9]]),
+    limb([[9, 1.5, 38.5], [17, 1, 36.6]], d: [11, 11.8], pair: true, blend: 3),
+    limb([[16.5, 1, 37], [20, 0.4, 32.5]], d: [12.6, 12.6], pair: true, blend: 2),
+    ball([0, 5.5, 32], d: [27, 11, 17], blend: 4),
+    raise(limb([[-13, -7, 30], [-3, -10, 20], [6, -9, 6]], d: 2.4), by: -0.9, blend: 1.6),
+    raise(limb([[13, 7, 33], [3, 10.5, 24], [-9, 9.4, 9]], d: 2.4), by: -0.9, blend: 1.6),
+    raise(limb([[-14, 6, 35], [-4, 11.4, 31], [8, 11, 35]], d: 2), by: -0.8, blend: 1.4),
+    raise(limb([[-12, 7, 18], [-3, 9.6, 12], [8, 9, 3]], d: 2.2), by: -0.9, blend: 1.5),
+    raise(limb([[12, -6, 24], [4, -9.6, 14], [-6, -9, 4]], d: 2.2), by: -0.8, blend: 1.5),
+    raise(ball([0, 0, 20], d: [120, 120, 160]), by: 0.9),
+    cut(ball([0, 0, 46.5], d: [11, 11, 9]), blend: 0.3),
+    keep(group([slab(stroke([[10, 52], [9, 40], [0, 19]], width: 3.8), 30, on: xz, at: [0, 15.5, 0], pair: true), slab(stroke([[0, 21], [0, -8]], width: 4), 30, on: xz, at: [0, 15.5, 0]), slab(stroke([[10, 52], [9.4, 40], [8, -8]], width: 3.8), 30, on: xz, at: [0, -14, 0], pair: true)], blend: 0.2), blend: 0.4),
+    slab(circle(d: 6.4), 2, on: xz, round: 1, at: [0, 11.4, 20], blend: 0.4)
+  ], blend: 4, detail: 0.42)
+}

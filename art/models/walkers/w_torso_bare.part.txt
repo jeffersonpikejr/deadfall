@@ -1,0 +1,21 @@
+partdown 2
+part "Bare torso" {
+  material "PLA"
+  made by print
+  color "#8b9a76"
+  // The origin is the middle of the hips; the neck is at z 41
+  shape = sculpt([
+    limb([[0, 0, -2], [0, 0.5, 13], [0, 1, 29], [0, 1.5, 38]], d: [[25, 16, 9], [22, 14, 12], [30, 17.6, 16], [22, 13, 9]]),
+    limb([[8, 1.5, 38], [17.5, 1, 36]], d: [9.5, 10.5], pair: true, blend: 3),
+    ball([19, 0.5, 34.5], d: [11.5, 11.5, 13], pair: true, blend: 2),
+    limb([[0, 3, 36], [0, 2, 44]], d: [11, 10]),
+    ball([8, 8.4, 30.5], d: [10, 5, 14], turn: [0, 0, -10 deg], pair: true, blend: 2.5),
+    raise(limb([[0, 11, 38], [0, 10, 22], [0, 9, 2]], d: 3), by: -1.1, blend: 2),
+    raise(limb([[4, 9.5, 20.5], [12.5, 3, 17.5]], d: 1.6, pair: true), by: 0.7, blend: 1),
+    raise(limb([[4, 9.2, 16.5], [12, 3, 13.5]], d: 1.6, pair: true), by: 0.7, blend: 1),
+    raise(limb([[3, -8, 21], [12.5, -3, 17.5]], d: 1.6, pair: true), by: 0.7, blend: 1),
+    raise(limb([[4, -7.6, 17], [12, -3, 13.5]], d: 1.6, pair: true), by: 0.7, blend: 1),
+    raise(limb([[2, -8, 38], [15, -4.5, 39]], d: 1.8, pair: true), by: 0.8, blend: 1.2),
+    raise(ball([0, 0, 14], d: [60, 60, 60]), by: 0.3, rough: 3)
+  ], blend: 4, detail: 0.45)
+}

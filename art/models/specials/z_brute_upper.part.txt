@@ -1,0 +1,14 @@
+partdown 2
+part "Brute upper arm" {
+  material "PLA"
+  made by print
+  color "#a08f7c"
+  // Origin at the shoulder; the elbow is at z -22
+  arm = sculpt([
+    limb([[0, 0, 2], [1.5, 0, -8], [0, 0, -22]], d: [[25, 27, 24], [21, 22, 20], [17, 18, 16]]),
+    ball([1, -5, -12], d: [17, 13, 18], blend: 3),
+    ball([0, 6, -11], d: [16, 12, 19], blend: 3),
+    raise(limb([[-11, -6, -2], [0, -13, -4], [11, -6, -3]], d: 3), by: -1, blend: 2.5),
+    raise(ball([0, 0, 20], d: [200, 200, 200]), by: 0.5, rough: 5)
+  ], blend: 4, detail: 0.5)
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Cross on an antiseptic label" {
+  material "PLA"
+  made by print
+  color "#2f8f86"
+  // Origin at the middle of the base
+  sketch plan on xz(16) { cross = rect(22, 8, center: [0, 23]) + rect(8, 22, center: [0, 23]) }
+  cross = extrude(plan, 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

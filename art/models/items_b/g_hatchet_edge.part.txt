@@ -1,0 +1,11 @@
+partdown 2
+part "Camping hatchet bright edge" {
+  material "PLA"
+  made by print
+  color "#c8d2d8"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch plan on xy(-3.5) { outline = path([60, 29], arc([105, 29], through: [82, 33]), line([107, 36]), arc([57, 36], through: [82, 44])) }
+  edge = extrude(plan, 7)
+  soft = chamfer(edges(edge.end + edge.start, edge.sides), 1.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Guard straps" {
+  material "PLA"
+  made by print
+  color "#8a7a5a"
+  // The origin is the knee; the ankle is at z -22, the ground at z -28
+  solid = sculpt([
+    limb([[0, 0.6, -7.6], [0, 0.6, -9.4]], d: [[12.6, 13, 1.2], [12.4, 12.8, 1.2]]),
+    limb([[0, 0.6, -15.4], [0, 0.6, -17.2]], d: [[12.6, 13, 1.2], [12.4, 12.8, 1.2]])
+  ], blend: 0.3, detail: 0.36)
+}

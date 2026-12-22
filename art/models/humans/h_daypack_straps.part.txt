@@ -1,0 +1,12 @@
+partdown 2
+part "Backpack straps and zip pulls" {
+  material "PLA"
+  made by print
+  color "#5f5a54"
+  // The origin is the middle of the hips; the neck is at z 41
+  solid = sculpt([
+    limb([[8, 11.6, 24], [10.4, 11.4, 36], [10.6, 3, 43.4], [10.4, -7, 40], [11.4, -11.6, 30], [13, -7, 18], [13.4, 4, 12], [10, 11, 12]], d: [[4.6, 2, 2.4], [4.6, 2, 2.4], [4.6, 2.4, 2], [4.4, 2, 2.4], [4, 2, 2.4], [2.4, 2.4, 2.4], [2.4, 2.4, 2.4], [2.4, 2.4, 2.4]], pair: true),
+    limb([[3, 24, 39.6], [4, 27, 37]], d: 1.6),
+    limb([[2, 31.6, 20.4], [3, 32.4, 17.6]], d: 1.6)
+  ], blend: 0.4, detail: 0.36)
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Paper roll" {
+  material "PLA"
+  made by print
+  color "#c6c1b2"
+  // Lies on its side along X; the origin is its middle; 15 across, 17 long
+  sketch side_plan on yz(-8.5) { ring = circle(d: 15) - circle(d: 5) }
+  roll = extrude(side_plan, 17)
+  sketch tail_plan on yz(-8.5) { tail = polygon([[-7.5, 0], [-6.9, 0], [-8, -8], [-13, -8.6], [-13, -7.8], [-8.6, -7]]) }
+  tail = extrude(tail_plan, 17)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

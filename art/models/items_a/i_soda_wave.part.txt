@@ -1,0 +1,12 @@
+partdown 2
+part "Slanted band on a drink can" {
+  material "PLA"
+  made by print
+  color "#f0dcb0"
+  // Origin at the middle of the base
+  sketch half on xz { half = polygon([[22, 7], [25, 7], [25, 60], [22, 60]]) }
+  ring = revolve(half, axis: y)
+  sketch wave_plan on xz { band = polygon([[-30, 10], [-10, 20], [10, 34], [30, 40], [30, 58], [10, 52], [-10, 38], [-30, 28]], corner: 5) }
+  band = cut(wave_plan, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

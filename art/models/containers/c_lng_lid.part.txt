@@ -1,0 +1,20 @@
+partdown 2
+part "Long case lid" {
+  material "PLA"
+  made by print
+  color "#6a6e6a"
+  // Origin: the back hinge. It reaches to y -42; molded ribs run across the top
+  body = sculpt([
+    slab(rect(118, 42, corner: 9), 11, on: xy, round: 5, at: [0, -21, 5.5]),
+    slab(rect(120, 44, corner: 9), 3, on: xy, round: 1.5, at: [0, -21, 1.6]),
+    cut(slab(rect(110, 34, corner: 6), 12, on: xy, round: 1, at: [0, -21, -0.5]), blend: 0.6),
+    raise(slab(rect(7, 30, corner: 3), 4, on: xy, at: [-42, -21, 11]), by: 1.5, blend: 1.8),
+    raise(slab(rect(7, 30, corner: 3), 4, on: xy, at: [-28, -21, 11]), by: 1.5, blend: 1.8),
+    raise(slab(rect(7, 30, corner: 3), 4, on: xy, at: [-14, -21, 11]), by: 1.5, blend: 1.8),
+    raise(slab(rect(7, 30, corner: 3), 4, on: xy, at: [0, -21, 11]), by: 1.5, blend: 1.8),
+    raise(slab(rect(7, 30, corner: 3), 4, on: xy, at: [14, -21, 11]), by: 1.5, blend: 1.8),
+    raise(slab(rect(7, 30, corner: 3), 4, on: xy, at: [28, -21, 11]), by: 1.5, blend: 1.8),
+    raise(slab(rect(7, 30, corner: 3), 4, on: xy, at: [42, -21, 11]), by: 1.5, blend: 1.8)
+  ], blend: 0.8, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

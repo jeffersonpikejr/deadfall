@@ -1,0 +1,10 @@
+partdown 2
+part "Water bottle label" {
+  material "PLA"
+  made by print
+  color "#e6eef2"
+  // Origin at the middle of the base
+  sketch half on xz { half = polygon([[17, 33], [20, 33], [20, 58], [17, 58]]) }
+  label = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

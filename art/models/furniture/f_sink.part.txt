@@ -1,0 +1,18 @@
+partdown 2
+part "Steel sink" {
+  material "PLA"
+  made by print
+  color "#9aa0a2"
+  // Drop-in basin on the left and a grooved draining board on the right, in the counter's place
+  sketch rim_plan on xy(89) { rim = rect(112, 52, center: [0, -5], corner: 7) }
+  rim = extrude(rim_plan, 2.6)
+  rim_edge = fillet(edges(rim.top, rim.sides), 1.2)
+  sketch tub_plan on xy(64) { tub = rect(55, 43, center: [-19, -5], corner: 8) }
+  tub = extrude(tub_plan, 26)
+  sketch basin_plan on xy(92) { basin = rect(51, 39, center: [-19, -5], corner: 9) }
+  basin = cut(basin_plan, depth: 25)
+  bowl_edge = fillet(edges(basin.floor, basin.walls), 6)
+  sketch groove_plan on xy(91.6) { grooves = repeat(slot(from: [14, 0], to: [48, 0], width: 2.6), at: row(from: [0, -23], to: [0, 13], count: 6)) }
+  grooves = cut(groove_plan, depth: 1.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

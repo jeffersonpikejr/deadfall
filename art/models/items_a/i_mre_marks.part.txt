@@ -1,0 +1,10 @@
+partdown 2
+part "Printed bars of a ration pouch" {
+  material "PLA"
+  made by print
+  color "#70583c"
+  // Origin at the middle of the pouch, standing up
+  sketch plan on xz(12) { bars = rect(38, 17, center: [0, 14]) + rect(38, 6, center: [0, -3]) + rect(24, 6, center: [-7, -13]) }
+  bars = extrude(plan, 2.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

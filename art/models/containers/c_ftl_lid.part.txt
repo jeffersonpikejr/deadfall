@@ -1,0 +1,14 @@
+partdown 2
+part "Footlocker lid" {
+  material "PLA"
+  made by print
+  color "#5c6a74"
+  // Origin: the back hinge edge. It reaches to y -58
+  body = sculpt([
+    slab(rect(104, 58, corner: 3), 14, on: xy, round: 3.5, at: [0, -29, 7]),
+    cut(slab(rect(94, 48, corner: 2), 16, on: xy, round: 1, at: [0, -29, 1.4]), blend: 0.5),
+    raise(ball([18, -34, 14], d: [40, 26, 8]), by: -1, blend: 9),
+    raise(ball([-34, -14, 14], d: [20, 16, 8]), by: -0.8, blend: 6)
+  ], blend: 0.8, detail: 0.95)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

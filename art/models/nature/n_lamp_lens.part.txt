@@ -1,0 +1,11 @@
+partdown 2
+part "Lamp lens" {
+  material "PLA"
+  made by print
+  color "#e8dcae"
+  // The glass under the lamp head
+  lens = sculpt([
+    ball([44, 0, 88.4], d: [14, 15, 7])
+  ], blend: 0.5, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

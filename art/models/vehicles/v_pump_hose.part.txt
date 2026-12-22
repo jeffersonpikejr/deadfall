@@ -1,0 +1,11 @@
+partdown 2
+part "Pump hose" {
+  material "PLA"
+  made by print
+  color "#5a5a5c"
+  // Hangs from the pump in a loop. Same origin as v_pump_body
+  hose = tube(along: [[16, 5, 84], [36, 2, 88], [46, -14, 20], [29, -18, 20], [26, 0, 62]], d: 5, bend: 6)
+  sketch grip_plan on xz(-6) { grip = rect(6, 15, center: [26, 65], corner: 2) }
+  grip = extrude(grip_plan, 8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

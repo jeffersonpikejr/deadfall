@@ -1,0 +1,17 @@
+partdown 2
+part "Field radio" {
+  material "PLA"
+  made by print
+  color "#6a7252"
+  // Origin: middle of its base. A ribbed steel case with a sloped face toward -Y
+  body = sculpt([
+    slab(polygon([[-19, 0], [19, 0], [19, 27], [-2, 29], [-19, 13]], corner: 2), 58, on: yz, round: 3),
+    raise(slab(rect(62, 2), 4, on: xy, at: [0, 3, 28]), by: 1.1, blend: 1),
+    raise(slab(rect(62, 2), 4, on: xy, at: [0, 8, 28]), by: 1.1, blend: 1),
+    raise(slab(rect(62, 2), 4, on: xy, at: [0, 13, 28]), by: 1.1, blend: 1),
+    slab(rect(40, 31, corner: 3), 3, on: yz, round: 1, at: [-29, 0, 14.6]),
+    slab(rect(40, 31, corner: 3), 3, on: yz, round: 1, at: [29, 0, 14.6]),
+    limb([[-15, 8, 29], [-14, 8, 35], [14, 8, 35], [15, 8, 29]], d: 3.6)
+  ], blend: 0.8, detail: 0.75)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

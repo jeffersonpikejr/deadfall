@@ -1,0 +1,13 @@
+partdown 2
+part "Lost shoe" {
+  material "PLA"
+  made by print
+  color "#6a7488"
+  // A canvas shoe on its side of the road, toe at +X; The ground is z 0
+  upper = sculpt([
+    limb([[-13, 0, 8], [-4, 0, 8], [7, 0.5, 6.4], [15, 0, 5.4]], d: [[12, 13, 12], [14, 13.4, 12], [15, 15, 9], [10, 14, 8]]),
+    cut(ball([-8, 0, 15], d: [16, 8.4, 13]), blend: 0.8),
+    raise(limb([[1, -6, 11], [5, 0, 11], [1, 6, 11]], d: 2), by: -0.8, blend: 1)
+  ], blend: 2, detail: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

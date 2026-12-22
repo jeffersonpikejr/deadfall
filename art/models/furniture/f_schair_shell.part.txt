@@ -1,0 +1,15 @@
+partdown 2
+part "School chair shell" {
+  material "PLA"
+  made by print
+  color "#b0673f"
+  // A moulded plastic seat and back. The origin is the floor under the seat; it faces +Y; the back is at -Y
+  shell_form = sculpt([
+    slab(rect(42, 38, corner: 9), 4, on: xy, round: 3, at: [0, 2, 43]),
+    limb([[-19, -13, 66], [0, -20, 67], [19, -13, 66]], d: [[7, 5, 23], [8, 5, 25], [7, 5, 23]], blend: 2),
+    limb([[-9, -14, 44], [-9, -18, 58]], d: [[12, 4, 5], [12, 4, 8]], pair: true, blend: 3),
+    raise(ball([0, 2, 45], d: [28, 26, 8]), by: -1.6, blend: 8),
+    cut(slab(slot(from: [-5, 0], to: [5, 0], width: 5), 20, on: xz, at: [0, -18, 71]), blend: 0.6)
+  ], blend: 2.4, detail: 0.55)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

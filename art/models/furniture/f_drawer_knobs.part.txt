@@ -1,0 +1,11 @@
+partdown 2
+part "Drawer knobs" {
+  material "PLA"
+  made by print
+  color "#b0924e"
+  // Two round brass knobs, in the drawer's place
+  sketch knob_plan on xz(1) { knobs = repeat(circle(d: 6), at: [[-24, 12], [24, 12]]) }
+  knobs = extrude(knob_plan, 4)
+  knob_round = fillet(edges(knobs.end, knobs.sides), 1.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

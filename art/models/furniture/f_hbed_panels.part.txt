@@ -1,0 +1,14 @@
+partdown 2
+part "Hospital bed panels" {
+  material "PLA"
+  made by print
+  color "#a8b0a4"
+  // The moulded head and foot boards, in the bed's place
+  sketch head_plan on xz(-54) { head_board = rect(70, 34, center: [0, 53], corner: 6) - slot(from: [-12, 63], to: [12, 63], width: 6) }
+  head_board = extrude(head_plan, 5)
+  sketch foot_plan on xz(48.6) { foot_board = rect(70, 26, center: [0, 41], corner: 6) - slot(from: [-12, 47], to: [12, 47], width: 6) }
+  foot_board = extrude(foot_plan, 5)
+  sketch chart_plan on xz(53.6) { chart = rect(16, 14, center: [18, 37], corner: 1) }
+  chart = extrude(chart_plan, 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

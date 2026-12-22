@@ -1,0 +1,15 @@
+partdown 2
+part "Hockey shoulder cap" {
+  material "PLA"
+  made by print
+  color "#c2bdaf"
+  // The origin is the middle of the hips; the neck is at z 41. The left shoulder
+  solid = sculpt([
+    ball([19.6, 0.6, 38], d: [15.6, 17, 13]),
+    cut(ball([20, 0.6, 31.6], d: [20, 20, 15]), blend: 0.6),
+    ball([11.4, 1, 42.6], d: [8, 14, 5], blend: 0.4),
+    ball([24.4, 0.4, 32], d: [8, 13, 9], blend: 0.4),
+    raise(slab(rect(1.4, 60), 60, on: xz, at: [19.6, 0, 40]), by: 0.9, blend: 0.8),
+    raise(limb([[15, -5, 43], [19, -6.6, 42], [23, -5, 40]], d: 0.9), by: -0.5, blend: 0.7)
+  ], blend: 1.2, detail: 0.36)
+}

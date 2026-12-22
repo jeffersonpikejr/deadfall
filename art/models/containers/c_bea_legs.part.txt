@@ -1,0 +1,20 @@
+partdown 2
+part "Beacon tripod" {
+  material "PLA"
+  made by print
+  color "#70747a"
+  // Origin: floor, middle. Three splayed angle legs, a ring and a tie
+  body = sculpt([
+    limb([[0, -46, 2], [0, -24, 52]], d: [6, 6.4]),
+    limb([[39.84, 23, 2], [20.78, 12, 52]], d: [6, 6.4]),
+    limb([[-39.84, 23, 2], [-20.78, 12, 52]], d: [6, 6.4]),
+    slab(circle(d: 13), 3.4, on: xy, round: 1, at: [0, -46, 1.7]),
+    slab(circle(d: 13), 3.4, on: xy, round: 1, at: [39.84, 23, 1.7]),
+    slab(circle(d: 13), 3.4, on: xy, round: 1, at: [-39.84, 23, 1.7]),
+    limb([[28, 0, 40], [19.8, 19.8, 40], [0, 28, 40], [-19.8, 19.8, 40], [-28, 0, 40], [-19.8, -19.8, 40], [0, -28, 40], [19.8, -19.8, 40], [28, 0, 40]], d: 6),
+    limb([[0, -38, 20], [32.91, 19, 20]], d: 3.4),
+    limb([[32.91, 19, 20], [-32.91, 19, 20]], d: 3.4),
+    limb([[-32.91, 19, 20], [0, -38, 20]], d: 3.4)
+  ], blend: 1, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

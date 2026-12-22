@@ -1,0 +1,20 @@
+partdown 2
+part "Rescue helicopter engine cover" {
+  material "PLA"
+  made by print
+  color "#d0cabb"
+  // The white engine cover on the roof and the white tail band. Same origin as the helicopter body
+  body = sculpt([
+    limb([[0, -52, 100], [0, -20, 106], [0, 50, 104], [0, 96, 96]], d: [[40, 40, 14], [62, 50, 30], [64, 50, 30], [34, 40, 18]]),
+    // Air intakes, exhausts and the rotor mast
+    limb([[21, -40, 106], [24, 6, 108]], d: [[20, 20, 18]], pair: true, blend: 4),
+    limb([[20, 62, 106], [30, 92, 109]], d: [15, 13], pair: true, blend: 3),
+    raise(limb([[-32, -16, 106], [-33, 30, 106]], d: 3), by: -2, blend: 2),
+    raise(limb([[32, -16, 106], [33, 30, 106]], d: 3), by: -2, blend: 2),
+    limb([[0, 0, 112], [0, 0, 130]], d: [26, 16], blend: 6),
+    raise(limb([[-30, 30, 112], [0, 30, 122], [30, 30, 112]], d: 3), by: -2, blend: 2),
+    raise(limb([[0, 34, 121], [0, 84, 110]], d: 3), by: -2, blend: 2),
+    raise(ball([0, 0, 40], d: [400, 400, 400]), by: 0.3, rough: 20)
+  ], blend: 3, detail: 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

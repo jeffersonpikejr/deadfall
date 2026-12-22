@@ -1,0 +1,12 @@
+partdown 2
+part "Clock hands and knobs of an alarm radio" {
+  material "PLA"
+  made by print
+  color "#6a5a54"
+  // Origin at the middle of the radio's base
+  sketch plan on xz(17) { hands = stroke([[23, 41], [23, 32], [30, 28]], width: 3.4) }
+  hands = extrude(plan, 4)
+  sketch knob_plan on xz(15) { knobs = circle(d: 9, center: [15, 11]) + circle(d: 9, center: [30, 11]) }
+  knobs = extrude(knob_plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

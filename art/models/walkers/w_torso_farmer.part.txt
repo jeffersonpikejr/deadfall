@@ -1,0 +1,20 @@
+partdown 2
+part "Flannel shirt, heavy build" {
+  material "PLA"
+  made by print
+  color "#96544a"
+  // The origin is the middle of the hips; the neck is at z 41
+  shape = sculpt([
+    limb([[0, 0, -3], [0, -1.4, 11], [0, 0, 29], [0, 1.5, 39]], d: [[34, 27, 11], [37, 31, 16], [38, 25, 17], [28, 17, 10]]),
+    limb([[10, 1.5, 38.8], [20, 1, 36.8]], d: [12.6, 14], pair: true, blend: 3),
+    limb([[19.5, 1, 37], [23, 0.4, 31]], d: [14.8, 14.6], pair: true, blend: 2),
+    ball([0, 6, 32], d: [31, 15, 19], blend: 4),
+    ball([0, -6, 9], d: [31, 24, 24], blend: 4),
+    raise(limb([[-15, 8, 34], [-4, 13.6, 29], [10, 13, 34]], d: 2.4), by: -0.9, blend: 1.6),
+    raise(limb([[15, 9, 28], [4, 14, 18], [-10, 13, 12]], d: 2.4), by: -0.9, blend: 1.6),
+    cut(ball([0, 0, 47], d: [13, 12, 9]), blend: 0.6),
+    slab(polygon([[-1, 45], [9.4, 45.5], [10, 39.5], [4.4, 37.4]], corner: 0.8), 2, on: xz, round: 1, at: [0, -8.4, -0.4], turn: [-24 deg, 0, 0], pair: true, blend: 0.6),
+    limb([[-7.4, 0, 43.8], [-5, 6.6, 44.4], [0, 8.4, 44.2], [5, 6.6, 44.4], [7.4, 0, 43.8]], d: [2.8, 3.4, 3.6, 3.4, 2.8], blend: 0.8),
+    raise(ball([0, 0, 20], d: [60, 40, 70]), by: 0.5, rough: 5)
+  ], blend: 4, detail: 0.5)
+}

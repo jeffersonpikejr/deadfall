@@ -1,0 +1,19 @@
+partdown 2
+part "Body armor vest" {
+  material "PLA"
+  made by print
+  color "#46587a"
+  // The origin is the middle of the hips; the neck is at z 41
+  solid = sculpt([
+    limb([[0, 0, -1], [0, 0.2, 12], [0, 0.8, 27], [0, 1.6, 36.4]], d: [[31, 22.6, 12.6], [30, 22, 12], [37, 25.6, 16], [28.6, 20, 12.6]]),
+    limb([[8, 2.2, 37.2], [18.4, 1, 34.4]], d: [14, 16], pair: true, blend: 3),
+    ball([0, 6.4, 29.6], d: [32.6, 18, 23.6], blend: 4),
+    ball([6, -6, 29], d: [17.6, 14, 16.6], pair: true, blend: 4),
+    keep(group([slab(polygon([[-15.5, 2], [-15.5, 25], [-12.8, 30], [-12.8, 60], [-6, 60], [-6, 37.6], [6, 37.6], [6, 60], [12.8, 60], [12.8, 30], [15.5, 25], [15.5, 2]], corner: 1), 80, on: xz), slab(rect(80, 18), 21, on: xy, at: [0, 0, 13.5])]), blend: 0.5),
+    cut(ball([0, 0.6, 46], d: [11.4, 11.4, 11]), blend: 0.6),
+    raise(slab(rect(26, 0.9), 40, on: xy, at: [0, -20, 26.4]), by: -0.8, blend: 0.6),
+    raise(slab(rect(50, 3.4), 70, on: xy, at: [0, 0, 8]), by: 0.9, blend: 0.5),
+    raise(slab(rect(7, 4.4, corner: 0.8), 70, on: xz, at: [9.4, 0, 40], pair: true), by: 0.6, blend: 0.5),
+    raise(ball([0, 0, 20], d: [80, 60, 80]), by: 0.3, rough: 3.4)
+  ], blend: 4, detail: 0.42)
+}

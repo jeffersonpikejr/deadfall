@@ -1,0 +1,20 @@
+partdown 2
+part "Counter cabinet" {
+  material "PLA"
+  made by print
+  color "#7d8a78"
+  // Exactly 128 mm wide, so neighbors join; the origin is the floor under its middle, the front faces -Y
+  sketch carcass_plan on yz(-64) { side = polygon([[-20, 0], [34, 0], [34, 84], [-29, 84], [-29, 11], [-20, 11]]) }
+  carcass = extrude(carcass_plan, 128)
+  sketch door_plan on xz(29) {
+    drawers = repeat(rect(58.4, 15, center: [0, 73], corner: 1), at: [[-32, 0], [32, 0]])
+    doors = repeat(rect(58.4, 47, center: [0, 37.5], corner: 1), at: [[-32, 0], [32, 0]])
+  }
+  doors = extrude(door_plan, 5)
+  sketch panel_plan on xz(34) { panels = repeat(rect(44, 32, center: [0, 37.5], corner: 2), at: [[-32, 0], [32, 0]]) }
+  panels = cut(panel_plan, depth: 3)
+  // The well that the sink hangs in; the plain worktop covers it
+  sketch well_plan on xy(84) { well = rect(58, 46, center: [-19, -5]) }
+  well = cut(well_plan, depth: 24)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

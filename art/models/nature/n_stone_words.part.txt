@@ -1,0 +1,14 @@
+partdown 2
+part "Headstone lettering" {
+  material "PLA"
+  made by print
+  color "#5f6058"
+  // Weathered letters a hair proud of the cut face; same origin as the rounded headstone
+  sketch words on xz(4.6) {
+    rip = text("RIP", height: 16, font: bold, at: [0, 32], align: center)
+    line_a = rect(32, 2.6, center: [0, 23.5])
+    line_b = rect(22, 2.6, center: [0, 17])
+  }
+  letters = extrude(words, 2.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

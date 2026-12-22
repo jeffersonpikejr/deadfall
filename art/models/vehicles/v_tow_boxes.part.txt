@@ -1,0 +1,22 @@
+partdown 2
+part "Tow truck side boxes" {
+  material "PLA"
+  made by print
+  color "#b8902f"
+  // Mudguards and tool lockers below the deck. Same origin as the cab
+  body = sculpt([
+    slab(polygon([[-172, 24], [-172, 48], [-14, 48], [-14, 24]], corner: 3), 118, on: xz, round: 4),
+    cut(slab(rect(200, 70, corner: 2), 60, on: xy, at: [-93, 0, 30]), blend: 0.6),
+    cut(slab(circle(d: 66), 200, on: xz, at: [-104, 0, 27]), blend: 1),
+    raise(limb([[-64, -59, 28], [-64, -59, 46]], d: 3), by: -2.2, blend: 1.3),
+    raise(limb([[-64, 59, 28], [-64, 59, 46]], d: 3), by: -2.2, blend: 1.3),
+    raise(limb([[-40, -59, 28], [-40, -59, 46]], d: 3), by: -2.2, blend: 1.3),
+    raise(limb([[-40, 59, 28], [-40, 59, 46]], d: 3), by: -2.2, blend: 1.3),
+    limb([[-56, -60, 40], [-48, -60, 40]], d: 4),
+    limb([[-56, 60, 40], [-48, 60, 40]], d: 4),
+    limb([[-32, -60, 40], [-24, -60, 40]], d: 4),
+    limb([[-32, 60, 40], [-24, 60, 40]], d: 4),
+    raise(ball([0, 0, 40], d: [400, 400, 400]), by: 0.4, rough: 14)
+  ], blend: 1.4, detail: 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Repair patch" {
+  material "PLA"
+  made by print
+  color "#3a3a3e"
+  // A flat, uneven patch of fresh asphalt
+  body = sculpt([
+    slab(polygon([[-40, -22], [-10, -28], [34, -24], [42, 2], [36, 26], [-6, 28], [-38, 22]]), 3, on: xy, round: 1.2, at: [0, 0, 1]),
+    raise(ball([0, 0, 1], d: [120, 90, 20]), by: 0.5, rough: 5)
+  ], blend: 1, detail: 1.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

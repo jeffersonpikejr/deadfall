@@ -1,0 +1,18 @@
+partdown 2
+part "Window frame" {
+  material "PLA"
+  made by print
+  color "#d8d4c6"
+  // 104 mm wide, front toward -y
+  sketch plan on xz {
+    outer = rect(106, 62, center: [0, 69])
+    left = rect(43, 50, center: [-25, 69])
+    right = rect(43, 50, center: [25, 69])
+    outline = outer - left - right
+  }
+  frame_body = extrude(plan, 8, both: true)
+  sketch sill_plan on xy(32) { sill = rect(110, 42, corner: 2) }
+  sill = extrude(sill_plan, 8)
+  sill_edge = fillet(edges(sill.top, sill.sides), 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

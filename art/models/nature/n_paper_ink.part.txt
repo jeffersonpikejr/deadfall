@@ -1,0 +1,37 @@
+partdown 2
+part "Newspaper print" {
+  material "PLA"
+  made by print
+  color "#6a675e"
+  // Headline, columns and a picture, a hair above the sheet; two halves tilt with it
+  print = sculpt([
+    group([
+      slab(rect(19, 4), 1.2, on: xy, at: [-12, 12, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [-17.4, 6, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [-17.4, 2.6, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [-17.4, -0.8, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [-17.4, -4.2, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [-17.4, -7.6, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [-17.4, -11, 0]),
+      slab(rect(9, 9), 1.2, on: xy, at: [-6.6, 3, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [-6.6, -4.2, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [-6.6, -7.6, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [-6.6, -11, 0])
+    ], at: [0, 0, 2.2], turn: [0, 7 deg, 0]),
+    group([
+      slab(rect(8, 1.6), 1.2, on: xy, at: [6.8, 12, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [6.8, 8.6, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [6.8, 5.2, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [6.8, 1.8, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [6.8, -1.6, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [6.8, -5, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [6.8, -8.4, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [6.8, -11.8, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [17.4, -5, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [17.4, -8.4, 0]),
+      slab(rect(8, 1.6), 1.2, on: xy, at: [17.4, -11.8, 0]),
+      slab(rect(9, 11), 1.2, on: xy, at: [17.2, 4, 0])
+    ], at: [0, 0, 2.2], turn: [0, -8 deg, 0])
+  ], blend: 0.1, detail: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

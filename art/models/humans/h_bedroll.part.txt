@@ -1,0 +1,13 @@
+partdown 2
+part "Rolled blanket" {
+  material "PLA"
+  made by print
+  color "#a08a68"
+  // The origin is the middle of the hips; the neck is at z 41
+  solid = sculpt([
+    limb([[-19, 21.4, 47], [19, 21.4, 47]], d: [[4, 12.4, 12.4]]),
+    raise(group([limb([[17.4, 21.4, 47], [17.4, 24.4, 49], [17.4, 21.6, 51], [17.4, 18.6, 47], [17.4, 21, 44]], d: 1.2)]), by: -1, blend: 0.5),
+    raise(limb([[-22, 17, 52], [0, 16.2, 52], [22, 17, 52]], d: 1.2), by: -1, blend: 0.7),
+    raise(ball([0, 21, 47], d: [70, 40, 40]), by: 0.4, rough: 2.4)
+  ], blend: 0.8, detail: 0.4)
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Worn cooking surface of the pan" {
+  material "PLA"
+  made by print
+  color "#7d858d"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch plan on xy(4) { disc = circle(d: 47, center: [67, 0]) }
+  disc = extrude(plan, 2.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

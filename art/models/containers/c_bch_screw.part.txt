@@ -1,0 +1,16 @@
+partdown 2
+part "Vise screw" {
+  material "PLA"
+  made by print
+  color "#a8a8a2"
+  // Origin: the vise origin. Bright jaw plates, the screw and its bar
+  body = sculpt([
+    limb([[0, -20, 11], [0, -29, 11]], d: 5),
+    limb([[-13, -28, 12], [12, -28, 10]], d: 2.8),
+    ball([-13, -28, 12], d: 4.6),
+    ball([12, -28, 10], d: 4.6),
+    slab(rect(24, 2, corner: 0.4), 4, on: xy, round: 0.6, at: [0, -9.8, 22.4]),
+    slab(rect(24, 2, corner: 0.4), 4, on: xy, round: 0.6, at: [0, -13.2, 22.4])
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

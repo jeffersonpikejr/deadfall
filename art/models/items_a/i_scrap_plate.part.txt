@@ -1,0 +1,14 @@
+partdown 2
+part "Bent metal plate" {
+  material "PLA"
+  made by print
+  color "#8a949c"
+  // Origin under the plate's middle
+  sketch side_view on xz { sheet = stroke([[-44, 4], [6, 4], [38, 34]], width: 5) }
+  sheet = extrude(side_view, 62, both: true)
+  sketch torn_plan on xy { torn = polygon([[-50, -40], [-30, -40], [-26, -24], [-36, -20], [-38, -8], [-50, -10]]) + polygon([[20, 40], [50, 40], [50, 10], [40, 18], [34, 14], [30, 26], [22, 25]]) }
+  torn = cut(torn_plan)
+  sketch hole_plan on xy { holes = circle(d: 8, center: [-34, 20]) + circle(d: 8, center: [-14, 20]) + circle(d: 8, center: [26, -20]) }
+  holes = cut(hole_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

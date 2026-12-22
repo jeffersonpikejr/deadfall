@@ -1,0 +1,13 @@
+partdown 2
+part "Wooden slat" {
+  material "PLA"
+  made by print
+  color "#c08a52"
+  // Origin at the slat's middle, long side along x
+  slat = sculpt([
+    slab(polygon([[-54, -8], [-30, -9], [10, -8], [54, -9], [55, 8], [20, 9], [-20, 8], [-55, 9]], corner: 4), 7, on: xy, round: 3),
+    raise(limb([[-50, -2, 4], [-10, -3, 4], [50, -1, 4]], d: 2), by: -1.2, blend: 1.5),
+    raise(limb([[-40, 4, 4], [0, 3, 4], [30, 5, 4]], d: 2), by: -1.2, blend: 1.5)
+  ], blend: 1, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

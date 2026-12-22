@@ -1,0 +1,11 @@
+partdown 2
+part "Shin pad foam backing and straps" {
+  material "PLA"
+  made by print
+  color "#3f66a8"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  foam = sculpt([
+    slab(polygon([[-17, 40], [17, 40], [20, 20], [17, -8], [13, -42], [-13, -42], [-17, -8], [-20, 20]], corner: 8), 12, on: xy, round: 8, at: [0, 0, 6])
+  ], blend: 1, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

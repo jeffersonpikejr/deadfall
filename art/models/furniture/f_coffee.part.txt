@@ -1,0 +1,17 @@
+partdown 2
+part "Coffee maker" {
+  material "PLA"
+  made by print
+  color "#6a5f5a"
+  // The origin is the middle of its foot; faces -Y; 40 mm tall
+  sketch foot_plan on xy { foot = rect(26, 34, corner: 3) }
+  foot = extrude(foot_plan, 5)
+  sketch tower_plan on xy { tower = rect(26, 14, center: [0, 10], corner: 3) }
+  tower = extrude(tower_plan, 40)
+  sketch head_plan on xy(29) { head = rect(26, 23, center: [0, 5.5], corner: 3) }
+  head = extrude(head_plan, 11)
+  head_edge = fillet(edges(head.top, head.sides), 1.6)
+  sketch lid_plan on xy(40) { lid_gap = rect(20, 14, center: [0, 6], corner: 2) - rect(17, 11, center: [0, 6], corner: 1) }
+  lid_gap = cut(lid_plan, depth: 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

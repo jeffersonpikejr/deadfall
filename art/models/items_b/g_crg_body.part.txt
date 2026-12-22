@@ -1,0 +1,21 @@
+partdown 2
+part "Cargo trousers" {
+  material "PLA"
+  made by print
+  color "#8a8a4c"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  trousers = sculpt([
+    slab(offset(polygon([[-20, 43], [20, 43], [23, 26], [24, 12], [-24, 12], [-23, 26]], corner: 4), 0.6), 15.2, on: xy, round: 10, at: [0, 0, 7.5]),
+    limb([[-12, 18, 7.5], [-15, -8, 7.5], [-20, -32, 7]], d: [[25.2, 25.2, 15.2], [25.2, 21.2, 15.2], [22.2, 19.2, 13.2]]),
+    limb([[12, 18, 7.5], [17, -6, 7.5], [26, -29, 7]], d: [[25.2, 25.2, 15.2], [25.2, 21.2, 15.2], [22.2, 19.2, 13.2]]),
+    raise(limb([[0, 40, 15], [0.6, 28, 15], [0, 10, 13]], d: 2), by: -2, blend: 1.2),
+    raise(limb([[-1, 12, 14], [-7, 16, 15], [-18, 14, 14]], d: 3), by: 1.4, blend: 3),
+    raise(limb([[1, 12, 14], [8, 17, 15], [18, 14, 14]], d: 3), by: 1.4, blend: 3),
+    raise(limb([[-28, -20, 13], [-19, -24, 15], [-9, -20, 13]], d: 3), by: 2, blend: 3),
+    raise(limb([[-28, -28, 13], [-20, -32, 15], [-10, -28, 13]], d: 3), by: -1.6, blend: 3),
+    raise(limb([[13, -17, 13], [23, -21, 15], [33, -17, 13]], d: 3), by: 2, blend: 3),
+    raise(limb([[16, -25, 13], [26, -29, 15], [36, -25, 13]], d: 3), by: -1.6, blend: 3),
+    raise(ball([0, 0, 9], d: [240, 240, 240]), by: 0.7, rough: 9)
+  ], blend: 2.5, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

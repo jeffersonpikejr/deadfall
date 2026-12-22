@@ -1,0 +1,11 @@
+partdown 2
+part "Photo and stripe on the card" {
+  material "PLA"
+  made by print
+  color "#4a6f96"
+  // The origin is the middle of the hips; the neck is at z 41
+  shape = sculpt([
+    slab(rect(5, 5.4, corner: 0.6), 1.2, on: xz, at: [-7.7, 14.3, 17], turn: [-6 deg, 11 deg, 0]),
+    slab(rect(8.4, 2, corner: 0.6), 1.2, on: xz, at: [-6.6, 14, 11.4], turn: [-6 deg, 11 deg, 0])
+  ], blend: 0.3, detail: 0.3)
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Contents tray of a tool tin" {
+  material "PLA"
+  made by print
+  color "#6a5a48"
+  // Origin at the middle of the base
+  tray = sculpt([
+    slab(rect(70, 40, corner: 6), 10, on: xy, round: 2, at: [0, 0, 9]),
+    ball([-22, 8, 14], d: [16, 13, 12]),
+    ball([24, -8, 14], d: [18, 12, 12]),
+    limb([[-28, -10, 15], [-6, -12, 15]], d: 8)
+  ], blend: 1, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

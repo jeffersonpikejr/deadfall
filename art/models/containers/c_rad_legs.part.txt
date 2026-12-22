@@ -1,0 +1,15 @@
+partdown 2
+part "Table legs" {
+  material "PLA"
+  made by print
+  color "#70747a"
+  // Origin: floor, middle. Crossed tube legs at each end
+  body = sculpt([
+    limb([[-44, -24, 1.5], [-44, 22, 59]], d: 4.4),
+    limb([[44, -24, 1.5], [44, 22, 59]], d: 4.4),
+    limb([[-42.24, 24, 1.5], [-42.24, -22, 59]], d: 4.4),
+    limb([[42.24, 24, 1.5], [42.24, -22, 59]], d: 4.4),
+    limb([[-44, 0, 30], [44, 0, 30]], d: 3.6)
+  ], blend: 0.8, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

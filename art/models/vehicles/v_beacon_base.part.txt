@@ -1,0 +1,12 @@
+partdown 2
+part "Light bar" {
+  material "PLA"
+  made by print
+  color "#77777a"
+  // The bar under the warning lamps. The origin is its middle, on the roof; it runs along Y
+  sketch bar_plan on xy { bar = rect(15, 66, corner: 4) }
+  bar = extrude(bar_plan, 5)
+  sketch mid_plan on bar.top { box = rect(13, 18, corner: 2) }
+  box = extrude(mid_plan, 7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

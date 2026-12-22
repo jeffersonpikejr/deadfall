@@ -1,0 +1,15 @@
+partdown 2
+part "Broken headstone, fallen part" {
+  material "PLA"
+  made by print
+  color "#85857e"
+  // Drawn lying on its back, the face up; the broken edge is at -Y
+  sketch face on xy { outline = path([-26, 6], line([-26, 20]), line([-20, 20]), arc([20, 20], through: [0, 38]), line([26, 20]), line([26, -12]), line([19, -13]), line([12, -6]), line([4, -8]), line([-3, 0]), line([-12, -2]), line([-19, 5])) }
+  piece = extrude(face, 12)
+  rim = chamfer(edges(piece.top, piece.sides), 1.2)
+  sketch words on xy(12) {
+    rip = text("RIP", height: 14, font: bold, at: [0, 8], align: center)
+  }
+  letters = cut(words, depth: 2.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

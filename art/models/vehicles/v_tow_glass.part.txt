@@ -1,0 +1,11 @@
+partdown 2
+part "Tow truck windows" {
+  material "PLA"
+  made by print
+  color "#5a6a74"
+  // Same origin as the cab. The windscreen slopes 50 degrees
+  sketch s0 on xy(76) { outline = rect(74, 102, center: [33, 0], corner: 8) }
+  sketch s1 on xy(112) { outline = rect(44, 86, center: [17, 0], corner: 8) }
+  glass = loft([s0, s1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

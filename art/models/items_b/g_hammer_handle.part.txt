@@ -1,0 +1,11 @@
+partdown 2
+part "Claw hammer handle" {
+  material "PLA"
+  made by print
+  color "#cf9c58"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  handle = sculpt([
+    limb([[20, 0, 0], [50, 0, 0], [92, 0, 0]], d: [[14, 14, 12], [12, 12, 11], [13, 13, 11]])
+  ], blend: 2, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

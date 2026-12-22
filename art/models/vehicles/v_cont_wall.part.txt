@@ -1,0 +1,10 @@
+partdown 2
+part "Container front wall" {
+  material "PLA"
+  made by print
+  color "#8a5a4a"
+  // The corrugated front wall of v_container, with the same origin. It is a part of its own so that it can be painted lighter: it faces away from the sun
+  sketch wall_plan on xy(11) { wall = polygon([[-64, -40], [-64, -47], [-62, -47], [-59.4, -53], [-52.6, -53], [-50, -47], [-46, -47], [-43.4, -53], [-36.6, -53], [-34, -47], [-30, -47], [-27.4, -53], [-20.6, -53], [-18, -47], [-14, -47], [-11.4, -53], [-4.6, -53], [-2, -47], [2, -47], [4.6, -53], [11.4, -53], [14, -47], [18, -47], [20.6, -53], [27.4, -53], [30, -47], [34, -47], [36.6, -53], [43.4, -53], [46, -47], [50, -47], [52.6, -53], [59.4, -53], [62, -47], [64, -47], [64, -40]]) }
+  wall = extrude(wall_plan, 70)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

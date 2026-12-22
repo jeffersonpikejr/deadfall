@@ -1,0 +1,17 @@
+partdown 2
+part "Motorcycle helmet" {
+  material "PLA"
+  made by print
+  color "#8a3a34"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    ball([0, 1, 16], d: [26, 29.6, 27.6]),
+    ball([0, -5, 8], d: [20.4, 20, 14], blend: 3),
+    cut(ball([0, -15, 16.4], d: [24, 12, 9.4]), blend: 0.6),
+    cut(slab(rect(60, 60), 20, on: xy, at: [0, 0, -9]), blend: 0.6),
+    limb([[-7, 8, 27], [0, 12.6, 26], [7, 8, 27]], d: [1.6, 3, 1.6], blend: 1.2),
+    raise(limb([[-9, -10, 8], [0, -15, 6.6], [9, -10, 8]], d: 1.4), by: -0.8, blend: 0.9),
+    ball([12.4, -3, 16.6], d: [3, 5, 5], pair: true, blend: 0.5),
+    limb([[-3.4, -10.4, 24.4], [3.4, -10.4, 24.4]], d: [2, 2], blend: 0.6)
+  ], blend: 1.2, detail: 0.4)
+}

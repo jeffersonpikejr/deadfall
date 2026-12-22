@@ -1,0 +1,17 @@
+partdown 2
+part "Folded hood" {
+  material "PLA"
+  made by print
+  color "#a89f8c"
+  // Sits over the engine bay of v_wreck_nose, with the same origin. Bent up into a tent across the car
+  body = sculpt([
+    slab(rect(44, 60, corner: 4), 5, on: xy, round: 3, at: [13, 0, 45]),
+    slab(rect(27, 66, corner: 4), 4, on: xy, round: 3, at: [5, 1, 54], turn: [4 deg, -36 deg, 3 deg]),
+    slab(rect(25, 62, corner: 4), 4, on: xy, round: 3, at: [25, -1, 52], turn: [-5 deg, 40 deg, -5 deg]),
+    limb([[15, -31, 61], [16, 0, 62], [14, 31, 62]], d: 5),
+    raise(limb([[2, 14, 54], [8, 22, 58]], d: [10, 12]), by: -2.5, blend: 6),
+    raise(limb([[28, -16, 50], [22, -22, 54]], d: [10, 12]), by: -2.5, blend: 6),
+    raise(ball([0, 0, 40], d: [400, 400, 400]), by: 0.8, rough: 8)
+  ], blend: 1.6, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

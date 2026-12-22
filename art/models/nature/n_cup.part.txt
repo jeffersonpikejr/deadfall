@@ -1,0 +1,13 @@
+partdown 2
+part "Paper cup" {
+  material "PLA"
+  made by print
+  color "#c9c2b0"
+  // A takeaway cup on its side, mouth at +X; origin on the ground
+  cup = sculpt([
+    limb([[-10, 0, 6], [14, 0, 8.4]], d: [[2, 11.5, 11.5], [2, 17, 17]]),
+    cut(limb([[5, 0, 8], [20, 0, 8.6]], d: [[1, 12, 12], [1, 14.6, 14.6]]), blend: 0.3),
+    raise(ball([0, -4, 14], d: [12, 14, 8]), by: -1.6, blend: 4)
+  ], blend: 0.4, detail: 0.38)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

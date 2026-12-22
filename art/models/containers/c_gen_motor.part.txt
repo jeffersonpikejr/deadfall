@@ -1,0 +1,23 @@
+partdown 2
+part "Generator engine" {
+  material "PLA"
+  made by print
+  color "#8a8c8a"
+  // Origin: floor, middle. A finned engine block, a round alternator and a muffler
+  body = sculpt([
+    slab(rect(34, 34, corner: 3), 34, on: xy, round: 3, at: [-20, 0, 28]),
+    slab(rect(38, 38, corner: 3), 2.2, on: xy, round: 0.8, at: [-20, 0, 22]),
+    slab(rect(38, 38, corner: 3), 2.2, on: xy, round: 0.8, at: [-20, 0, 27]),
+    slab(rect(38, 38, corner: 3), 2.2, on: xy, round: 0.8, at: [-20, 0, 32]),
+    slab(rect(38, 38, corner: 3), 2.2, on: xy, round: 0.8, at: [-20, 0, 37]),
+    slab(rect(38, 38, corner: 3), 2.2, on: xy, round: 0.8, at: [-20, 0, 42]),
+    slab(circle(d: 38), 34, on: yz, round: 4, at: [17, 0, 28]),
+    raise(slab(circle(d: 44), 2, on: yz, at: [8, 0, 28]), by: 0.9, blend: 0.9),
+    raise(slab(circle(d: 44), 2, on: yz, at: [14, 0, 28]), by: 0.9, blend: 0.9),
+    raise(slab(circle(d: 44), 2, on: yz, at: [20, 0, 28]), by: 0.9, blend: 0.9),
+    raise(slab(circle(d: 44), 2, on: yz, at: [26, 0, 28]), by: 0.9, blend: 0.9),
+    slab(circle(d: 30), 8, on: xz, round: 3, at: [-20, -21, 26]),
+    slab(rect(70, 40, corner: 2), 5, on: xy, round: 1.5, at: [-2, 0, 10])
+  ], blend: 0.8, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

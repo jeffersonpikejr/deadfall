@@ -1,0 +1,10 @@
+partdown 2
+part "Disc" {
+  material "PLA"
+  made by print
+  color "#6a5040"
+  // A plain disc 10 mm across and 1 mm thick: coffee in a mug, a drain, a lid. The origin is its underside
+  sketch disc_plan on xy { disc = circle(d: 10) }
+  disc = extrude(disc_plan, 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

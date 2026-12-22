@@ -1,0 +1,16 @@
+partdown 2
+part "Brass pipe elbow" {
+  material "PLA"
+  made by print
+  color "#c8863c"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  elbow = sculpt([
+    limb([[74, 0, 0], [88, 0, 0]], d: 18.5),
+    ball([88, 1, 0], d: 21),
+    limb([[88, 0, 0], [88, 18, 0]], d: 18.5),
+    slab(ngon(6, across: 23), 8, on: yz, round: 2, at: [70, 0, 0]),
+    slab(ngon(6, across: 23), 8, on: xz, round: 2, at: [88, 24, 0]),
+    cut(limb([[88, 20, 0], [88, 40, 0]], d: 12), blend: 0.6)
+  ], blend: 1.6, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

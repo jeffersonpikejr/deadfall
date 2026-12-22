@@ -1,0 +1,10 @@
+partdown 2
+part "Binocular strap" {
+  material "PLA"
+  made by print
+  color "#a5713f"
+  // The origin is the middle of the hips; the neck is at z 41
+  solid = sculpt([
+    limb([[6.6, -14.6, 29], [9.6, -11.4, 37], [12.4, -3, 43.6], [12, 6, 44.6], [6, 14, 42], [0, 17.4, 40]], d: [[1.8, 2.6, 1.8]], pair: true)
+  ], blend: 0.3, detail: 0.36)
+}

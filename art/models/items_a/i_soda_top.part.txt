@@ -1,0 +1,14 @@
+partdown 2
+part "Drink can lid" {
+  material "PLA"
+  made by print
+  color "#c3c8cc"
+  // Origin at the middle of the can's base; the lid is at z 68
+  sketch half on xz { half = polygon([[0, 66], [20.5, 66], [21.5, 67.5], [21.5, 71], [20.5, 72], [18.5, 72], [17, 68.5], [0, 68.5]]) }
+  lid = revolve(half, axis: y)
+  sketch mouth_plan on xy(68.5) { mouth = ellipse(16, 11, center: [0, -9]) }
+  mouth = cut(mouth_plan, depth: 2)
+  sketch tab_plan on xy(68) { tab = slot(from: [0, -1], to: [0, 9], width: 11) - circle(d: 6, center: [0, 8]) }
+  tab = extrude(tab_plan, 3.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

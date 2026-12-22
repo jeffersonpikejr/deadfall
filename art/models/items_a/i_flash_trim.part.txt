@@ -1,0 +1,15 @@
+partdown 2
+part "Bezel, tail cap and switch of a flashlight" {
+  material "PLA"
+  made by print
+  color "#c9a53a"
+  // Origin at the flashlight's middle, lens toward +x
+  sketch half on xy {
+    bezel = polygon([[36, 13], [36, 19.5], [44, 19.5], [45, 18], [45, 14]])
+    tail = polygon([[-47, 7], [-47, 11], [-42, 11], [-42, 7]])
+  }
+  rings = revolve(half, axis: x)
+  sketch switch_plan on xy(7) { switch = slot(from: [-6, 0], to: [4, 0], width: 8) }
+  switch = extrude(switch_plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

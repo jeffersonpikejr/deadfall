@@ -1,0 +1,11 @@
+partdown 2
+part "Capsules in a blister strip" {
+  material "PLA"
+  made by print
+  color "#d8483c"
+  // Origin at the strip's middle, face toward -y
+  pills = sculpt([
+    ball([[-8.5, -4.5, 22], [8.5, -4.5, 22], [-8.5, -4.5, 7.5], [-8.5, -4.5, -7.5], [8.5, -4.5, -7.5], [-8.5, -4.5, -22], [8.5, -4.5, -22]], d: [11.5, 9, 11.5])
+  ], blend: 0.2, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

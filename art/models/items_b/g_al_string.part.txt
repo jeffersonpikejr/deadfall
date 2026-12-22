@@ -1,0 +1,16 @@
+partdown 2
+part "Alarm string" {
+  material "PLA"
+  made by print
+  color "#e8d6a8"
+  // Origin at the middle of the string, hanging in the xz plane
+  line = sculpt([
+    limb([[-92, 0, 34], [-58, 0, 10], [-20, 0, -3], [20, 0, -3], [58, 0, 10], [92, 0, 34]], d: 6),
+    ball([-55, 0, 8], d: 13),
+    ball([0, 0, -5], d: 13),
+    ball([55, 0, 8], d: 13),
+    limb([[-86, 0, 30], [-94, -2, 20], [-90, 0, 8]], d: 5),
+    limb([[86, 0, 30], [96, -2, 22], [92, 0, 8]], d: 5)
+  ], blend: 1.5, detail: 1.1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,16 @@
+partdown 2
+part "Desk frame" {
+  material "PLA"
+  made by print
+  color "#80807a"
+  // Origin: floor, middle. A right pedestal with three drawer bays, a left leg panel and a back panel
+  body = sculpt([
+    slab(rect(38, 52, corner: 1.5), 66, on: xy, round: 1.5, at: [35, 1, 37]),
+    cut(slab(rect(31, 60, corner: 0.5), 60, on: xz, at: [35, -20, 38]), blend: 0.4),
+    slab(rect(33, 44), 2.4, on: xy, round: 0.4, at: [35, 3, 29]),
+    slab(rect(33, 44), 2.4, on: xy, round: 0.4, at: [35, 3, 48.5]),
+    slab(rect(5, 50, corner: 1), 70, on: xy, round: 1.5, at: [-51, 1, 35]),
+    slab(rect(100, 44), 3, on: xz, round: 1, at: [0, 22, 48])
+  ], blend: 0.8, detail: 0.95)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

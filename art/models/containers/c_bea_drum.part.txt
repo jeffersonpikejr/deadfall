@@ -1,0 +1,25 @@
+partdown 2
+part "Fire drum" {
+  material "PLA"
+  made by print
+  color "#7c706a"
+  // Origin: floor, middle. A cut-down steel drum, open at the top, with rolled ribs and vent holes
+  body = sculpt([
+    slab(circle(d: 58), 50, on: xy, round: 2, at: [0, 0, 65]),
+    cut(slab(circle(d: 51), 50, on: xy, round: 2, at: [0, 0, 73]), blend: 0.8),
+    raise(slab(circle(d: 64), 3, on: xy, at: [0, 0, 89]), by: 1.4, blend: 1.6),
+    raise(slab(circle(d: 64), 3, on: xy, at: [0, 0, 43]), by: 1.2, blend: 1.6),
+    cut(limb([[32.48, 10.05, 49], [19.11, 5.91, 49]], d: 6), blend: 0.4),
+    cut(limb([[20.37, 27.22, 49], [11.98, 16.01, 49]], d: 6), blend: 0.4),
+    cut(limb([[0.48, 34, 49], [0.28, 20, 49]], d: 6), blend: 0.4),
+    cut(limb([[-19.59, 27.79, 49], [-11.53, 16.35, 49]], d: 6), blend: 0.4),
+    cut(limb([[-32.18, 10.96, 49], [-18.93, 6.45, 49]], d: 6), blend: 0.4),
+    cut(limb([[-32.48, -10.05, 49], [-19.11, -5.91, 49]], d: 6), blend: 0.4),
+    cut(limb([[-20.37, -27.22, 49], [-11.98, -16.01, 49]], d: 6), blend: 0.4),
+    cut(limb([[-0.48, -34, 49], [-0.28, -20, 49]], d: 6), blend: 0.4),
+    cut(limb([[19.59, -27.79, 49], [11.53, -16.35, 49]], d: 6), blend: 0.4),
+    cut(limb([[32.18, -10.96, 49], [18.93, -6.45, 49]], d: 6), blend: 0.4),
+    raise(ball([0, 0, 60], d: [400, 400, 400]), by: 0.6, rough: 9)
+  ], blend: 0.8, detail: 0.85)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "Dark inside of a jacket neck" {
+  material "PLA"
+  made by print
+  color "#5a5450"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  sketch plan on xy(4) { outline = ellipse(28, 22, center: [0, 34]) }
+  lining = extrude(plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

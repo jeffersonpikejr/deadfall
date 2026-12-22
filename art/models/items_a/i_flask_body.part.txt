@@ -1,0 +1,10 @@
+partdown 2
+part "Spirit bottle" {
+  material "PLA"
+  made by print
+  color "#cfe2e8"
+  // Origin at the middle of the base
+  sketch half on xz { half = path([0, 0], line([19, 0]), line([22, 3]), line([22, 48]), arc([9, 62], radius: 14, way: ccw), line([9, 68]), line([0, 68])) }
+  body = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

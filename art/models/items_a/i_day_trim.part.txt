@@ -1,0 +1,14 @@
+partdown 2
+part "Straps, loop and zip of a school backpack" {
+  material "PLA"
+  made by print
+  color "#56606c"
+  // Origin at the middle of the backpack's base
+  trim = sculpt([
+    limb([[-10, 6, 78], [-9, 6, 90], [9, 6, 90], [10, 6, 78]], d: [[8, 5, 6]]),
+    limb([[24, 14, 72], [37, 16, 58], [40, 14, 34], [31, 12, 8]], d: [[7, 11, 7]], pair: true),
+    limb([[-27, -13, 48], [-20, -15, 66], [0, -14, 74], [20, -15, 66], [27, -13, 48]], d: 4.6),
+    limb([[-20, -26, 33], [0, -28.4, 34], [20, -26, 33]], d: 4)
+  ], blend: 1, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Broken headstone, standing part" {
+  material "PLA"
+  made by print
+  color "#85857e"
+  // The face looks to -Y; the foot is at the origin
+  sketch face on xz { outline = polygon([[-27, 0], [-27, 33], [-19, 30], [-12, 23], [-3, 25], [4, 17], [13, 19], [20, 12], [27, 14], [27, 0]], corner: 0.8) }
+  stub = extrude(face, 13, both: true)
+  rim = chamfer(edges(stub.start + stub.end, stub.sides), 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

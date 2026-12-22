@@ -1,0 +1,14 @@
+partdown 2
+part "Food carton" {
+  material "PLA"
+  made by print
+  color "#b0803c"
+  // A cereal carton that stands on the origin: 22 wide, 8 deep, 32 tall, with its flaps open
+  sketch box_plan on xy { box_shape = rect(22, 8) - rect(20, 6) }
+  walls = extrude(box_plan, 31)
+  sketch floor_plan on xy { base_shape = rect(22, 8) }
+  base_plate = extrude(floor_plan, 24)
+  sketch flap_plan on yz(-10) { flap = polygon([[3, 30], [4, 30], [9.4, 35], [8.6, 35.8]]) }
+  flap = extrude(flap_plan, 20)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

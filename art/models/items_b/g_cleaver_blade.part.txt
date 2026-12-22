@@ -1,0 +1,11 @@
+partdown 2
+part "Kitchen cleaver blade" {
+  material "PLA"
+  made by print
+  color "#a4b1ba"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch plan on xy(-3) { outline = path([28, 11], line([44, 15]), line([98, 17]), arc([101, 14], radius: 3, way: cw), line([101, -26]), line([36, -26]), line([33, -10]), line([28, -9])) - circle(d: 8, center: [90, 7]) }
+  blade = extrude(plan, 6)
+  soft = chamfer(edges(blade.end, blade.sides), 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

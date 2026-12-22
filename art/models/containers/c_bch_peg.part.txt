@@ -1,0 +1,15 @@
+partdown 2
+part "Pegboard" {
+  material "PLA"
+  made by print
+  color "#a08a64"
+  // Origin: floor, middle of the bench. A drilled hardboard sheet in a batten frame along the back edge
+  body = sculpt([
+    slab(rect(112, 44), 2.6, on: xz, round: 0.6, at: [0, 25, 108]),
+    slab(rect(116, 5, corner: 0.6), 5.5, on: xz, round: 1, at: [0, 25, 130]),
+    slab(rect(5, 46, corner: 0.6), 5.5, on: xz, round: 1, at: [-55.5, 25, 108]),
+    slab(rect(5, 46, corner: 0.6), 5.5, on: xz, round: 1, at: [55.5, 25, 108]),
+    cut(slab(repeat(circle(d: 2.6), at: grid(center: [0, 107], count: [12, 4], step: [8.6, 9])), 20, on: xz, at: [0, 25, 0]), blend: 0.3)
+  ], blend: 0.5, detail: 0.75)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Pencil" {
+  material "PLA"
+  made by print
+  color "#b8923e"
+  // Lies along X, 26 mm long; the origin is its middle
+  sketch rod_plan on yz(-13) { rod = ngon(6, across: 2.6) }
+  rod = extrude(rod_plan, 22)
+  sketch tip_plan on yz(9) { tip = circle(d: 2.6) }
+  tip = extrude(tip_plan, 4.6, draft: 14 deg)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

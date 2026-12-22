@@ -1,0 +1,14 @@
+partdown 2
+part "Shin pad hard shell" {
+  material "PLA"
+  made by print
+  color "#e6eaec"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  shell = sculpt([
+    slab(polygon([[-14, 16], [14, 16], [13, -10], [9.5, -39], [-9.5, -39], [-13, -10]], corner: 6), 20, on: xy, round: 14, at: [0, 0, 13]),
+    raise(limb([[0, 8, 23], [0, -12, 24], [0, -32, 22]], d: 4.4), by: 2.2, blend: 2.4),
+    raise(limb([[-8, 8, 20], [-7.4, -12, 20], [-5.6, -30, 19]], d: 2), by: -1.8, blend: 1.4),
+    raise(limb([[8, 8, 20], [7.4, -12, 20], [5.6, -30, 19]], d: 2), by: -1.8, blend: 1.4)
+  ], blend: 1.5, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

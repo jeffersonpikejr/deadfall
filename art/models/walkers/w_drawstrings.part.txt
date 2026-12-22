@@ -1,0 +1,11 @@
+partdown 2
+part "Hood drawstrings" {
+  material "PLA"
+  made by print
+  color "#cfc8b4"
+  // The origin is the neck joint; the crown is near z 26 and the face looks to -y
+  shape = sculpt([
+    limb([[5, -9.4, 1], [6, -12, -4], [5, -12.6, -12]], d: [1.8, 1.8, 2.4]),
+    limb([[-5, -9.4, 1], [-6.4, -12.4, -3], [-7, -13, -8]], d: [1.8, 1.8, 2.4])
+  ], blend: 0.4, detail: 0.3)
+}

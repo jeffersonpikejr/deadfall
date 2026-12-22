@@ -1,0 +1,14 @@
+partdown 2
+part "Sledgehammer striking faces" {
+  material "PLA"
+  made by print
+  color "#c4ced5"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch plan on xz(-31) { face = polygon([[73.5, -6.5], [78, -10.5], [94, -10.5], [98.5, -6.5], [98.5, 6.5], [94, 10.5], [78, 10.5], [73.5, 6.5]]) }
+  face = extrude(plan, 8)
+  soft = chamfer(edges(face.start, face.sides), 2)
+  sketch plan2 on xz(23) { face2 = polygon([[73.5, -6.5], [78, -10.5], [94, -10.5], [98.5, -6.5], [98.5, 6.5], [94, 10.5], [78, 10.5], [73.5, 6.5]]) }
+  face2 = extrude(plan2, 8)
+  soft2 = chamfer(edges(face2.end, face2.sides), 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

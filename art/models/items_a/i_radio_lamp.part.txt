@@ -1,0 +1,11 @@
+partdown 2
+part "Lamp of an alarm radio" {
+  material "PLA"
+  made by print
+  color "#d8362c"
+  // Origin at the middle of the radio's base
+  lamp = sculpt([
+    ball([-14, 0, 55], d: [19, 19, 20])
+  ], blend: 0.5, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,18 @@
+partdown 2
+part "Altar cloth" {
+  material "PLA"
+  made by print
+  color "#c8c4b6"
+  // White linen over the altar; falls 30 down the front in soft folds and over both ends; in the altar's place
+  let fold = formula(x, w, h, is: limb([[x, -29, 82], [x, -31, 70], [x + 0.6, -32, 58 - h]], d: [[w, 4, 6], [w, 5, 6], [w * 1.1, 6.4, 6]]))
+  linen = sculpt([
+    slab(rect(110, 58, corner: 2), 3, on: xy, round: 2, at: [0, -0.5, 83.4]),
+    slab(rect(110, 28, corner: 1), 3, on: xz, round: 1.6, at: [0, -29, 70]),
+    slab(rect(56, 24, corner: 1), 3, on: yz, round: 1.6, at: [54.6, 0, 73], pair: true),
+    fold(-50, 9, 1), fold(-37, 8, 0), fold(-25, 9, 1.4), fold(-12, 7, 0.4), fold(1, 9, 1), fold(14, 8, 0), fold(26, 9, 1.6), fold(39, 7, 0.6), fold(50, 9, 1.2),
+    limb([[-44, 18, 85], [-20, 8, 85.4], [2, 20, 85]], d: [2.4, 3.4, 2.4], blend: 2),
+    limb([[46, -16, 85], [30, -4, 85.4], [20, 14, 85]], d: [2.4, 3.4, 2.4], blend: 2),
+    raise(ball([0, 0, 84], d: [200, 200, 60]), by: 0.4, rough: 8)
+  ], blend: 1.4, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

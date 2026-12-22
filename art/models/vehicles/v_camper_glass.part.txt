@@ -1,0 +1,12 @@
+partdown 2
+part "Camper windscreen" {
+  material "PLA"
+  made by print
+  color "#5a6a74"
+  // The windscreen and the cab side window. Same origin as the camper body
+  sketch side_plan on xz(4) { pane = polygon([[42, 79], [47.6, 78.6], [57.4, 53], [52, 52]], corner: 1.5) }
+  pane = extrude(side_plan, 44, down: true)
+  sketch door_plan on xz(18.6) { window = polygon([[29, 54], [29, 76], [41, 76], [49, 56], [47, 54]], corner: 2) }
+  window = extrude(door_plan, 8, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

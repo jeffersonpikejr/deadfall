@@ -1,0 +1,12 @@
+partdown 2
+part "Face shield frame and hinges" {
+  material "PLA"
+  made by print
+  color "#5a6068"
+  // Origin at the middle of the base, front toward -y
+  rim = sculpt([
+    group([limb([[0, 3, 48], [0, 3, 53]], d: [[79, 93, 30], [77, 90, 30]]), keep(slab(rect(120, 70), 9, on: xy, round: 3, at: [0, -45, 50]), blend: 1)]),
+    slab(circle(d: 17), 82, on: yz, round: 4, at: [0, -7, 47])
+  ], blend: 1, detail: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

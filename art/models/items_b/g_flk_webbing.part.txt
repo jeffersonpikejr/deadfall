@@ -1,0 +1,13 @@
+partdown 2
+part "Tan webbing on the olive body armor" {
+  material "PLA"
+  made by print
+  color "#c2a868"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  sketch plan on xy(17) {
+    rows = rect(50, 3.4, center: [0, 16.5], corner: 1) + rect(54, 3.4, center: [0, 9.6], corner: 1)
+    ties = repeat(rect(3.4, 10.4, corner: 1), at: [[-21, 13], [-10.5, 13], [0, 13], [10.5, 13], [21, 13]])
+  }
+  web = extrude(plan, 4.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

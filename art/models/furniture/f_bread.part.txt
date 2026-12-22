@@ -1,0 +1,15 @@
+partdown 2
+part "Stale loaf" {
+  material "PLA"
+  made by print
+  color "#a87c48"
+  // Half a loaf with two slices off it; the origin is the middle underneath
+  loaf = sculpt([
+    slab(polygon([[-7, 0], [7, 0], [7.6, 7], [8.6, 10], [5, 14], [-5, 14], [-8.6, 10], [-7.6, 7]], corner: 2.4), 19, on: yz, round: 3, at: [5, 0, 0]),
+    raise(limb([[0, -5, 14], [4, 5, 14]], d: 1.8), by: -1, blend: 1.6),
+    raise(limb([[7, -5, 14], [11, 5, 14]], d: 1.8), by: -1, blend: 1.6),
+    slab(polygon([[-7, 0], [7, 0], [7.6, 7], [8.6, 10], [5, 14], [-5, 14], [-8.6, 10], [-7.6, 7]], corner: 2.4), 3.4, on: yz, round: 1, at: [-9.5, 1, 1], turn: [0, -58 deg, 6 deg]),
+    raise(ball([0, 0, 6], d: [60, 40, 40]), by: 0.3, rough: 3)
+  ], blend: 0.4, detail: 0.3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

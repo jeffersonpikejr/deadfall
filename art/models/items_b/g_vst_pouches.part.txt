@@ -1,0 +1,18 @@
+partdown 2
+part "Pouches and shoulder buckles of the body armor" {
+  material "PLA"
+  made by print
+  color "#5578b8"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  pouches = sculpt([
+    slab(rect(15, 17, corner: 2.5), 12, on: xy, round: 5, at: [-17, -22, 17]),
+    slab(rect(15, 17, corner: 2.5), 12, on: xy, round: 5, at: [0, -22, 17.6]),
+    slab(rect(15, 17, corner: 2.5), 12, on: xy, round: 5, at: [17, -22, 17]),
+    slab(rect(16, 7, corner: 2), 15, on: xy, round: 3, at: [-17, -17, 17]),
+    slab(rect(16, 7, corner: 2), 15, on: xy, round: 3, at: [0, -17, 17.6]),
+    slab(rect(16, 7, corner: 2), 15, on: xy, round: 3, at: [17, -17, 17]),
+    slab(rect(12, 7.4, corner: 2), 8, on: xy, round: 3, at: [-13.4, 26, 16]),
+    slab(rect(12, 7.4, corner: 2), 8, on: xy, round: 3, at: [13.4, 26, 16])
+  ], blend: 0.4, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

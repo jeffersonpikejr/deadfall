@@ -1,0 +1,11 @@
+partdown 2
+part "Buckles of an army rucksack" {
+  material "PLA"
+  made by print
+  color "#d0b060"
+  // Origin at the middle of the rucksack's base
+  sketch plan on xz(29) { buckle = rect(13, 11, center: [15, 45], corner: 2) - rect(5.5, 4, center: [15, 45]) }
+  buckle = extrude(plan, 6)
+  other = mirror(buckle, across: yz)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Cup sleeve" {
+  material "PLA"
+  made by print
+  color "#7c5a42"
+  // A card sleeve round the cup; same origin
+  sleeve = sculpt([
+    limb([[-3.5, 0, 6.7], [6, 0, 7.6]], d: [[1.5, 14, 14], [1.5, 16.2, 16.2]]),
+    raise(ball([0, -4, 14], d: [12, 14, 8]), by: -1.6, blend: 4)
+  ], blend: 0.3, detail: 0.38)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

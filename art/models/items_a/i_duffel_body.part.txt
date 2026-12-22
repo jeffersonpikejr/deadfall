@@ -1,0 +1,16 @@
+partdown 2
+part "Duffel bag" {
+  material "PLA"
+  made by print
+  color "#56749a"
+  // Origin under the bag's middle, long side along x
+  bag = sculpt([
+    limb([[-33, 0, 23], [33, 0, 23]], d: [[14, 48, 46]]),
+    slab(circle(d: 47), 80, on: yz, round: 6, at: [0, 0, 23]),
+    raise(limb([[-16, -20, 36], [-12, -24, 18]], d: 5), by: -2.4, blend: 5),
+    raise(limb([[6, -18, 38], [8, -24, 22]], d: 5), by: -2.4, blend: 5),
+    raise(ball([0, 0, 47], d: [44, 26, 12]), by: -2.5, blend: 9),
+    raise(ball([0, 0, 20], d: [200, 200, 200]), by: 0.9, rough: 12)
+  ], blend: 3, detail: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

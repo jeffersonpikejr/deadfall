@@ -1,0 +1,11 @@
+partdown 2
+part "Kitchen knife handle" {
+  material "PLA"
+  made by print
+  color "#7a5238"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  handle = sculpt([
+    slab(polygon([[-24, 8], [-22, -11], [-14, -10], [0, -7.5], [16, -9], [25, -9], [25, 9], [0, 9]], corner: 4), 15, on: xy, round: 7)
+  ], blend: 1.5, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

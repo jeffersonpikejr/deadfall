@@ -1,0 +1,19 @@
+partdown 2
+part "Bandana tied over the hair" {
+  material "PLA"
+  made by print
+  color "#b04a3e"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    ball([0, 1.1, 17.2], d: [21, 22.6, 21]),
+    cut(ball([0, -9, 6], d: [44, 40, 24]), blend: 0.4),
+    cut(slab(rect(60, 60), 24, on: xy, turn: [-24 deg, 0 deg, 0 deg], at: [0, 9, 3]), blend: 0.5),
+    cut(slab(rect(60, 30), 60, on: xy, turn: [28 deg, 0 deg, 0 deg], at: [0, 24, 20]), blend: 0.5),
+    limb([[-2, -9.4, 22.6], [2, -9.4, 22.6]], d: [4.4, 4.4], blend: 0.8),
+    limb([[1.6, -9.8, 23], [4.6, -12.6, 25], [6.4, -13, 23.6]], d: [2, 3.6, 1.6], blend: 0.6),
+    limb([[-1.6, -9.8, 23], [-4, -12.8, 25], [-6.6, -13.2, 24.2]], d: [2, 3.6, 1.6], blend: 0.6),
+    raise(limb([[-1, -9, 24], [-5, -3, 26.6], [-7, 3, 24]], d: 1.2), by: -0.8, blend: 0.9),
+    raise(limb([[1, -9, 24], [4, -2, 27.2], [5, 4, 26]], d: 1.2), by: -0.8, blend: 0.9),
+    raise(ball([0, 0, 17], d: [44, 44, 44]), by: 0.3, rough: 2.4)
+  ], blend: 1, detail: 0.33)
+}

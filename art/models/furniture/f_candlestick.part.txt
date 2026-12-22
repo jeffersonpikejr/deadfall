@@ -1,0 +1,10 @@
+partdown 2
+part "Brass candlestick" {
+  material "PLA"
+  made by print
+  color "#b8943e"
+  // A turned stick with a drip pan; the origin is the middle of its foot; 22 mm tall
+  sketch half on xz { profile = polygon([[0, 0], [8, 0], [8, 1.6], [4, 4], [2.2, 7], [3.8, 9], [2.2, 11], [2.4, 16], [6.6, 18.6], [6.6, 20], [3, 20], [3, 22], [0, 22]]) }
+  stick = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

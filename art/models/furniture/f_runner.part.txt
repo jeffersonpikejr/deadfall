@@ -1,0 +1,16 @@
+partdown 2
+part "Linen runner" {
+  material "PLA"
+  made by print
+  color "#b8ae94"
+  // A cloth strip across a chest or an altar: 34 wide, hangs 14 down the front. The origin is the top's front edge
+  cloth = sculpt([
+    slab(rect(34, 46, corner: 1), 1.8, on: xy, round: 1, at: [0, 21, 0.9]),
+    slab(polygon([[-17, 2], [17, 2], [17, -11], [8.5, -16], [0, -11], [-8.5, -16], [-17, -11]], corner: 1), 2, on: xz, round: 1, at: [0, -1.2, 0]),
+    limb([[-16.4, -1.2, 0.6], [16.4, -1.2, 0.6]], d: 2.6),
+    raise(limb([[-13, 0, 2], [-13, 42, 2]], d: 1.6), by: 0.7, blend: 1),
+    raise(limb([[13, 0, 2], [13, 42, 2]], d: 1.6), by: 0.7, blend: 1),
+    raise(ball([0, 20, 0], d: [60, 90, 60]), by: 0.35, rough: 5)
+  ], blend: 0.8, detail: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

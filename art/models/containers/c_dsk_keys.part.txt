@@ -1,0 +1,22 @@
+partdown 2
+part "Keyboard" {
+  material "PLA"
+  made by print
+  color "#a8a08a"
+  // Origin: middle of its bottom
+  body = sculpt([
+    slab(rect(36, 13, corner: 1.5), 4, on: xy, round: 1.5, at: [0, 0, 2], turn: [4 deg, 0, 0]),
+    cut(slab(rect(32, 0.8), 3, on: xy, at: [0, -3, 4.6]), blend: 0.4),
+    cut(slab(rect(32, 0.8), 3, on: xy, at: [0, 0, 4.6]), blend: 0.4),
+    cut(slab(rect(32, 0.8), 3, on: xy, at: [0, 3, 4.6]), blend: 0.4),
+    cut(slab(rect(0.8, 9), 3, on: xy, at: [-14, 0, 4.6]), blend: 0.4),
+    cut(slab(rect(0.8, 9), 3, on: xy, at: [-10, 0, 4.6]), blend: 0.4),
+    cut(slab(rect(0.8, 9), 3, on: xy, at: [-6, 0, 4.6]), blend: 0.4),
+    cut(slab(rect(0.8, 9), 3, on: xy, at: [-2, 0, 4.6]), blend: 0.4),
+    cut(slab(rect(0.8, 9), 3, on: xy, at: [2, 0, 4.6]), blend: 0.4),
+    cut(slab(rect(0.8, 9), 3, on: xy, at: [6, 0, 4.6]), blend: 0.4),
+    cut(slab(rect(0.8, 9), 3, on: xy, at: [10, 0, 4.6]), blend: 0.4),
+    cut(slab(rect(0.8, 9), 3, on: xy, at: [14, 0, 4.6]), blend: 0.4)
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

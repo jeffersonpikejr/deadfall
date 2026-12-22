@@ -1,0 +1,21 @@
+partdown 2
+part "Dresser" {
+  material "PLA"
+  made by print
+  color "#7a5a3a"
+  // The origin is the floor under its middle; the front faces -Y; 95 mm tall
+  sketch case_plan on xy(6) { case_shape = rect(100, 48) }
+  case_body = extrude(case_plan, 83)
+  sketch top_plan on xy(89) { top_board = rect(108, 55, center: [0, -0.5], corner: 2) }
+  top_board = extrude(top_plan, 6)
+  top_edge = fillet(edges(top_board.top, top_board.sides), 1.6)
+  sketch foot_plan on xy { feet = repeat(rect(9, 9, corner: 1), at: grid(center: [0, 0], count: [2, 2], step: [88, 38])) }
+  feet = extrude(foot_plan, 8)
+  sketch bay_plan on xz(24) {
+    b1 = rect(92, 23, center: [0, 21])
+    b2 = rect(92, 23, center: [0, 47])
+    b3 = rect(92, 23, center: [0, 73])
+  }
+  bays = cut(bay_plan, depth: 40)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

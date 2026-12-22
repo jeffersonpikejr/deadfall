@@ -1,0 +1,14 @@
+partdown 2
+part "Strap buckles" {
+  material "PLA"
+  made by print
+  color "#a8a8a2"
+  // Origin: floor, middle. Bright ratchets on the straps
+  body = sculpt([
+    slab(rect(12, 14, corner: 1.5), 4, on: xy, round: 1.2, at: [-24, -12, 63]),
+    slab(rect(12, 14, corner: 1.5), 4, on: xy, round: 1.2, at: [24, -12, 63]),
+    limb([[-30, -19, 65], [-18, -19, 65]], d: 3),
+    limb([[18, -19, 65], [30, -19, 65]], d: 3)
+  ], blend: 0.8, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

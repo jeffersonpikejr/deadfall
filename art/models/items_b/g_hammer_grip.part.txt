@@ -1,0 +1,15 @@
+partdown 2
+part "Claw hammer rubber grip" {
+  material "PLA"
+  made by print
+  color "#c8402e"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  grip = sculpt([
+    limb([[-10, 0, 0], [4, 0, 0], [20, 0, 0], [38, 0, 0]], d: [[19, 20, 15], [17, 17, 15], [18.5, 19, 15], [15, 15.5, 14]]),
+    raise(slab(rect(40, 40), 2.6, on: yz, at: [2, 0, 0]), by: -1.6, blend: 1),
+    raise(slab(rect(40, 40), 2.6, on: yz, at: [10, 0, 0]), by: -1.6, blend: 1),
+    raise(slab(rect(40, 40), 2.6, on: yz, at: [18, 0, 0]), by: -1.6, blend: 1),
+    raise(slab(rect(40, 40), 2.6, on: yz, at: [26, 0, 0]), by: -1.6, blend: 1)
+  ], blend: 2, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

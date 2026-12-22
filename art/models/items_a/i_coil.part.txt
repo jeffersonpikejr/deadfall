@@ -1,0 +1,9 @@
+partdown 2
+part "Copper coil" {
+  material "PLA"
+  made by print
+  color "#cf7a3c"
+  // Origin at the coil's middle, axis along x
+  coil = tube(along: helix(d: 20, pitch: 6.4, turns: 5, about: x), d: 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

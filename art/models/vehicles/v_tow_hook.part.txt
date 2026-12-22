@@ -1,0 +1,15 @@
+partdown 2
+part "Tow hook" {
+  material "PLA"
+  made by print
+  color "#b05a38"
+  // A lifting hook with its swivel, lying flat. The origin is the middle of the swivel
+  sketch swivel_plan on xy { swivel = circle(d: 13) - circle(d: 4) }
+  swivel = extrude(swivel_plan, 7)
+  sketch hook_plan on xy {
+    hook = stroke([0, -4], spline([[0, -14], [9, -19], [13, -28], [6, -37], [-5, -36], [-9, -28]]), width: 7)
+  }
+  hook = extrude(hook_plan, 7)
+  soft = fillet(edges(hook.top, hook.sides), 1.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

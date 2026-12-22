@@ -1,0 +1,18 @@
+partdown 2
+part "Pickup bed liner" {
+  material "PLA"
+  made by print
+  color "#6a6a68"
+  // Lies on the floor of the pickup bed. The origin is the middle of its underside
+  sketch floor_plan on xy { floor = rect(97, 71.6, corner: 3) }
+  floor = extrude(floor_plan, 2)
+  sketch ribs_plan on floor.top { ribs = repeat(rect(92, 4), at: row(from: [0, -30], to: [0, 30], count: 7)) }
+  ribs = extrude(ribs_plan, 1.8)
+  // Wheel housings
+  sketch arch_plan on xz(36) { hump = circle(d: 46, center: [-6, -10]) }
+  humps = extrude(arch_plan, 9, down: true)
+  sketch arch_plan2 on xz(-36) { hump2 = circle(d: 46, center: [-6, -10]) }
+  humps2 = extrude(arch_plan2, 9)
+  flat = cut(below: xy(0))
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

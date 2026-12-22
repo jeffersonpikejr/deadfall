@@ -1,0 +1,16 @@
+partdown 2
+part "Vinyl roof" {
+  material "PLA"
+  made by print
+  color "#6a5a4a"
+  // Same origin as the coupe body. The vinyl top with its seams
+  body = sculpt([
+    slab(rect(42, 58, corner: 10), 8, on: xy, round: 7, at: [-18, 0, 64]),
+    ball([-18, 0, 65], d: [38, 52, 10], blend: 3),
+    limb([[-37, -24, 64.5], [-40, 0, 64.5], [-37, 24, 64.5]], d: 4),
+    raise(limb([[-37, -13, 69.5], [2, -13, 69.5]], d: 2), by: -1.2, blend: 1.4),
+    raise(limb([[-37, 13, 69.5], [2, 13, 69.5]], d: 2), by: -1.2, blend: 1.4),
+    raise(limb([[-26, 4, 69], [-12, -4, 69]], d: [8, 5]), by: -1.4, blend: 8)
+  ], blend: 2, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

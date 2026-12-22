@@ -1,0 +1,14 @@
+partdown 2
+part "Hatchback windows" {
+  material "PLA"
+  made by print
+  color "#5a6a74"
+  // Same origin as the hatchback body. The windscreen slopes 36 degrees; the open side has no glass
+  sketch s0 on xy(41) { outline = rect(132, 72, center: [-24, 0], corner: 12) }
+  sketch s1 on xy(67) { outline = rect(66, 56, center: [-24, 0], corner: 12) }
+  glass = loft([s0, s1])
+  // The open doorway
+  sketch door_plan on xz(50) { door = rect(48, 60, center: [6, 50]) }
+  door = cut(door_plan, depth: 28)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

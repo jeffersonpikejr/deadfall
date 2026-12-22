@@ -1,0 +1,18 @@
+partdown 2
+part "Bench slats" {
+  material "PLA"
+  made by print
+  color "#9a7850"
+  // Four boards along X, 112 mm long; the origin is the floor under the middle; the top is at z 45
+  sketch slat_plan on xy(39) {
+    s1 = rect(112, 8.6, center: [0, -16.8], corner: 1.4)
+    s2 = rect(111, 8.6, center: [-0.5, -5.6], corner: 1.4)
+    s3 = rect(112, 8.6, center: [0, 5.6], corner: 1.4)
+    s4 = rect(110, 8.6, center: [1, 16.8], corner: 1.4)
+  }
+  slats = extrude(slat_plan, 6)
+  slat_edges = fillet(edges(slats.top, slats.sides), 1.2)
+  sketch brace_plan on xy(35) { braces = repeat(rect(7, 40), at: [[-14, 0], [14, 0]]) }
+  braces = extrude(brace_plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

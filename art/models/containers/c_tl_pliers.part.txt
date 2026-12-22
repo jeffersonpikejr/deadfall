@@ -1,0 +1,13 @@
+partdown 2
+part "Pliers" {
+  material "PLA"
+  made by print
+  color "#a04840"
+  // Origin: middle, lying flat along X. The grips; the jaws are at +X
+  body = sculpt([
+    limb([[4, 0, 2.2], [-6, 4.6, 2.2], [-18, 4, 2.2]], d: [4, 4.6, 4.4]),
+    limb([[4, 0, 2.2], [-6, -4.6, 2.2], [-18, -4, 2.2]], d: [4, 4.6, 4.4]),
+    limb([[4, 0, 2.4], [15, 0, 2.4]], d: [8, 4.4])
+  ], blend: 1.2, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

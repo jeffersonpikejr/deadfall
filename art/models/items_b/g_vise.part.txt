@@ -1,0 +1,16 @@
+partdown 2
+part "Bench vise" {
+  material "PLA"
+  made by print
+  color "#3f7fb8"
+  // Origin on the bench top under the middle of the vise, jaws opening toward -y
+  vise = sculpt([
+    slab(circle(d: 26), 6, on: xy, round: 2, at: [0, 8, 3]),
+    slab(rect(17, 17, corner: 3), 16, on: xy, round: 3, at: [0, 9, 11]),
+    slab(rect(34, 9, corner: 2), 15, on: xy, round: 3, at: [0, 5, 21]),
+    slab(rect(34, 9, corner: 2), 15, on: xy, round: 3, at: [0, -16, 21]),
+    slab(rect(11, 34, corner: 2), 8, on: xy, round: 2, at: [0, -6, 13]),
+    slab(rect(18, 12, corner: 4), 7, on: xy, round: 3, at: [0, 15, 21])
+  ], blend: 1.5, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

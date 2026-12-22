@@ -1,0 +1,16 @@
+partdown 2
+part "Rolled tarp" {
+  material "PLA"
+  made by print
+  color "#6f7f86"
+  // A roll along Y, tied with two ropes. The origin is the middle of its underside
+  roll = sculpt([
+    limb([[0, -21, 8], [1, 0, 8.4], [0, 21, 8]], d: [[15, 10, 15], [17, 12, 17], [15, 10, 15]]),
+    raise(limb([[-7, -24, 10], [-5, 0, 14], [-7, 24, 11]], d: 2), by: -1.6, blend: 1.4),
+    raise(limb([[4, -24, 15], [6, 0, 14], [3, 24, 15]], d: 2), by: -1, blend: 1.4),
+    raise(slab(circle(d: 40), 3, on: xz, at: [0, -10, 8]), by: -1.4, blend: 2),
+    raise(slab(circle(d: 40), 3, on: xz, at: [0, 11, 8]), by: -1.4, blend: 2),
+    raise(ball([0, 0, 8], d: [40, 70, 40]), by: 0.5, rough: 5)
+  ], blend: 1, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Hammer head" {
+  material "PLA"
+  made by print
+  color "#8a8c8c"
+  // Origin: the hammer handle origin. A claw hammer head at +X
+  body = sculpt([
+    slab(rect(7, 10, corner: 1.4), 6.4, on: xy, round: 1.4, at: [17, -1, 3.4]),
+    slab(circle(d: 8), 5, on: xz, round: 1.2, at: [17, -9, 3.4]),
+    limb([[17, 4, 3.4], [17.5, 10, 3.4], [15, 15, 2.4]], d: [[7, 6, 5], [7, 6, 3.4], [6, 4, 2]])
+  ], blend: 1.4, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

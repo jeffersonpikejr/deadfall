@@ -1,0 +1,11 @@
+partdown 2
+part "Pale rubber sole" {
+  material "PLA"
+  made by print
+  color "#cfc8b8"
+  // The origin is the knee; the ankle is at z -22, the ground at z -28
+  solid = sculpt([
+    limb([[0, 4, -26.8], [0, -4, -26.8], [0, -9.6, -26.6]], d: [[10.6, 10.8, 2.6], [10.8, 9.6, 2.6], [11.2, 9.8, 3]]),
+    cut(slab(rect(60, 60), 10, on: xy, at: [0, 0, -33]), blend: 0.2)
+  ], blend: 0.6, detail: 0.4)
+}

@@ -1,0 +1,18 @@
+partdown 2
+part "Flower petals" {
+  material "PLA"
+  made by print
+  color "#c8b8d0"
+  // One open flower facing up; the origin is its middle
+  petals = sculpt([
+    ball([0, 0, 0.6], d: [4.4, 4.4, 3]),
+    ball([4, 0, 0.3], d: [6.4, 4, 1.6], turn: [-10 deg, -12 deg, 0 deg], blend: 0.3),
+    ball([2.5, 3.1, 0.3], d: [6.4, 4, 1.6], turn: [14 deg, -12 deg, 51 deg], blend: 0.3),
+    ball([-0.9, 3.9, 0.3], d: [6.4, 4, 1.6], turn: [-10 deg, -12 deg, 103 deg], blend: 0.3),
+    ball([-3.6, 1.7, 0.3], d: [6.4, 4, 1.6], turn: [14 deg, -12 deg, 154 deg], blend: 0.3),
+    ball([-3.6, -1.7, 0.3], d: [6.4, 4, 1.6], turn: [-10 deg, -12 deg, 206 deg], blend: 0.3),
+    ball([-0.9, -3.9, 0.3], d: [6.4, 4, 1.6], turn: [14 deg, -12 deg, 257 deg], blend: 0.3),
+    ball([2.5, -3.1, 0.3], d: [6.4, 4, 1.6], turn: [-10 deg, -12 deg, 309 deg], blend: 0.3)
+  ], blend: 0.6, detail: 0.28)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

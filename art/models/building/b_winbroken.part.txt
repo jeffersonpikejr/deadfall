@@ -1,0 +1,16 @@
+partdown 2
+part "Broken window glass" {
+  material "PLA"
+  made by print
+  color "#8ab4c4"
+  // What is left in a smashed frame
+  sketch plan on xz {
+    a = polygon([[-49, 42], [-30, 42], [-41, 60], [-49, 74]])
+    b = polygon([[-20, 42], [-8, 42], [-15, 54]])
+    c = polygon([[49, 96], [49, 66], [40, 82], [28, 96]])
+    d = polygon([[-12, 96], [-4, 82], [2, 96]])
+    e = polygon([[20, 42], [34, 58], [49, 42]])
+  }
+  shards = extrude(plan, 1.5, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

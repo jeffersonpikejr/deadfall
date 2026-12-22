@@ -1,0 +1,14 @@
+partdown 2
+part "Tool chest lid" {
+  material "PLA"
+  made by print
+  color "#a04840"
+  // Origin: the back hinge. It reaches to y -49 and is hollow under
+  body = sculpt([
+    slab(rect(86, 50, corner: 4), 10, on: xy, round: 3, at: [0, -24.5, 5]),
+    cut(slab(rect(78, 42, corner: 2), 10, on: xy, round: 1, at: [0, -24.5, -0.6]), blend: 0.5),
+    raise(slab(rect(66, 30, corner: 5), 4, on: xy, at: [0, -24.5, 10]), by: -1.4, blend: 2),
+    raise(ball([26, -34, 10], d: [16, 12, 8]), by: -1, blend: 5)
+  ], blend: 0.8, detail: 0.85)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

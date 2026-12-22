@@ -1,0 +1,11 @@
+partdown 2
+part "Helmet visor pivots" {
+  material "PLA"
+  made by print
+  color "#e8ecee"
+  // Origin at the middle of the base, front toward -y
+  pivots = sculpt([
+    slab(circle(d: 13), 75, on: yz, round: 3, at: [0, -6, 40])
+  ], blend: 1, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

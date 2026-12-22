@@ -1,0 +1,10 @@
+partdown 2
+part "Street lamp post" {
+  material "PLA"
+  made by print
+  color "#6f7a74"
+  // A cast base and a tapered pole; the foot is at the origin
+  sketch half on xz { outline = polygon([[0, 3], [13, 3], [13, 8], [10, 10], [8.6, 20], [9.6, 22], [6, 26], [4.6, 30], [3.6, 84], [5.4, 85], [5.4, 90], [3.4, 92], [2.4, 95], [0, 96]]) }
+  post = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

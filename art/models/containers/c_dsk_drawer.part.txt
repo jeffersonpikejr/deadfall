@@ -1,0 +1,14 @@
+partdown 2
+part "Desk drawer" {
+  material "PLA"
+  made by print
+  color "#80807a"
+  // Origin: bottom middle of its front face, which faces -Y. An open tray
+  body = sculpt([
+    slab(rect(31, 17.6, corner: 1), 3.4, on: xz, round: 1.5, at: [0, -1.7, 9]),
+    slab(rect(28, 40, corner: 0.5), 14, on: xy, round: 0.6, at: [0, 20, 7.5]),
+    cut(slab(rect(24, 36, corner: 0.5), 20, on: xy, round: 0.6, at: [0, 20, 13]), blend: 0.4),
+    slab(rect(15, 3, corner: 1), 4, on: xz, round: 1.4, at: [0, -4, 11])
+  ], blend: 0.8, detail: 0.75)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

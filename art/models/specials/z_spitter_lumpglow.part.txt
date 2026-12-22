@@ -1,0 +1,13 @@
+partdown 2
+part "Glowing heads on the lumps" {
+  material "PLA"
+  made by print
+  color "#b8e060"
+  // The thin bright skin at the top of each lump; the origin is the middle of the hips
+  heads = sculpt([
+    ball([3.27, 17.1, 44.64], d: [8.36, 8.36, 7.98]),
+    ball([-8.9, 15.73, 41.97], d: [5.94, 5.94, 5.67]),
+    ball([14.4, 14.53, 39.51], d: [5.06, 5.06, 4.83]),
+    ball([-1.22, 23.83, 34.79], d: [3.96, 3.96, 3.78])
+  ], blend: 0.2, detail: 0.35)
+}

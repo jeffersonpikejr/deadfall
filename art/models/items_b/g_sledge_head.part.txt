@@ -1,0 +1,13 @@
+partdown 2
+part "Sledgehammer head" {
+  material "PLA"
+  made by print
+  color "#76838c"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch plan on xz(-24) { block = polygon([[72, -7], [77, -12], [95, -12], [100, -7], [100, 7], [95, 12], [77, 12], [72, 7]]) }
+  block = extrude(plan, 48)
+  sketch waist_plan on xy { waist = rect(5, 20, center: [71, 0], corner: 2) + rect(5, 20, center: [101, 0], corner: 2) }
+  waist = cut(waist_plan)
+  soft = fillet(edges(waist, block.sides), 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

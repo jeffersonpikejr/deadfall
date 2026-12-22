@@ -1,0 +1,10 @@
+partdown 2
+part "Reflective band, upper sleeve" {
+  material "PLA"
+  made by print
+  color "#c8c84a"
+  // The origin is the shoulder; the elbow is at z -18. The left arm: its outside is +x
+  solid = sculpt([
+    limb([[0.6, 0, -10], [0.5, 0, -14.4]], d: [[13.6, 13.6, 1.4], [13.2, 13.2, 1.4]])
+  ], blend: 0.4, detail: 0.4)
+}

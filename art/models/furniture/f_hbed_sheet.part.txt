@@ -1,0 +1,16 @@
+partdown 2
+part "Hospital blanket" {
+  material "PLA"
+  made by print
+  color "#a9b8bc"
+  // Tucked over the lower half of the hospital bed, turned down at the top; in the bed's place
+  cover = sculpt([
+    slab(rect(71, 50, center: [0, -23], corner: 5), 11, on: xy, round: 5, at: [0, 0, 43]),
+    slab(rect(48, 16, corner: 2), 3.4, on: yz, round: 2.4, at: [35.6, -24, 36], turn: [0, -4 deg, 0], pair: true),
+    limb([[-35, 1, 48], [-12, 3, 50], [12, 0, 50], [35, 2, 48]], d: [[7, 12, 5], [7, 13, 6], [7, 12, 6], [7, 12, 5]], blend: 1),
+    limb([[-30, -10, 48], [-6, -16, 49.4], [22, -12, 48]], d: [4, 6, 4], blend: 4),
+    limb([[30, -26, 48], [6, -32, 49.4], [-20, -44, 48]], d: [4, 6, 4], blend: 4),
+    raise(ball([0, 0, 46], d: [200, 200, 80]), by: 0.7, rough: 8)
+  ], blend: 1.4, detail: 0.75)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

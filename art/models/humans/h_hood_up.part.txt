@@ -1,0 +1,18 @@
+partdown 2
+part "Hood, worn up" {
+  material "PLA"
+  made by print
+  color "#5e6058"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    ball([0, 2.4, 16.6], d: [24.6, 26.4, 25]),
+    limb([[0, 4, 0], [0, 3.4, 8]], d: [[19, 17, 8], [21, 20, 8]], blend: 2.6),
+    limb([[-8.8, -7, 5], [-11, -5.6, 14], [-7.4, -3.4, 24.4], [0, -2.4, 28], [7.4, -3.4, 24.4], [11, -5.6, 14], [8.8, -7, 5]], d: [3.4, 3.6, 3.8, 4.2, 3.8, 3.6, 3.4], blend: 1.4),
+    cut(ball([0, -14.6, 15], d: [19, 25, 25]), blend: 0.8),
+    raise(slab(rect(1.2, 40), 60, on: xz, at: [0, 0, 20]), by: 0.7, blend: 0.8),
+    raise(limb([[4, 13, 24], [7, 10, 16], [6, 8, 6]], d: 1.5), by: -0.8, blend: 1.2),
+    raise(limb([[-4, 13, 22], [-8, 9, 14], [-7, 8, 6]], d: 1.5), by: -0.8, blend: 1.2),
+    limb([[0, 13, 23], [0, 16.4, 20.6]], d: [7, 3], blend: 2),
+    raise(ball([0, 0, 14], d: [50, 50, 50]), by: 0.35, rough: 3)
+  ], blend: 2, detail: 0.36)
+}

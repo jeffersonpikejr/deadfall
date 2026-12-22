@@ -1,0 +1,17 @@
+partdown 2
+part "Muffler" {
+  material "PLA"
+  made by print
+  color "#8a6a54"
+  // Origin: floor, middle of the generator. A rusty muffler at the right end
+  body = sculpt([
+    slab(circle(d: 15), 34, on: xz, round: 4, at: [36, 4, 42]),
+    limb([[36, 22, 44], [38, 28, 50]], d: 5),
+    cut(slab(rect(10, 1.6), 8, on: xy, at: [36, -6, 50]), blend: 0.4),
+    cut(slab(rect(10, 1.6), 8, on: xy, at: [36, -1, 50]), blend: 0.4),
+    cut(slab(rect(10, 1.6), 8, on: xy, at: [36, 4, 50]), blend: 0.4),
+    cut(slab(rect(10, 1.6), 8, on: xy, at: [36, 9, 50]), blend: 0.4),
+    cut(slab(rect(10, 1.6), 8, on: xy, at: [36, 14, 50]), blend: 0.4)
+  ], blend: 0.8, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Newspaper sheet" {
+  material "PLA"
+  made by print
+  color "#cfc8b4"
+  // An open sheet with a fold down the middle and one lifted corner; it lies flat
+  sheet = sculpt([
+    slab(polygon([[-24, -16], [-1, -17], [0, 17], [-23, 16]], corner: 0.6), 1.5, on: xy, round: 0.5, at: [0, 0, 1.6], turn: [0, 7 deg, 0]),
+    slab(polygon([[0, -17], [24, -15], [25, 17], [0, 17]], corner: 0.6), 1.5, on: xy, round: 0.5, at: [0, 0, 1.6], turn: [0, -8 deg, 0]),
+    raise(ball([24, 15, 3], d: [18, 18, 14]), by: 2.4, blend: 7),
+    raise(limb([[-20, 8, 3], [-8, 2, 3], [-3, -14, 3]], d: 2), by: 0.9, blend: 2)
+  ], blend: 0.4, detail: 0.42)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

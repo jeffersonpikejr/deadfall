@@ -1,0 +1,17 @@
+partdown 2
+part "Overstuffed pack" {
+  material "PLA"
+  made by print
+  color "#8a6a4a"
+  // The origin is the middle of the hips; the neck is at z 41
+  solid = sculpt([
+    ball([0, 22, 20], d: [31, 22, 36]),
+    slab(rect(25, 28, corner: 7), 18, on: xz, round: 9, turn: [4 deg, 3 deg, 0 deg], at: [1, 21, 22]),
+    ball([-3, 21, 39], d: [21, 18, 13], blend: 2),
+    slab(rect(12, 13, corner: 3), 8, on: xz, round: 4.6, turn: [0 deg, -5 deg, 0 deg], at: [-6, 32, 12], blend: 0.6),
+    raise(limb([[-14, 20, 37], [0, 14, 41], [13, 20, 36], [0, 31, 36], [-14, 20, 37]], d: 1.6), by: -1.4, blend: 1.2),
+    raise(limb([[8, 24, 38], [11, 30, 26], [8, 31, 14]], d: 1.8), by: -0.9, blend: 1.4),
+    raise(limb([[-8, 16, 45], [-3, 22, 46], [3, 20, 45]], d: 1.6), by: -0.8, blend: 1.2),
+    raise(ball([0, 20, 22], d: [70, 60, 80]), by: 0.7, rough: 3.6)
+  ], blend: 2.4, detail: 0.44)
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Mug" {
+  material "PLA"
+  made by print
+  color "#b0563f"
+  // The origin is the middle of its foot; the handle points +X
+  sketch cup_plan on xy { cup = circle(d: 13) }
+  cup = extrude(cup_plan, 14)
+  sketch bore_plan on cup.top { bore = circle(d: 10) }
+  bore = cut(bore_plan, depth: 9)
+  lip_round = fillet(edges(cup.top), 0.6)
+  ear = tube(along: [[5, 0, 11.5], [11.5, 0, 11.5], [11.5, 0, 3.5], [5, 0, 3.5]], d: 3, bend: 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

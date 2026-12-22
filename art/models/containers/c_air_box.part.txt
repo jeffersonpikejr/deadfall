@@ -1,0 +1,26 @@
+partdown 2
+part "Airdrop crate" {
+  material "PLA"
+  made by print
+  color "#b0683a"
+  // Origin: floor, middle. A molded cargo box, open at the top
+  body = sculpt([
+    slab(rect(86, 62, corner: 5), 48, on: xy, round: 3, at: [0, 0, 27]),
+    cut(slab(rect(74, 50, corner: 3), 60, on: xy, round: 1, at: [0, 0, 36]), blend: 0.6),
+    raise(slab(rect(9, 36, corner: 2), 5, on: xz, at: [-27, -31, 26]), by: 1.6, blend: 1.8),
+    raise(slab(rect(9, 36, corner: 2), 5, on: xz, at: [-9, -31, 26]), by: 1.6, blend: 1.8),
+    raise(slab(rect(9, 36, corner: 2), 5, on: xz, at: [9, -31, 26]), by: 1.6, blend: 1.8),
+    raise(slab(rect(9, 36, corner: 2), 5, on: xz, at: [27, -31, 26]), by: 1.6, blend: 1.8),
+    raise(slab(rect(9, 36, corner: 2), 5, on: yz, at: [43, -16, 26]), by: 1.6, blend: 1.8),
+    raise(slab(rect(9, 36, corner: 2), 5, on: yz, at: [43, 0, 26]), by: 1.6, blend: 1.8),
+    raise(slab(rect(9, 36, corner: 2), 5, on: yz, at: [43, 16, 26]), by: 1.6, blend: 1.8),
+    raise(slab(rect(9, 36, corner: 2), 5, on: yz, at: [-43, -16, 26]), by: 1.6, blend: 1.8),
+    raise(slab(rect(9, 36, corner: 2), 5, on: yz, at: [-43, 0, 26]), by: 1.6, blend: 1.8),
+    raise(slab(rect(9, 36, corner: 2), 5, on: yz, at: [-43, 16, 26]), by: 1.6, blend: 1.8),
+    slab(rect(90, 66, corner: 5), 5, on: xy, round: 2, at: [0, 0, 48]),
+    cut(slab(rect(74, 50, corner: 3), 60, on: xy, round: 1, at: [0, 0, 36]), blend: 0.6),
+    slab(rect(12, 62, corner: 1), 6, on: xy, round: 1.5, at: [-30, 0, 3]),
+    slab(rect(12, 62, corner: 1), 6, on: xy, round: 1.5, at: [30, 0, 3])
+  ], blend: 0.8, detail: 0.95)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

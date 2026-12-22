@@ -1,0 +1,11 @@
+partdown 2
+part "Door post" {
+  material "PLA"
+  made by print
+  color "#8c8676"
+  // One post of an opening, 12 mm wide
+  sketch plan on xy { post = rect(12, 44, corner: 1.5) }
+  post = extrude(plan, 100)
+  rim = fillet(edges(post.top, post.sides), 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

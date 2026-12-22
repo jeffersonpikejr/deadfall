@@ -1,0 +1,25 @@
+partdown 2
+part "Shoulder guard" {
+  material "PLA"
+  made by print
+  color "#565c62"
+  // Three overlapping plates capped over the shoulder; origin at the shoulder
+  pad = sculpt([
+    group([
+    ball([1.4, 0, -1], d: [19, 20.5, 17]),
+    cut(slab(rect(60, 60), 30, on: xy, at: [0, 0, -19.4]), blend: 0.4),
+    raise(limb([[1, -9, 3], [4, 0, 8.6], [1, 9, 3]], d: 2), by: 0.9, blend: 1)
+  ], blend: 0.8),
+    group([
+    ball([2, 0, -6.6], d: [18.4, 20, 15]),
+    cut(slab(rect(60, 60), 30, on: xy, at: [0, 0, -24]), blend: 0.4)
+  ], blend: 0.4),
+    group([
+    ball([1.6, 0, -11], d: [16.6, 18, 14]),
+    cut(slab(rect(60, 60), 30, on: xy, at: [0, 0, -28.6]), blend: 0.4)
+  ], blend: 0.4),
+    cut(ball([-9.4, 0, -6], d: [9, 30, 40]), blend: 1),
+    raise(limb([[3, -8, 2], [6, -3, 6]], d: 1.6), by: -0.8, blend: 0.8),
+    raise(ball([0, 0, 20], d: [200, 200, 200]), by: 0.25, rough: 3)
+  ], blend: 0.3, detail: 0.35)
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Binoculars" {
+  material "PLA"
+  made by print
+  color "#5a5c58"
+  // The origin is the middle of the hips; the neck is at z 41
+  solid = sculpt([
+    limb([[4, -15.4, 30.4], [4.2, -16.8, 22]], d: [5.6, 5], pair: true),
+    limb([[4.2, -16.8, 22.6], [4.3, -17.1, 19.6]], d: [7, 7.4], pair: true, blend: 0.5),
+    limb([[-3, -16, 27.4], [3, -16, 27.4]], d: [[3, 3, 5]], blend: 0.6),
+    ball([0, -15.8, 29.6], d: [2.6, 3.4, 2.6], blend: 0.3),
+    raise(slab(rect(30, 40), 1, on: xy, at: [0, -16, 24.6]), by: -0.5, blend: 0.6)
+  ], blend: 0.8, detail: 0.32)
+}

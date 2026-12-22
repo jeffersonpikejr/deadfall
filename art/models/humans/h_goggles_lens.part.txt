@@ -1,0 +1,10 @@
+partdown 2
+part "Goggle lenses" {
+  material "PLA"
+  made by print
+  color "#7fa0a0"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    ball([5.4, -11.2, 23.9], d: [6.2, 4.4, 6.2], turn: [-25 deg, 0 deg, 18 deg], pair: true)
+  ], blend: 0.2, detail: 0.28)
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Price strips" {
+  material "PLA"
+  made by print
+  color "#c0b894"
+  // The price rails on the front edge of each shelf, with a few tags; in the rack's place
+  sketch low_plan on xz(46) { low_rail = rect(112, 6, center: [0, 9]) }
+  low_rail = extrude(low_plan, 2)
+  sketch mid_plan on xz(18) { mid_rail = rect(108, 6, center: [0, 42]) }
+  mid_rail = extrude(mid_plan, 2)
+  sketch high_plan on xz(-4) { high_rail = rect(108, 6, center: [0, 74]) }
+  high_rail = extrude(high_plan, 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

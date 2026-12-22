@@ -1,0 +1,12 @@
+partdown 2
+part "Wooden pole" {
+  material "PLA"
+  made by print
+  color "#a08c68"
+  // A pole along X, 90 mm long, middle at the origin
+  pole = sculpt([
+    limb([[-45, 0, 0], [0, 0.6, 0], [45, 0, 0]], d: [5, 5.4, 4.6]),
+    ball([-45, 0, 0], d: [5, 6.4, 6.4])
+  ], blend: 0.6, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

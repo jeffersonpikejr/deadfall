@@ -1,0 +1,10 @@
+partdown 2
+part "Spirit bottle label" {
+  material "PLA"
+  made by print
+  color "#2f62b0"
+  // Origin at the middle of the base
+  sketch half on xz { half = polygon([[20, 10], [23, 10], [23, 42], [20, 42]]) }
+  label = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

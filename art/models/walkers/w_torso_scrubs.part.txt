@@ -1,0 +1,26 @@
+partdown 2
+part "Scrub top" {
+  material "PLA"
+  made by print
+  color "#4f8a88"
+  // The origin is the middle of the hips; the neck is at z 41
+  shape = sculpt([
+    limb([[0, 0, -7], [0, 0.5, 12], [0, 1, 30], [0, 1.5, 39]], d: [[32, 22.6, 8], [28, 19, 14], [32, 20, 16], [25, 15, 9]]),
+    limb([[9, 1.5, 38.5], [16.5, 1, 36.4]], d: [11, 12], pair: true, blend: 3),
+    ball([0, 5.5, 32], d: [26, 11, 17], blend: 4),
+    ball([5.6, -6.4, 27.5], d: [11, 9, 11], pair: true, blend: 3),
+    raise(limb([[12, 8, 30], [4, 11, 20], [8, 10, 2], [7, 11.6, -10]], d: 2.4), by: -1, blend: 1.8),
+    raise(limb([[-13, 7, 26], [-6, 10, 14], [-9, 10, -10]], d: 2.4), by: -1, blend: 1.8),
+    raise(limb([[-13, -7, 20], [-6, -10, 8], [-8, -11, -10]], d: 2.4), by: -1, blend: 1.8),
+    raise(limb([[-13, 6, 37], [0, 11.4, 35.6], [13, 6, 37]], d: 1.4), by: -0.6, blend: 0.8),
+    raise(slab(polygon([[-9, 47], [9, 47], [0, 26]]), 20, on: xz, at: [0, -12, 0]), by: 0.8, blend: 0.8),
+    cut(slab(polygon([[-6.4, 47], [6.4, 47], [0, 31]]), 20, on: xz, at: [0, -11, 0]), blend: 0.6),
+    cut(ball([0, 1.5, 46.5], d: [12, 11, 9]), blend: 0.6),
+    limb([[-6.2, 0, 43.6], [-4.6, 6.4, 43.6], [0, 8.2, 43.4], [4.6, 6.4, 43.6], [6.2, 0, 43.6]], d: 2.2, blend: 0.8),
+    slab(rect(9, 10, corner: 1), 2, on: xz, round: 0.8, at: [-8, -11.4, 8], turn: [4 deg, 0, 0], blend: 0.5),
+    cut(slab(rect(80, 20), 80, on: xz, at: [0, 0, -19]), blend: 0.6),
+    cut(slab(polygon([[13.4, -12], [18, -12], [16, 3]]), 40, on: xz, pair: true), blend: 0.5),
+    cut(slab(polygon([[-9, 22], [-4, 23], [2, 15], [-3, 16]]), 8, on: xz, at: [0, 13, 0]), blend: 0.4),
+    raise(ball([0, 0, 20], d: [60, 40, 70]), by: 0.5, rough: 5)
+  ], blend: 4, detail: 0.45)
+}

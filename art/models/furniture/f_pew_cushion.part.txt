@@ -1,0 +1,14 @@
+partdown 2
+part "Pew cushion" {
+  material "PLA"
+  made by print
+  color "#8c4a48"
+  // A long seat pad, exactly 128 mm wide, in the pew's place
+  sketch side_plan on yz(-64) { pad = polygon([[-15, 43], [17, 45], [18, 48.4], [15.4, 51], [-13, 49.6], [-15, 47.6]], corner: 1.4) }
+  pad = extrude(side_plan, 128)
+  sketch button_plan on xy(52) { buttons = repeat(circle(d: 5), at: row(from: [-48, 5], to: [48, 5], count: 4)) }
+  buttons = cut(button_plan, depth: 3.4)
+  sketch seam_plan on xy(52) { seams = repeat(rect(1.6, 60), at: row(from: [-32, 5], to: [32, 5], count: 3)) }
+  seams = cut(seam_plan, depth: 2.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Brass padlock" {
+  material "PLA"
+  made by print
+  color "#b8983e"
+  // Origin: middle of its back, on the hasp. It hangs toward -Y
+  body = sculpt([
+    slab(rect(19, 17, corner: 3), 8, on: xz, round: 2.5, at: [0, -5, -3]),
+    cut(slab(circle(d: 4.4), 4, on: xz, at: [0, -9, -3]), blend: 0.4),
+    raise(slab(rect(16, 1.6), 3, on: xz, at: [0, -9, 3]), by: -0.8, blend: 0.8),
+    raise(slab(rect(16, 1.6), 3, on: xz, at: [0, -9, -9]), by: -0.8, blend: 0.8)
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

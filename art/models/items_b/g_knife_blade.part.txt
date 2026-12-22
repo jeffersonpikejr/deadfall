@@ -1,0 +1,11 @@
+partdown 2
+part "Kitchen knife blade" {
+  material "PLA"
+  made by print
+  color "#aab6be"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch plan on xy(-2.5) { outline = path([24, 9.5], line([66, 9]), spline([[84, 6], [101, -5]]), spline([[90, -10], [74, -14.5], [54, -17.5], [34, -19]]), line([31, -18]), line([30, -9.5]), line([24, -9.5])) }
+  blade = extrude(plan, 5)
+  soft = chamfer(edges(blade.end, blade.sides), 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

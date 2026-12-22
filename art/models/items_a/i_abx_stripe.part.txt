@@ -1,0 +1,12 @@
+partdown 2
+part "Green band of a medicine box" {
+  material "PLA"
+  made by print
+  color "#3f9a5a"
+  // Origin at the middle of the box's base
+  sketch plan on xz { band = rect(51.4, 20, center: [0, 14]) }
+  band = extrude(plan, 27.4, both: true)
+  sketch cross_plan on xz(12) { cross = rect(24, 8.5, center: [0, 48]) + rect(8.5, 24, center: [0, 48]) }
+  cross = extrude(cross_plan, 2.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

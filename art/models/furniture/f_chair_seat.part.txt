@@ -1,0 +1,15 @@
+partdown 2
+part "Chair seat pad" {
+  material "PLA"
+  made by print
+  color "#a05a44"
+  // A worn vinyl pad on the chair, in the chair's place
+  pad = sculpt([
+    slab(rect(42, 39, corner: 7), 7, on: xy, round: 6, at: [0, -1, 47.4]),
+    limb([[-20, -20, 47], [0, -20.6, 47], [20, -20, 47], [21, 0, 47], [19, 17, 47], [0, 18, 47], [-19, 17, 47], [-21, 0, 47], [-20, -20, 47]], d: 2.2, blend: 0.4),
+    raise(ball([0, -1, 51], d: [28, 26, 8]), by: -1.6, blend: 9),
+    raise(limb([[6, -14, 51], [10, -4, 51], [7, 6, 51]], d: 1.6), by: -1.4, blend: 1.4),
+    raise(ball([0, 0, 48], d: [80, 80, 30]), by: 0.4, rough: 6)
+  ], blend: 0.5, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

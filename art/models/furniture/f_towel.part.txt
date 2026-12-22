@@ -1,0 +1,14 @@
+partdown 2
+part "Bath towel" {
+  material "PLA"
+  made by print
+  color "#8f9c94"
+  // Hangs over the front rim of the tub; the origin is the top of the rim
+  let strand = formula(x, a, is: limb([[x, 13, -20 + a], [x, 9, -8], [x, 5, 1.6], [x, 0, 4.4], [x, -5, 2], [x + a * 0.4, -8, -10], [x + a * 0.4, -9, -26 - a]], d: 6))
+  cloth = sculpt([
+    strand(-13, 0), strand(-9, 1), strand(-5, -1), strand(-1, 1), strand(3, 2), strand(7, 0), strand(11, 1),
+    raise(limb([[-20, -10, -20], [20, -10, -20]], d: 2.4), by: -1.2, blend: 1),
+    raise(ball([0, 0, 0], d: [60, 60, 80]), by: 0.6, rough: 4)
+  ], blend: 3, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

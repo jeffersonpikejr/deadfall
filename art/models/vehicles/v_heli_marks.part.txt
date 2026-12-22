@@ -1,0 +1,17 @@
+partdown 2
+part "Helicopter markings" {
+  material "PLA"
+  made by print
+  color "#c8683a"
+  // Orange lettering on the tail band and the tips of the tail plane. Same origin as the helicopter body
+  sketch word_plan on xy(94) { word = turn(text("RESCUE", height: 19, font: bold, at: [-198, -10.5], align: center), -90 deg) }
+  word = extrude(word_plan, 8.5)
+  sketch tips_plan on xy(85) {
+    tip = rect(11, 23, center: [-55, 281], corner: 2)
+    tip2 = rect(11, 23, center: [55, 281], corner: 2)
+  }
+  tips = extrude(tips_plan, 8.4)
+  sketch fin_plan on yz(-5.2) { fin_tip = polygon([[305, 134], [311, 147], [335, 147], [334, 134]], corner: 3) }
+  fin_tip = extrude(fin_plan, 10.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

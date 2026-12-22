@@ -1,0 +1,15 @@
+partdown 2
+part "Dresser drawer" {
+  material "PLA"
+  made by print
+  color "#8a6844"
+  // Fits a bay of the dresser. The origin is the bottom middle of its front face, which faces -Y
+  sketch tray_plan on xy(1) { tray = rect(88, 40, center: [0, 22]) - rect(82, 34, center: [0, 22]) }
+  tray = extrude(tray_plan, 17)
+  sketch base_plan on xy(1) { base_plate = rect(88, 40, center: [0, 22]) }
+  base_plate = extrude(base_plan, 3)
+  sketch front_plan on xz(-4) { front_board = rect(90, 21, center: [0, 11], corner: 1) }
+  front_board = extrude(front_plan, 5)
+  front_edge = fillet(edges(front_board.end, front_board.sides), 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

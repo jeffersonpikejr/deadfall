@@ -1,0 +1,11 @@
+partdown 2
+part "Locker plate" {
+  material "PLA"
+  made by print
+  color "#b0a878"
+  // Origin: on the door face
+  body = sculpt([
+    slab(rect(12, 6, corner: 1), 1.6, on: xz, round: 0.5, at: [0, -0.6, 0])
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

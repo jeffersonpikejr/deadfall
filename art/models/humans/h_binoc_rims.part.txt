@@ -1,0 +1,11 @@
+partdown 2
+part "Binocular eyepieces" {
+  material "PLA"
+  made by print
+  color "#a59a7c"
+  // The origin is the middle of the hips; the neck is at z 41
+  solid = sculpt([
+    limb([[3.95, -15.1, 31.4], [3.9, -15, 32.6]], d: [[4.8, 4.8, 1.6], [4.8, 4.8, 1.6]], pair: true),
+    limb([[4.25, -16.95, 21.4], [4.26, -17, 20.8]], d: [[7.8, 7.8, 1.2], [7.8, 7.8, 1.2]], pair: true)
+  ], blend: 0.2, detail: 0.3)
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Ties round a bedroll" {
+  material "PLA"
+  made by print
+  color "#8a5a34"
+  // Origin at the bedroll's middle, axis along x
+  sketch plan on yz { ring = circle(d: 30) - circle(d: 22) }
+  tie = extrude(plan, 7, from: 15)
+  other = mirror(tie, across: yz)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

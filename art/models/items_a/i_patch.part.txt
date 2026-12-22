@@ -1,0 +1,13 @@
+partdown 2
+part "Cloth patch" {
+  material "PLA"
+  made by print
+  color "#5a7aa8"
+  // Origin at the patch's middle, on the floor
+  patch = sculpt([
+    slab(rect(56, 52, corner: 6), 7, on: xy, round: 5, at: [0, 0, 4]),
+    raise(ball([24, -22, 4], d: [26, 24, 12]), by: 3, blend: 8),
+    raise(limb([[-22, 10, 7], [4, 2, 7], [22, 14, 7]], d: 4), by: 1.2, blend: 6)
+  ], blend: 1, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

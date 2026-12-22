@@ -1,0 +1,12 @@
+partdown 2
+part "Sidewalk slab" {
+  material "PLA"
+  made by print
+  color "#9a9a94"
+  // Origin at the middle of its underside
+  body = sculpt([
+    slab(rect(126, 126, corner: 2), 10, on: xy, round: 3, at: [0, 0, 5]),
+    raise(ball([0, 0, 8], d: [260, 260, 30]), by: 0.7, rough: 5)
+  ], blend: 1, detail: 2.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

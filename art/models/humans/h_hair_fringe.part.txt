@@ -1,0 +1,18 @@
+partdown 2
+part "Hair under a hat" {
+  material "PLA"
+  made by print
+  color "#a5713f"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    ball([0, 1.8, 14], d: [19.8, 22, 17]),
+    cut(ball([0, -13, 11], d: [25, 20, 20.5]), blend: 1),
+    cut(ball([0, -1, 0], d: [44, 44, 11.8]), blend: 1),
+    cut(ball([0, 0, 26], d: [50, 50, 16]), blend: 0.4),
+    limb([[-3, 11, 11], [-3.6, 12.6, 5.5], [-2.4, 12, 1.5]], d: [4, 4.4, 1.4], blend: 0.8),
+    limb([[3, 11, 11], [3.8, 12.8, 6], [4.4, 12, 2]], d: [4, 4.4, 1.4], blend: 0.8),
+    limb([[0, 11.6, 11], [0.4, 13.2, 5], [0.6, 12.6, 0]], d: [4, 4.4, 1.4], blend: 0.8),
+    limb([[8.6, -4, 12.6], [9.6, -5.2, 8], [8.8, -5.4, 4.4]], d: [2.4, 3, 1.2], pair: true, blend: 0.8),
+    raise(ball([0, 0, 12], d: [44, 44, 44]), by: 0.5, rough: 1.6)
+  ], blend: 1.4, detail: 0.34)
+}

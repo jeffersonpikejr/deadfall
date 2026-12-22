@@ -1,0 +1,14 @@
+partdown 2
+part "Crowbar bare steel tips" {
+  material "PLA"
+  made by print
+  color "#c2ccd2"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch claw_plan on xy(-4) { claw = polygon([[82, 22.5], [82, 31.5], [70, 34], [55, 33], [55, 29.5], [66, 27.5], [55, 25.5], [55, 21], [70, 20.5]], corner: 0.8) }
+  claw = extrude(claw_plan, 8)
+  sketch chisel_plan on xy(-4) { chisel = polygon([[-4, -5], [-4, 5], [-9, 7], [-15, 7], [-15, -7], [-9, -7]], corner: 0.8) }
+  chisel = extrude(chisel_plan, 8)
+  soft = chamfer(edges(claw.end, claw.sides), 1.2)
+  soft2 = chamfer(edges(chisel.end, chisel.sides), 1.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

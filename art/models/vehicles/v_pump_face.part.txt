@@ -1,0 +1,19 @@
+partdown 2
+part "Pump dial face" {
+  material "PLA"
+  made by print
+  color "#d8d0b4"
+  // Fits the recess of v_pump_body and faces -Y, tipped back a little. The origin is the middle of its back
+  sketch face_plan on xz { face = rect(32, 27, corner: 3) }
+  face = extrude(face_plan, 3)
+  sketch window_plan on face.front {
+    dial = rect(26, 6, center: [0, 7], corner: 1)
+    dial2 = rect(26, 6, center: [0, -1], corner: 1)
+  }
+  windows = cut(window_plan, depth: 1.6)
+  sketch digits_plan on xz(1.4) { digits = repeat(rect(3.4, 4), at: [[-9, 7], [-3, 7], [3, 7], [9, 7], [-9, -1], [-3, -1], [3, -1], [9, -1]]) }
+  digits = extrude(digits_plan, 1.2)
+  sketch badge_plan on xz(3) { badge = circle(d: 6, center: [0, -9]) }
+  badge = extrude(badge_plan, 1.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Monitor screen" {
+  material "PLA"
+  made by print
+  color "#5a6a6e"
+  // Origin: middle of the monitor base
+  body = sculpt([
+    slab(rect(33, 26, corner: 4), 5, on: xz, round: 2, at: [0, -9, 23]),
+    ball([0, -9, 23], d: [30, 10, 24])
+  ], blend: 2, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

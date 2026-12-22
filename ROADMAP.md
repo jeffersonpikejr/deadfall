@@ -57,6 +57,18 @@ Ships candidate **D (living town)** and **G (run modifiers & daily seed)**. Ever
 
 ---
 
+## ✅ Phase 6.5 — Modeled Art (2026-12-22)
+Every sprite the game used to draw with canvas shapes is now rendered from a 3D model built in 3D Builds. Nothing about play, towns or saves changes.
+
+- **The dead** — nine ordinary infected (six walkers, two runners, a crawler) and all seven specials, each with its own body, clothes and gait, plus strike, knocked-down and corpse poses.
+- **The living** — the player is stacked from layers, so every jacket, helmet, trousers and bag you wear shows; six survivor roles and two marauders have their own look. Held tools are models too.
+- **The town** — ground, floors, walls, doors, windows and boards; 18 kinds of furniture and 14 kinds of container (closed, searched, locked); fixtures, six cars, wrecks, the tow truck, the Peddler's van and the rescue helicopter; trees, fences, lamps, and small litter and plants scattered by a stateless hash.
+- **Icons** — food, medicine, materials, clothing, bags and tools in the pack, crafting, trade and quick slots.
+- **Still drawn in code** — firearms, ammunition, bladed weapons and spears, spike traps, pipe bombs and molotovs.
+- **Under the hood** — `art/` holds the models and a baker with no dependencies; the sheets (2.7 MB) are embedded, so `index.html` grew from about 0.4 to 3.9 MB and still loads nothing else. If a sheet fails to load, the old drawings are used.
+
+---
+
 ## 🔜 Phase 7 — candidate directions (pick one to focus)
 
 **E2. Safehouse network** — claim **multiple** safehouses and **fast-travel** between them when the coast is clear; sieges that probe your weakest wall; residents who defend during a siege; more stations (garden, radio, watch post).

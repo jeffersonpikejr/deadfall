@@ -1,0 +1,23 @@
+partdown 2
+part "School desk top" {
+  material "PLA"
+  made by print
+  color "#a5824f"
+  // The origin is the floor under the middle of the desk; the pupil sits at -Y and faces +Y; the top is at z 72
+  sketch top_plan on xy(67) { board = rect(76, 48, corner: 5) }
+  board = extrude(top_plan, 5)
+  board_edge = fillet(edges(board.top, board.sides), 1.2)
+  sketch groove_plan on xy(72) {
+    groove = slot(from: [-24, 17], to: [16, 17], width: 4)
+    well = circle(d: 9, center: [29, 16.6])
+  }
+  groove = cut(groove_plan, depth: 2.4)
+  sketch scratch_plan on xy(72) {
+    a1 = slot(from: [-20, -14], to: [-14, -4], width: 1.4)
+    a2 = slot(from: [-14, -4], to: [-8, -14], width: 1.4)
+    a3 = slot(from: [-17.4, -10], to: [-10.6, -10], width: 1.4)
+    a4 = slot(from: [2, -13], to: [16, -8], width: 1.2)
+  }
+  scratches = cut(scratch_plan, depth: 1.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

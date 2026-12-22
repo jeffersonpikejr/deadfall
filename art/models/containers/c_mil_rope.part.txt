@@ -1,0 +1,13 @@
+partdown 2
+part "Rope handle" {
+  material "PLA"
+  made by print
+  color "#a08a64"
+  // Origin: on the crate end, middle. It loops out toward +X
+  body = sculpt([
+    limb([[0, -14, 3], [4, -13, 2], [8, -7, -4], [9, 0, -6], [8, 7, -4], [4, 13, 2], [0, 14, 3]], d: 4.6),
+    ball([0, -14, 3], d: 7),
+    ball([0, 14, 3], d: 7)
+  ], blend: 0.8, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

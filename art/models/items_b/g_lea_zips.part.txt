@@ -1,0 +1,15 @@
+partdown 2
+part "Zips and buckle of a leather jacket" {
+  material "PLA"
+  made by print
+  color "#d8dce0"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  metal = sculpt([
+    limb([[9, 16, 18.4], [7, 2, 18.8], [4, -25, 18]], d: 3.4),
+    limb([[-21, 2, 17.4], [-10, -3, 18.6]], d: 3),
+    limb([[13, -2, 18.4], [22, 1, 17]], d: 3),
+    group([slab(rect(10, 9.6, corner: 2), 4, on: xy, round: 1.4), cut(slab(rect(5, 4.4), 10, on: xy), blend: 0.4)], at: [3, -31, 18]),
+    slab(rect(3, 6, corner: 1), 3, on: xy, round: 1, at: [9, 15, 20])
+  ], blend: 0.5, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

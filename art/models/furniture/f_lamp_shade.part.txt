@@ -1,0 +1,13 @@
+partdown 2
+part "Lampshade" {
+  material "PLA"
+  made by print
+  color "#b8a67c"
+  // Sits on the lamp base, open at the top; dented on one side
+  sketch half on xz { profile = polygon([[14, 20], [15.4, 20], [10, 38], [8.6, 38]]) }
+  shade = revolve(half, axis: y)
+  bulb = tube(along: [[0, 0, 22], [0, 0, 33]], d: 6)
+  sketch spider_plan on xy(35) { spider = rect(19, 1.6) + rect(1.6, 19) }
+  spider = extrude(spider_plan, 1.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Toilet seat" {
+  material "PLA"
+  made by print
+  color "#cbc6b4"
+  // The seat ring, with the lid up against the tank; in the toilet's place
+  ring_and_lid = sculpt([
+    slab(ellipse(50, 63) - ellipse(29, 40, center: [0, -2]), 5, on: xy, round: 3.4, at: [0, -11, 45.6]),
+    slab(ellipse(48, 46, center: [0, 21]), 3.6, on: xz, round: 2.6, at: [0, 17.4, 44], turn: [-8 deg, 0, 0], blend: 0.4),
+    slab(rect(30, 5, corner: 1.6), 5, on: xy, round: 2, at: [0, 18, 45], blend: 0.6),
+    cut(slab(rect(80, 30), 60, on: xy, at: [0, 5, 110]), blend: 1),
+    ball([12, -36, 48], d: [4, 3, 1.4])
+  ], blend: 0.5, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

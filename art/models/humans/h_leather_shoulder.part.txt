@@ -1,0 +1,14 @@
+partdown 2
+part "Quilted leather shoulder with epaulette" {
+  material "PLA"
+  made by print
+  color "#6a4a36"
+  // The origin is the middle of the hips; the neck is at z 41. The left shoulder
+  solid = sculpt([
+    limb([[14, 1.2, 36.2], [19.4, 1, 35]], d: [13.4, 13.6]),
+    cut(ball([19, 1, 24], d: [30, 30, 16]), blend: 0.6),
+    cut(slab(rect(30.5, 60), 60, on: xy, at: [-4.75, 0, 30]), blend: 0.6),
+    raise(group([slab(rect(40, 0.9), 60, on: xy, at: [20, -4.4, 40]), slab(rect(40, 0.9), 60, on: xy, at: [20, -0.8, 40]), slab(rect(40, 0.9), 60, on: xy, at: [20, 2.8, 40]), slab(rect(40, 0.9), 60, on: xy, at: [20, 6.4, 40])]), by: -0.6, blend: 0.7),
+    limb([[10.4, 1, 43.2], [21.6, 1, 42.4]], d: [[4, 6, 2.4], [4, 5, 2.2]], blend: 0.3)
+  ], blend: 1.4, detail: 0.34)
+}

@@ -1,0 +1,34 @@
+partdown 2
+part "Rescue helicopter body" {
+  material "PLA"
+  made by print
+  color "#6f7550"
+  // Nose toward -Y, skids on z 0, the origin is under the rotor hub. 520 long with its tail
+  body = sculpt([
+    limb([[0, -150, 42], [0, -112, 52], [0, -50, 60], [0, 30, 60], [0, 86, 68], [0, 122, 78]], d: [[52, 40, 44], [92, 60, 76], [112, 60, 96], [108, 60, 90], [74, 50, 60], [42, 40, 38]]),
+    limb([[0, 104, 78], [0, 220, 84], [0, 316, 90]], d: [[42, 40, 40], [30, 30, 30], [20, 20, 20]], blend: 8),
+    // A flat belly and a chin
+    raise(slab(rect(60, 90, corner: 20), 40, on: xy, at: [0, -20, 20]), by: -3, blend: 10),
+    // Sliding doors on both sides with rails, and the front doors
+    raise(limb([[-60, -22, 40], [-60, -22, 78], [-44, -22, 100]], d: 3.4), by: -2.6, blend: 2),
+    raise(limb([[60, -22, 40], [60, -22, 78], [44, -22, 100]], d: 3.4), by: -2.6, blend: 2),
+    raise(limb([[-60, 44, 40], [-58, 44, 78], [-42, 44, 98]], d: 3.4), by: -2.6, blend: 2),
+    raise(limb([[60, 44, 40], [58, 44, 78], [42, 44, 98]], d: 3.4), by: -2.6, blend: 2),
+    raise(limb([[-40, -22, 101], [-39, 44, 99]], d: 3.4), by: -2.6, blend: 2),
+    raise(limb([[40, -22, 101], [39, 44, 99]], d: 3.4), by: -2.6, blend: 2),
+    raise(limb([[-56, -70, 40], [-54, -72, 78], [-40, -74, 96]], d: 3.4), by: -2.6, blend: 2),
+    raise(limb([[56, -70, 40], [54, -72, 78], [40, -74, 96]], d: 3.4), by: -2.6, blend: 2),
+    raise(limb([[-26, -84, 92], [0, -88, 94], [26, -84, 92]], d: 3.4), by: -2.6, blend: 2),
+    raise(limb([[-52, 46, 82], [-36, 92, 90]], d: 3.4), by: -2.2, blend: 2),
+    raise(limb([[52, 46, 82], [36, 92, 90]], d: 3.4), by: -2.2, blend: 2),
+    // Rivet seams round the tail
+    raise(limb([[-24, 136, 84], [0, 136, 110], [24, 136, 84]], d: 3), by: -1.6, blend: 2),
+    raise(limb([[-24, 196, 84], [0, 196, 110], [24, 196, 84]], d: 3), by: -1.6, blend: 2),
+    raise(limb([[-24, 256, 84], [0, 256, 110], [24, 256, 84]], d: 3), by: -1.6, blend: 2),
+    // The tail fin and its fairing
+    slab(polygon([[284, 88], [312, 146], [334, 146], [330, 84]], corner: 5), 9, on: yz, round: 6),
+    limb([[0, 326, 84], [0, 340, 78]], d: 6),
+    raise(ball([0, 0, 40], d: [400, 400, 400]), by: 0.4, rough: 24)
+  ], blend: 4, detail: 1.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

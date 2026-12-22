@@ -1,0 +1,22 @@
+partdown 2
+part "Wooden bed frame" {
+  material "PLA"
+  made by print
+  color "#7a5a3e"
+  // The origin is the floor under the middle; the headboard is at +Y; 92 by 112 mm
+  let posts = [[-43, 52], [43, 52]]
+  sketch head_plan on xz(-55) { board = path([-43, 10], line([43, 10]), line([43, 46]), spline([[24, 55], [0, 59], [-24, 55], [-43, 46]])) }
+  head = extrude(head_plan, 6)
+  sketch post_plan on xy { head_posts = repeat(rect(8, 8, corner: 1.4), at: posts) }
+  head_posts = extrude(post_plan, 58)
+  sketch knob_plan on xy(57) { knobs = repeat(circle(d: 9.6), at: posts) }
+  knobs = extrude(knob_plan, 4)
+  sketch rail_plan on xy(14) { rails = rect(90, 106, center: [0, 0]) - rect(82, 98, center: [0, 0]) }
+  rails = extrude(rail_plan, 14)
+  sketch foot_plan on xz(50) { foot_board = rect(90, 26, center: [0, 21], corner: 2) }
+  foot_board = extrude(foot_plan, 5.6)
+  sketch foot_post_plan on xy { foot_posts = repeat(rect(8, 8, corner: 1.4), at: [[-43, -52], [43, -52]]) }
+  foot_posts = extrude(foot_post_plan, 39)
+  post_round = fillet(edges(foot_posts.top), 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

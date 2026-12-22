@@ -1,0 +1,23 @@
+partdown 2
+part "Manhole cover" {
+  material "PLA"
+  made by print
+  color "#55585c"
+  // A round street cover with a cast pattern
+  sketch plan on xy { disc = circle(d: 62) }
+  body = extrude(plan, 4)
+  sketch ring_plan on body.top {
+    big = circle(d: 54)
+    small = circle(d: 48)
+    ring = big - small
+  }
+  ring_cut = cut(ring_plan, depth: 1.5)
+  sketch bars_plan on body.top {
+    a = rect(34, 4, center: [0, 14])
+    b = rect(42, 4, center: [0, 5])
+    c = rect(42, 4, center: [0, -5])
+    d = rect(34, 4, center: [0, -14])
+  }
+  bars_cut = cut(bars_plan, depth: 1.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

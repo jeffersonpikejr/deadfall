@@ -1,0 +1,11 @@
+partdown 2
+part "Antiseptic label" {
+  material "PLA"
+  made by print
+  color "#eae4d4"
+  // Origin at the middle of the base
+  label = sculpt([
+    slab(rect(44.5, 36.5, corner: 16), 30, on: xy, round: 1.5, at: [0, 0, 23])
+  ], blend: 0.5, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

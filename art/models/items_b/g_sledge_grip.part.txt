@@ -1,0 +1,16 @@
+partdown 2
+part "Sledgehammer rubber grip" {
+  material "PLA"
+  made by print
+  color "#565b61"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  grip = sculpt([
+    limb([[-7, 0, 0], [6, 0, 0], [28, 0, 0]], d: [[15, 15, 13], [12.6, 12.6, 12], [13, 13, 12]]),
+    slab(rect(15, 13, corner: 4), 5, on: yz, round: 2, at: [66, 0, 0]),
+    raise(slab(rect(40, 40), 2.2, on: yz, at: [3, 0, 0]), by: -1.4, blend: 1),
+    raise(slab(rect(40, 40), 2.2, on: yz, at: [11, 0, 0]), by: -1.4, blend: 1),
+    raise(slab(rect(40, 40), 2.2, on: yz, at: [19, 0, 0]), by: -1.4, blend: 1),
+    raise(slab(rect(40, 40), 2.2, on: yz, at: [27, 0, 0]), by: -1.4, blend: 1)
+  ], blend: 1.5, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

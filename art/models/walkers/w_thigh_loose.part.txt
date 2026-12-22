@@ -1,0 +1,14 @@
+partdown 2
+part "Thigh in loose trousers" {
+  material "PLA"
+  made by print
+  color "#7a6e5c"
+  // The origin is the hip; the knee is at z -23
+  shape = sculpt([
+    limb([[0, 0, 0], [0.2, 0, -10], [0, 0, -23]], d: [14.2, 13.4, 12]),
+    raise(limb([[0, -7, -1], [0, -6.8, -12], [0, -6, -25]], d: 1.2), by: 0.6, blend: 0.8),
+    raise(limb([[-6, -4, -5], [0, -6.8, -8], [6, -3, -6]], d: 2), by: -0.8, blend: 1.4),
+    raise(limb([[-6, 3, -16], [0, 6.4, -19], [6, 3, -17]], d: 2), by: -0.8, blend: 1.4),
+    raise(ball([0, 0, -12], d: [30, 30, 44]), by: 0.35, rough: 3.4)
+  ], blend: 3, detail: 0.42)
+}

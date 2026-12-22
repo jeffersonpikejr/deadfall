@@ -1,0 +1,10 @@
+partdown 2
+part "Battery terminal" {
+  material "PLA"
+  made by print
+  color "#d0d4d8"
+  // Origin at the middle of the base
+  sketch half on xz { half = polygon([[0, 57], [6, 57], [6, 63], [5, 64], [0, 64]]) }
+  nub = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

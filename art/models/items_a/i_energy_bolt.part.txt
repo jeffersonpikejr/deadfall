@@ -1,0 +1,12 @@
+partdown 2
+part "Lightning band on a slim can" {
+  material "PLA"
+  made by print
+  color "#f2d02c"
+  // Origin at the middle of the base
+  sketch half on xz { half = polygon([[15, 10], [18.2, 10], [18.2, 74], [15, 74]]) }
+  ring = revolve(half, axis: y)
+  sketch bolt_plan on xz { bolt = polygon([[4, 76], [-13, 38], [-3, 38], [-7, 8], [13, 48], [3, 48], [13, 76]]) }
+  bolt = cut(bolt_plan, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

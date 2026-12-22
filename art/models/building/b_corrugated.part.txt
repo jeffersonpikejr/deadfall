@@ -1,0 +1,12 @@
+partdown 2
+part "Corrugated sheet" {
+  material "PLA"
+  made by print
+  color "#8a949a"
+  // 128 mm wide, lying flat, ribs along y
+  sketch wave on xz {
+    ribs = stroke([[-64, 0], [-60, 4], [-52, 4], [-48, 0], [-44, 0], [-40, 4], [-32, 4], [-28, 0], [-24, 0], [-20, 4], [-12, 4], [-8, 0], [-4, 0], [0, 4], [8, 4], [12, 0], [16, 0], [20, 4], [28, 4], [32, 0], [36, 0], [40, 4], [48, 4], [52, 0], [56, 0], [60, 4], [64, 4]], width: 2)
+  }
+  sheet = extrude(wave, 64, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

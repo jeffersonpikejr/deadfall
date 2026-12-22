@@ -1,0 +1,12 @@
+partdown 2
+part "Picket, pointed" {
+  material "PLA"
+  made by print
+  color "#8a7460"
+  // Lies along X, foot at the origin, tip at +X
+  picket = sculpt([
+    slab(polygon([[0, -5.4], [47, -5.1], [56, 0.4], [48, 5.4], [0, 5.4]], corner: 0.5), 5.4, on: xz, round: 1.4),
+    raise(limb([[10, -2.9, 1.4], [40, -2.9, 0.6]], d: 1.2), by: -0.8, blend: 0.8)
+  ], blend: 0.5, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

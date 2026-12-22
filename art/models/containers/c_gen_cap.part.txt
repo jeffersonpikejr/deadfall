@@ -1,0 +1,19 @@
+partdown 2
+part "Fuel cap" {
+  material "PLA"
+  made by print
+  color "#5c6064"
+  // Origin: floor, middle of the generator
+  body = sculpt([
+    slab(circle(d: 14), 5, on: xy, round: 1.5, at: [-22, 8, 70.5]),
+    cut(slab(circle(d: 2.4), 10, on: xy, at: [-14.6, 8, 70]), blend: 0.3),
+    cut(slab(circle(d: 2.4), 10, on: xy, at: [-16.77, 13.23, 70]), blend: 0.3),
+    cut(slab(circle(d: 2.4), 10, on: xy, at: [-22, 15.4, 70]), blend: 0.3),
+    cut(slab(circle(d: 2.4), 10, on: xy, at: [-27.23, 13.23, 70]), blend: 0.3),
+    cut(slab(circle(d: 2.4), 10, on: xy, at: [-29.4, 8, 70]), blend: 0.3),
+    cut(slab(circle(d: 2.4), 10, on: xy, at: [-27.23, 2.77, 70]), blend: 0.3),
+    cut(slab(circle(d: 2.4), 10, on: xy, at: [-22, 0.6, 70]), blend: 0.3),
+    cut(slab(circle(d: 2.4), 10, on: xy, at: [-16.77, 2.77, 70]), blend: 0.3)
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

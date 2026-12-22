@@ -1,0 +1,12 @@
+partdown 2
+part "Potting soil" {
+  material "PLA"
+  made by print
+  color "#6a5442"
+  // Fills the pot; the origin is the foot of the pot
+  earth = sculpt([
+    slab(circle(d: 37), 5, on: xy, round: 3, at: [0, 0, 31]),
+    raise(ball([0, 0, 33], d: [50, 50, 20]), by: 1.2, rough: 3.4)
+  ], blend: 1, detail: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Identity card" {
+  material "PLA"
+  made by print
+  color "#d8d4c4"
+  // The origin is the middle of the hips; the neck is at z 41
+  shape = sculpt([
+    slab(rect(10.4, 13.4, corner: 1.4), 1.8, on: xz, round: 0.8, at: [-7.4, 13.2, 15.6], turn: [-6 deg, 11 deg, 0]),
+    slab(slot(from: [-1.6, 0], to: [1.6, 0], width: 2.4), 2.6, on: xz, at: [-7, 13.2, 22.6])
+  ], blend: 0.5, detail: 0.3)
+}

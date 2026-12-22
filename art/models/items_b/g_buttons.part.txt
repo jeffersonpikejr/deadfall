@@ -1,0 +1,10 @@
+partdown 2
+part "Row of jacket buttons" {
+  material "PLA"
+  made by print
+  color "#d8b45a"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  sketch plan on xy(15) { buttons = repeat(circle(d: 4.6), at: [[3.6, 8], [3.6, -4], [3.6, -16], [3.6, -28], [-15.5, 4.5], [15.5, 4.5]]) }
+  buttons = extrude(plan, 5.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

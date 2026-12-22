@@ -1,0 +1,13 @@
+partdown 2
+part "Safe door" {
+  material "PLA"
+  made by print
+  color "#6e7a72"
+  // Origin: hinge, at the left front edge and mid height. Thick, with a stepped inner side. The outside faces -Y
+  body = sculpt([
+    slab(rect(71, 69, corner: 3), 9, on: xz, round: 3, at: [36, -4.5, 0]),
+    slab(rect(55, 53, corner: 2), 7, on: xz, round: 2, at: [36, 3, 0]),
+    raise(slab(rect(58, 56, corner: 3), 4, on: xz, at: [36, -9, 0]), by: 1.4, blend: 2)
+  ], blend: 0.8, detail: 0.85)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

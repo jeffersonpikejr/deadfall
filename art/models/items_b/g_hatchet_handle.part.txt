@@ -1,0 +1,12 @@
+partdown 2
+part "Camping hatchet handle" {
+  material "PLA"
+  made by print
+  color "#b98a54"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  handle = sculpt([
+    limb([[-11, -4, 0], [0, 0, 0], [28, 3, 0], [58, 0, 0], [92, 0, 0]], d: [[17, 18, 13], [13, 13, 12], [15, 15, 12], [12, 12, 11], [12, 12, 10]]),
+    ball([-13, -8, 0], d: [12, 13, 11])
+  ], blend: 4, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

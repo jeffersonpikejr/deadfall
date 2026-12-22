@@ -1,0 +1,12 @@
+partdown 2
+part "Shop mark on the bag" {
+  material "PLA"
+  made by print
+  color "#a85a50"
+  // Two faded bands printed across the bag; same origin
+  mark = sculpt([
+    ball([-2, 1, 10.6], d: [5, 17, 8.4]),
+    ball([-10, 1, 11], d: [5, 19, 9.4])
+  ], blend: 0.4, detail: 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

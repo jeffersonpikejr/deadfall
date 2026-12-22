@@ -1,0 +1,14 @@
+partdown 2
+part "Helicopter skids" {
+  material "PLA"
+  made by print
+  color "#8a8a86"
+  // Same origin as the helicopter body. The skids stand on z 0
+  skid = tube(along: [[-68, 78, 5], [-68, -96, 5], [-68, -122, 18]], d: 8, bend: 16)
+  skid2 = tube(along: [[68, 78, 5], [68, -96, 5], [68, -122, 18]], d: 8, bend: 16)
+  cross_front = tube(along: [[-68, -56, 5], [-44, -56, 24], [44, -56, 24], [68, -56, 5]], d: 7, bend: 10)
+  cross_rear = tube(along: [[-68, 40, 5], [-44, 40, 24], [44, 40, 24], [68, 40, 5]], d: 7, bend: 10)
+  sketch step_plan on xy(6) { step = repeat(rect(15, 34, corner: 3), at: [[-64, -58], [64, -58]]) }
+  step = extrude(step_plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Television knobs" {
+  material "PLA"
+  made by print
+  color "#b0a890"
+  // Two tuning knobs and the maker's plate
+  sketch knob_plan on xz { knobs = repeat(circle(d: 9.4), at: [[30.5, 49], [30.5, 35]]) }
+  knobs = extrude(knob_plan, 5)
+  sketch grip_plan on xz(5) { grips = repeat(rect(2.4, 8.8, turn: 35 deg), at: [[30.5, 49], [30.5, 35]]) }
+  grips = extrude(grip_plan, 2.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

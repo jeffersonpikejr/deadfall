@@ -1,0 +1,13 @@
+partdown 2
+part "Bedroll" {
+  material "PLA"
+  made by print
+  color "#8a5a48"
+  // A rolled blanket just inside the tent door; same origin as the tent
+  roll = sculpt([
+    limb([[-12, -49, 6.5], [9, -46, 6.5]], d: [[8, 13, 12.4], [8, 13, 12.4]]),
+    raise(limb([[-6, -56, 8], [-6, -48, 14], [-6, -41, 8]], d: 2.2), by: -1.2, blend: 1),
+    raise(limb([[4, -54, 8], [4, -46.5, 14], [4, -39, 8]], d: 2.2), by: -1.2, blend: 1)
+  ], blend: 1, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

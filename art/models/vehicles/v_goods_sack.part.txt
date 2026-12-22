@@ -1,0 +1,14 @@
+partdown 2
+part "Flour sack and parcel" {
+  material "PLA"
+  made by print
+  color "#b09a70"
+  // A tied sack and a parcel. The origin is their middle, at the counter
+  body = sculpt([
+    ball([-5, 0, 6], d: [13, 12, 13]),
+    limb([[-5, 0, 12], [-4.5, 0.5, 17]], d: [4, 6]),
+    slab(rect(12, 14, corner: 1.5), 8, on: xy, round: 1.5, at: [7, -1, 4], turn: [0, 0, 12 deg], blend: 0.4),
+    raise(limb([[7, -9, 8.2], [8, 6, 8.2]], d: 1.8), by: -1, blend: 1.3)
+  ], blend: 1.4, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

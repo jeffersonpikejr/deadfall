@@ -1,0 +1,16 @@
+partdown 2
+part "Claw feet" {
+  material "PLA"
+  made by print
+  color "#a88c50"
+  // Four cast feet, in the tub's place
+  feet = sculpt([
+    group([
+      limb([[38, -20, 14], [43, -25, 8], [44, -26, 3]], d: [10, 7, 9]),
+      limb([[-38, -20, 14], [-43, -25, 8], [-44, -26, 3]], d: [10, 7, 9]),
+      limb([[38, 20, 14], [43, 25, 8], [44, 26, 3]], d: [10, 7, 9]),
+      limb([[-38, 20, 14], [-43, 25, 8], [-44, 26, 3]], d: [10, 7, 9])
+    ])
+  ], blend: 1, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

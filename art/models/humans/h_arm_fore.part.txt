@@ -1,0 +1,11 @@
+partdown 2
+part "Bare forearm" {
+  material "PLA"
+  made by print
+  color "#c79a78"
+  // The origin is the elbow; the wrist is at z -16, the palm at z -20. The left arm: its outside is +x
+  solid = sculpt([
+    limb([[0, 0, 0], [0.7, 0.2, -5.4], [0.2, 0, -11], [0, 0, -17]], d: [8.2, 9, 7.4, 5.8]),
+    raise(limb([[-2, -3.8, -4], [-1, -4, -9], [0, -3, -14]], d: 1.1), by: -0.4, blend: 1.1)
+  ], blend: 2, detail: 0.35)
+}

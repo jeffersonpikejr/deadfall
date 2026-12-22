@@ -1,0 +1,17 @@
+partdown 2
+part "Fallen leaves" {
+  material "PLA"
+  made by print
+  color "#7a6a44"
+  // A drift of broad dead leaves about 34 across. The origin is its middle, at the surface it lies on
+  let leaf = formula(s, is: polygon([[-7 * s, 0], [-3 * s, 3.6 * s], [1 * s, 4.4 * s], [8 * s, 0], [1 * s, -4.4 * s], [-3 * s, -3.6 * s]], corner: 0.8))
+  drift = sculpt([
+    slab(leaf(1), 1.2, on: xy, round: 0.6, at: [0, 0, 1], turn: [6 deg, 0, 20 deg]),
+    slab(leaf(0.9), 1.2, on: xy, round: 0.6, at: [6, 6, 1.6], turn: [0, 8 deg, 95 deg]),
+    slab(leaf(1.05), 1.2, on: xy, round: 0.6, at: [-7, 4, 1.4], turn: [0, -7 deg, 140 deg]),
+    slab(leaf(0.85), 1.2, on: xy, round: 0.6, at: [3, -7, 1.2], turn: [7 deg, 0, -40 deg]),
+    slab(leaf(0.8), 1.2, on: xy, round: 0.6, at: [-9, -6, 0.9], turn: [0, 5 deg, 60 deg]),
+    slab(leaf(0.9), 1.2, on: xy, round: 0.6, at: [15, -3, 0.9], turn: [0, 0, 10 deg])
+  ], blend: 0.3, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

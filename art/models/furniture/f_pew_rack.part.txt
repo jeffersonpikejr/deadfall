@@ -1,0 +1,16 @@
+partdown 2
+part "Pew panels and book rack" {
+  material "PLA"
+  made by print
+  color "#8a6444"
+  // The raised panels and the hymn-book rack on the back of the backrest, in the pew's place; exactly 128 mm wide
+  sketch ledge_plan on yz(-64) { ledge = polygon([[-22, 52], [-38, 54], [-38, 57], [-22, 57]]) }
+  ledge = extrude(ledge_plan, 128)
+  sketch panel_plan on xz(18) { panels = repeat(rect(36, 28, center: [0, 32], corner: 1), at: [[-43, 0], [0, 0], [43, 0]]) }
+  panels = extrude(panel_plan, 7)
+  sketch lip_plan on xz(35) { lip_bar = rect(128, 3.4, center: [0, 64]) }
+  lip_bar = extrude(lip_plan, 3)
+  sketch post_plan on xz(24) { lip_posts = repeat(rect(4, 14, center: [0, 60]), at: [[-62, 0], [-21.4, 0], [21.4, 0], [62, 0]]) }
+  lip_posts = extrude(post_plan, 14)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

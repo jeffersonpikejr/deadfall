@@ -1,0 +1,18 @@
+partdown 2
+part "Workbench top" {
+  material "PLA"
+  made by print
+  color "#a08058"
+  // Origin: floor, middle. Three thick planks, chewed at the front edge
+  body = sculpt([
+    slab(rect(118, 17.6, corner: 1.2), 9, on: xy, round: 1.6, at: [0.8, -19, 83.5]),
+    slab(rect(118, 17.6, corner: 1.2), 9, on: xy, round: 1.6, at: [-0.6, -1, 83.5]),
+    slab(rect(118, 17.6, corner: 1.2), 9, on: xy, round: 1.6, at: [0.4, 17, 83.5]),
+    raise(ball([20, -28, 87], d: [12, 7, 8]), by: -1.8, blend: 3),
+    raise(ball([-22, -28, 87], d: [8, 5, 8]), by: -1.5, blend: 3),
+    raise(limb([[-6, -12, 88], [14, -9, 88]], d: 1.6), by: -0.9, blend: 1),
+    raise(limb([[2, -18, 88], [12, -2, 88]], d: 1.6), by: -0.9, blend: 1),
+    raise(ball([0, 0, 60], d: [400, 400, 400]), by: 0.3, rough: 9)
+  ], blend: 0.5, detail: 0.95)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

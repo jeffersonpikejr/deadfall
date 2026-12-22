@@ -1,0 +1,13 @@
+partdown 2
+part "Riot helmet" {
+  material "PLA"
+  made by print
+  color "#4c6a8c"
+  // Origin at the middle of the base, front toward -y
+  shell = sculpt([
+    group([ball([0, 4, 38], d: [70, 80, 74]), cut(slab(rect(160, 160), 60, on: xy, at: [0, 0, -14]), blend: 2), cut(slab(rect(90, 60), 46, on: xy, at: [0, -42, 22]), blend: 2)]),
+    limb([[-33, 8, 20], [-27, 33, 14], [0, 46, 12], [27, 33, 14], [33, 8, 20]], d: [[9, 16, 16], [10, 11, 20], [12, 9, 20], [10, 11, 20], [9, 16, 16]]),
+    raise(slab(rect(12, 200), 60, on: xy, at: [0, 4, 94]), by: 2.6, blend: 2)
+  ], blend: 3, detail: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

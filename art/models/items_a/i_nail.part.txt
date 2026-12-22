@@ -1,0 +1,10 @@
+partdown 2
+part "Long nail" {
+  material "PLA"
+  made by print
+  color "#b4babf"
+  // Origin at the nail's middle, head toward +x
+  sketch half on xy { half = polygon([[-40, 0], [-30, 3.6], [32, 3.6], [32, 10], [35, 11], [38, 9], [38, 0]]) }
+  nail = revolve(half, axis: x)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

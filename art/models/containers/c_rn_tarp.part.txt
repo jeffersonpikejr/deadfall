@@ -1,0 +1,21 @@
+partdown 2
+part "Funnel tarp" {
+  material "PLA"
+  made by print
+  color "#5a7a9a"
+  // Origin: floor, middle of the barrel. A tarp that sags to a spout over the back of the barrel, with folds and a hem. Thick underneath, where it never shows
+  body = sculpt([
+    limb([[0, 6, 66], [0, 6, 77], [0, 6, 89], [0, 6, 103]], d: [[16, 13, 2], [46, 40, 2], [94, 86, 2], [170, 160, 2]]),
+    cut(limb([[0, 6, 79], [0, 6, 90], [0, 6, 102], [0, 6, 116]], d: [[16, 13, 2], [46, 40, 2], [94, 86, 2], [170, 160, 2]]), blend: 0.3),
+    keep(slab(rect(106, 60, corner: 2, center: [0, 36]), 260, on: xy, at: [0, 0, 60]), blend: 0.3),
+    raise(limb([[8.72, 7.98, 82], [32.48, 16.05, 94], [63.95, 21.34, 106]], d: [3, 5, 7]), by: 1.8, blend: 5),
+    raise(limb([[6.88, 11.15, 82], [24.88, 29.18, 94], [50.48, 45.94, 106]], d: [3, 5, 7]), by: -1.5, blend: 5),
+    raise(limb([[4.08, 13.13, 82], [13.89, 37.03, 94], [29.94, 61.25, 106]], d: [3, 5, 7]), by: 1.9, blend: 5),
+    raise(limb([[0.64, 13.98, 82], [0.71, 39.99, 94], [4.67, 67.84, 106]], d: [3, 5, 7]), by: -1.5, blend: 5),
+    raise(limb([[-3.33, 13.43, 82], [-14.15, 36.92, 94], [-24.43, 63.6, 106]], d: [3, 5, 7]), by: 1.9, blend: 5),
+    raise(limb([[-6.64, 11.4, 82], [-26.19, 27.68, 94], [-48.67, 47.88, 106]], d: [3, 5, 7]), by: -1.5, blend: 5),
+    raise(limb([[-8.62, 8.3, 82], [-33.01, 14.13, 94], [-63.21, 23.82, 106]], d: [3, 5, 7]), by: 1.8, blend: 5),
+    raise(slab(rect(106, 1.8), 60, on: xy, at: [0, 62, 110]), by: -0.9, blend: 1)
+  ], blend: 1, detail: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

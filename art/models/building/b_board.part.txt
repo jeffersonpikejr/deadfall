@@ -1,0 +1,13 @@
+partdown 2
+part "Barricade board" {
+  material "PLA"
+  made by print
+  color "#a08058"
+  // 124 mm long, lying across an opening; the grain runs along x
+  body = sculpt([
+    slab(polygon([[-62, -10], [-60, -2], [-63, 5], [-59, 11], [58, 11], [63, 4], [60, -3], [62, -10]]), 9, on: xy, round: 2.4, at: [0, 0, 4.5]),
+    raise(limb([[-58, 3, 9], [0, 5, 9], [58, 2, 9]], d: 2.4), by: -0.8, blend: 1.8),
+    raise(limb([[-58, -5, 9], [10, -6, 9], [58, -4, 9]], d: 2), by: -0.7, blend: 1.8)
+  ], blend: 1, detail: 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

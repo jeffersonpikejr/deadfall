@@ -1,0 +1,14 @@
+partdown 2
+part "Fridge door" {
+  material "PLA"
+  made by print
+  color "#a8b4a8"
+  // Origin: hinge, at the left front edge and mid height. The outside faces -Y
+  body = sculpt([
+    slab(rect(67, 103, corner: 8), 9, on: xz, round: 7, at: [33.5, -4.5, 0]),
+    raise(slab(rect(52, 86, corner: 6), 6, on: xz, at: [33.5, -9, 0]), by: 0.9, blend: 2.5),
+    raise(ball([22, -9, -18], d: [20, 8, 16]), by: -1.4, blend: 7),
+    slab(rect(55, 92, corner: 5), 4, on: xz, round: 2, at: [33.5, 1, 0])
+  ], blend: 0.8, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

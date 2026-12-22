@@ -1,0 +1,10 @@
+partdown 2
+part "Pouch snaps" {
+  material "PLA"
+  made by print
+  color "#d8c48a"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  sketch plan on xy(24) { snaps = repeat(circle(d: 4.4), at: [[-19, -7.6], [0, -7.6], [19, -7.6]]) }
+  snaps = extrude(plan, 6.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

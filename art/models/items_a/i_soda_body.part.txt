@@ -1,0 +1,10 @@
+partdown 2
+part "Drink can" {
+  material "PLA"
+  made by print
+  color "#8a3f9a"
+  // Origin at the middle of the base
+  sketch half on xz { half = polygon([[0, 0], [19, 0], [24, 6], [24, 58], [23.2, 62], [20, 68], [0, 68]]) }
+  body = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

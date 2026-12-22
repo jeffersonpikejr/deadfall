@@ -1,0 +1,13 @@
+partdown 2
+part "Fence post" {
+  material "PLA"
+  made by print
+  color "#8a7460"
+  // Lies along X, foot at the origin, top at +X; the scene stands it up
+  sketch end_plan on yz { outline = rect(12, 12, corner: 1.2) }
+  post = extrude(end_plan, 62)
+  tip = chamfer(edges(post.end, post.sides), 3.4)
+  sketch crack_plan on xz(6) { crack = slot(from: [30, 1.5], to: [58, -1], width: 2, end_width: 0.8) }
+  crack = cut(crack_plan, depth: 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

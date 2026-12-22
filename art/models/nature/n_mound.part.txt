@@ -1,0 +1,38 @@
+partdown 2
+part "Fresh earth mound" {
+  material "PLA"
+  made by print
+  color "#7a5f45"
+  // A new grave, long side along Y; the ground is z 0
+  earth = sculpt([
+    slab(rect(46, 82, corner: 17), 26, on: xy, round: 22, at: [0, 0, 1]),
+    ball([-21.6, -11.9, 1.5], d: [12.1, 9.3, 7.4], turn: [0 deg, 0 deg, 132 deg], blend: 1),
+    ball([15.2, 7.7, 8.1], d: [9.7, 7.4, 5.9], turn: [0 deg, 0 deg, 76 deg], blend: 1),
+    ball([-16, 22.9, 4.8], d: [11.4, 8.7, 7], turn: [0 deg, 0 deg, 113 deg], blend: 1),
+    ball([-2.1, -33.6, 5.9], d: [11, 8.4, 6.7], turn: [0 deg, 0 deg, 76 deg], blend: 1),
+    ball([11.7, -28.9, 5.1], d: [9, 6.9, 5.6], turn: [0 deg, 0 deg, 152 deg], blend: 1),
+    ball([19.9, -14.8, 3.8], d: [12.7, 9.8, 7.8], turn: [0 deg, 0 deg, 36 deg], blend: 1),
+    ball([14.5, 2.1, 8.9], d: [12.6, 9.7, 7.8], turn: [0 deg, 0 deg, 143 deg], blend: 1),
+    ball([-7.6, -25.2, 7.9], d: [10.8, 8.3, 6.7], turn: [0 deg, 0 deg, 156 deg], blend: 1),
+    ball([4.6, 25.1, 8.7], d: [11.7, 9, 7.2], turn: [0 deg, 0 deg, 84 deg], blend: 1),
+    ball([-15.6, -24.8, 4.4], d: [9.1, 7, 5.6], turn: [0 deg, 0 deg, 19 deg], blend: 1),
+    ball([4.9, 40.5, 1.5], d: [9.6, 7.4, 5.9], turn: [0 deg, 0 deg, 10 deg], blend: 1),
+    ball([4.5, -28.8, 7.5], d: [9.6, 7.4, 5.9], turn: [0 deg, 0 deg, 147 deg], blend: 1),
+    ball([22.1, 8.9, 1.5], d: [6, 4.6, 3.7], turn: [0 deg, 0 deg, 154 deg], blend: 1),
+    ball([16.9, -33.4, 1.5], d: [8.1, 6.2, 5], turn: [0 deg, 0 deg, 46 deg], blend: 1),
+    ball([0.1, -43.6, 1.5], d: [6.5, 5, 4], turn: [0 deg, 0 deg, 146 deg], blend: 1),
+    ball([-1.2, -32.9, 6.3], d: [7.6, 5.8, 4.7], turn: [0 deg, 0 deg, 132 deg], blend: 1),
+    ball([17.9, -13.5, 5.6], d: [5.2, 4, 3.2], turn: [0 deg, 0 deg, 93 deg], blend: 1),
+    ball([23.7, -9.3, 1.5], d: [6.3, 4.8, 3.9], turn: [0 deg, 0 deg, 137 deg], blend: 1),
+    ball([2.1, -37, 4.4], d: [8.7, 6.7, 5.3], turn: [0 deg, 0 deg, 38 deg], blend: 1),
+    ball([2.5, -28.6, 7.8], d: [8.1, 6.2, 5], turn: [0 deg, 0 deg, 45 deg], blend: 1),
+    ball([-20.1, -22.5, 1.5], d: [7.4, 5.7, 4.6], turn: [0 deg, 0 deg, 65 deg], blend: 1),
+    ball([-9.7, 39.5, 1.5], d: [7.9, 6.1, 4.9], turn: [0 deg, 0 deg, 131 deg], blend: 1),
+    ball([9.8, -18.3, 9], d: [6.7, 5.1, 4.1], turn: [0 deg, 0 deg, 140 deg], blend: 1),
+    ball([12.7, 35.9, 1.5], d: [6.9, 5.3, 4.2], turn: [0 deg, 0 deg, 43 deg], blend: 1),
+    ball([2.9, -18.1, 10.8], d: [8.8, 6.7, 5.4], turn: [0 deg, 0 deg, 52 deg], blend: 1),
+    ball([-21.7, 6.8, 1.5], d: [5.4, 4.2, 3.3], turn: [0 deg, 0 deg, 79 deg], blend: 1),
+    raise(ball([0, 0, 5], d: [100, 120, 50]), by: 1.4, rough: 6)
+  ], blend: 2.5, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

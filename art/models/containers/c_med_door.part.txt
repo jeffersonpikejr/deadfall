@@ -1,0 +1,13 @@
+partdown 2
+part "Medical cabinet door" {
+  material "PLA"
+  made by print
+  color "#c0c2bc"
+  // Origin: hinge, at the left front edge and mid height. The outside faces -Y
+  body = sculpt([
+    slab(rect(71, 106, corner: 3), 5, on: xz, round: 3, at: [36, -2.5, 0]),
+    raise(slab(rect(58, 92, corner: 3), 4, on: xz, at: [36, -5, 0]), by: -1, blend: 1.6),
+    cut(slab(rect(60, 94, corner: 2), 4, on: xz, round: 1, at: [36, 0.8, 0]), blend: 0.5)
+  ], blend: 0.8, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

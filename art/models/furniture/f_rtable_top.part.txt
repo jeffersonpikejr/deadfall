@@ -1,0 +1,16 @@
+partdown 2
+part "Round table top" {
+  material "PLA"
+  made by print
+  color "#8c6a48"
+  // The origin is the floor under the middle; the top is at z 75
+  sketch half on xz { profile = polygon([[0, 68], [40, 68], [46, 70.5], [48, 72.5], [47.6, 74.4], [46, 75], [0, 75]]) }
+  top_board = revolve(half, axis: y)
+  sketch inlay_plan on xy(75) {
+    inlay = circle(d: 78) - circle(d: 74.6)
+    seam1 = rect(74, 1.3, center: [0, -12])
+    seam2 = rect(74, 1.3, center: [0, 12])
+  }
+  inlay = cut(inlay_plan, depth: 1.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

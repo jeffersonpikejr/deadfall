@@ -1,0 +1,12 @@
+partdown 2
+part "School chair legs" {
+  material "PLA"
+  made by print
+  color "#8a9094"
+  // Bent tube legs under the shell, in the chair's place
+  leg_l = tube(along: [[-20, -18, 2], [-15, -10, 40], [-15, 14, 40], [-20, 22, 2]], d: 4.6, bend: 6)
+  leg_r = tube(along: [[20, -18, 2], [15, -10, 40], [15, 14, 40], [20, 22, 2]], d: 4.6, bend: 6)
+  cross_bar = tube(along: [[-15, 0, 40], [15, 0, 40]], d: 4)
+  cross_low = tube(along: [[-18, 18, 20], [18, 18, 20]], d: 3.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

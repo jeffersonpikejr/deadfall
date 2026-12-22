@@ -1,0 +1,13 @@
+partdown 2
+part "Jeans waistband and belt loops" {
+  material "PLA"
+  made by print
+  color "#36598c"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  band = sculpt([
+    slab(rect(43, 8, corner: 3), 16, on: xy, round: 6, at: [0, 41, 7.8]),
+    slab(rect(4, 11, corner: 1.4), 19, on: xy, round: 2, at: [-13, 41, 7.8]),
+    slab(rect(4, 11, corner: 1.4), 19, on: xy, round: 2, at: [13, 41, 7.8])
+  ], blend: 0.6, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

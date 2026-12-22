@@ -1,0 +1,23 @@
+partdown 2
+part "Acid-eaten work shirt" {
+  material "PLA"
+  made by print
+  color "#77707c"
+  // Holes burned through the back where the lumps push out; the origin is the middle of the hips
+  shirt = sculpt([
+    limb([[0, 2, -4], [0, 4, 12], [0, 5, 26], [0, 2, 34]], d: [[30, 21, 12], [28, 22, 16], [34, 27, 20], [29, 20, 12]]),
+    ball([1, 11, 31], d: [34, 26, 26], blend: 5),
+    limb([[8, 1, 34], [15.6, -1, 33]], d: [14, 14.4], pair: true, blend: 3),
+    limb([[15, -1, 33], [17.6, -1.6, 28.6]], d: [14.4, 13.8], pair: true, blend: 2),
+    cut(ball([2, 16, 40], d: [22, 26, 24]), blend: 0.8),
+    cut(ball([-9, 20, 27], d: [12, 16, 11]), blend: 0.8),
+    cut(ball([10, 20, 24], d: [9, 14, 8]), blend: 0.8),
+    cut(ball([-3, 22, 14], d: [7, 12, 6]), blend: 0.8),
+    cut(ball([-14, 6, 38], d: [8, 12, 12]), blend: 0.8),
+    cut(ball([0, -12, 38], d: [20, 16, 18]), blend: 0.8),
+    cut(slab(polygon([[-20, -16], [-14, -4], [-10, -9], [-5, -2], [1, -8], [6, -1], [11, -8], [15, -3], [20, -16]]), 70, on: xz), blend: 0.4),
+    raise(limb([[12, 16, 30], [14, 14, 14], [10, 13, 2]], d: 2.4), by: -1, blend: 1.8),
+    raise(limb([[-14, 14, 22], [-12, 14, 10], [-13, 10, 0]], d: 2.4), by: -1, blend: 1.8),
+    raise(ball([0, 0, 20], d: [200, 200, 200]), by: 0.7, rough: 3.4)
+  ], blend: 3, detail: 0.5)
+}

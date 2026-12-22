@@ -1,0 +1,10 @@
+partdown 2
+part "Battery" {
+  material "PLA"
+  made by print
+  color "#2f8f78"
+  // Origin at the middle of the base
+  sketch half on xz { half = polygon([[0, 0], [13, 0], [15, 2], [15, 56], [13, 58], [0, 58]]) }
+  body = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

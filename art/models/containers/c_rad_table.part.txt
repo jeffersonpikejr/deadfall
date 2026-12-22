@@ -1,0 +1,14 @@
+partdown 2
+part "Folding table" {
+  material "PLA"
+  made by print
+  color "#9a8a68"
+  // Origin: floor, middle. A plywood top with a metal edge
+  body = sculpt([
+    slab(rect(106, 56, corner: 3), 5, on: xy, round: 1.6, at: [0, 0, 61]),
+    cut(slab(rect(120, 1), 2, on: xy, at: [0, 9, 63.6]), blend: 0.6),
+    raise(ball([-50, -26, 63], d: [12, 10, 8]), by: -1.4, blend: 3),
+    raise(ball([0, 0, 60], d: [400, 400, 400]), by: 0.25, rough: 14)
+  ], blend: 0.8, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

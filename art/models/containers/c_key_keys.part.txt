@@ -1,0 +1,22 @@
+partdown 2
+part "Keypad keys" {
+  material "PLA"
+  made by print
+  color "#b8b4a4"
+  // Origin: middle of the key field, lying flat. Three by four square keys
+  body = sculpt([
+    slab(rect(8, 5.2, corner: 1), 3.4, on: xy, round: 1.1, at: [-10, -9.6, 1.4]),
+    slab(rect(8, 5.2, corner: 1), 3.4, on: xy, round: 1.1, at: [-10, -3.2, 1.4]),
+    slab(rect(8, 5.2, corner: 1), 3.4, on: xy, round: 1.1, at: [-10, 3.2, 1.4]),
+    slab(rect(8, 5.2, corner: 1), 3.4, on: xy, round: 1.1, at: [-10, 9.6, 1.4]),
+    slab(rect(8, 5.2, corner: 1), 3.4, on: xy, round: 1.1, at: [0, -9.6, 1.4]),
+    slab(rect(8, 5.2, corner: 1), 3.4, on: xy, round: 1.1, at: [0, -3.2, 1.4]),
+    slab(rect(8, 5.2, corner: 1), 3.4, on: xy, round: 1.1, at: [0, 3.2, 1.4]),
+    slab(rect(8, 5.2, corner: 1), 3.4, on: xy, round: 1.1, at: [0, 9.6, 1.4]),
+    slab(rect(8, 5.2, corner: 1), 3.4, on: xy, round: 1.1, at: [10, -9.6, 1.4]),
+    slab(rect(8, 5.2, corner: 1), 3.4, on: xy, round: 1.1, at: [10, -3.2, 1.4]),
+    slab(rect(8, 5.2, corner: 1), 3.4, on: xy, round: 1.1, at: [10, 3.2, 1.4]),
+    slab(rect(8, 5.2, corner: 1), 3.4, on: xy, round: 1.1, at: [10, 9.6, 1.4])
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "Flame of a road flare" {
+  material "PLA"
+  made by print
+  color "#ff7a4a"
+  // Origin at the flare's middle, burning end toward +x
+  flame = sculpt([
+    ball([36, 0, 0], d: [28, 27, 24]),
+    limb([[38, 0, 0], [54, 2, 2], [70, 8, 4]], d: [22, 13, 1.5]),
+    limb([[36, 0, 0], [48, 12, 0], [56, 22, 2]], d: [16, 9, 1.5]),
+    limb([[36, 0, 0], [50, -10, 0], [62, -14, 2]], d: [16, 9, 1.5]),
+    ball([24, 23, 4], d: 5),
+    ball([44, -23, 4], d: 5),
+    ball([66, -6, 4], d: 4)
+  ], blend: 2, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

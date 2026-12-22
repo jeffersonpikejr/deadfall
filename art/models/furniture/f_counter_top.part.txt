@@ -1,0 +1,12 @@
+partdown 2
+part "Counter worktop" {
+  material "PLA"
+  made by print
+  color "#b0a890"
+  // Exactly 128 mm wide; the top is at z 90, with a low splash rail along the back
+  sketch side_plan on yz(-64) { side = polygon([[-40, 84], [38, 84], [38, 98], [33, 98], [33, 90], [-40, 90]]) }
+  slab_body = extrude(side_plan, 128)
+  nose = fillet(edges(near: [0, -40, 90]), 2)
+  rail_edge = fillet(edges(near: [0, 33, 98]), 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

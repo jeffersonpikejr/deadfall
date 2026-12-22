@@ -1,0 +1,17 @@
+partdown 2
+part "Rounded headstone" {
+  material "PLA"
+  made by print
+  color "#8e8e88"
+  // The face looks to -Y; the foot is at the origin
+  sketch face on xz { outline = path([-26, 0], line([-26, 46]), line([-20, 46]), arc([20, 46], through: [0, 65]), line([26, 46]), line([26, 0])) }
+  stone = extrude(face, 13, both: true)
+  rim = fillet(edges(stone.start + stone.end, stone.sides), 1.6)
+  sketch words on xz(6.5) {
+    rip = text("RIP", height: 16, font: bold, at: [0, 32], align: center)
+    line_a = rect(32, 2.6, center: [0, 23.5])
+    line_b = rect(22, 2.6, center: [0, 17])
+  }
+  letters = cut(words, depth: 2.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

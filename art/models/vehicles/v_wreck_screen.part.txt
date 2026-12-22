@@ -1,0 +1,12 @@
+partdown 2
+part "Smashed windscreen" {
+  material "PLA"
+  made by print
+  color "#5a6a74"
+  // Same origin as v_wreck_nose. The glass has sagged between the bent pillars
+  screen = sculpt([
+    slab(rect(33, 58, corner: 3), 3, on: xy, round: 1, at: [-27, 0, 54], turn: [0, 41 deg, 0]),
+    raise(ball([-26, 8, 55], d: [22, 26, 20]), by: -3, blend: 8)
+  ], blend: 1, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

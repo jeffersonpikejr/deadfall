@@ -1,0 +1,31 @@
+partdown 2
+part "Car engine" {
+  material "PLA"
+  made by print
+  color "#7a7872"
+  // Fills an engine bay 66 by 60. The origin is the middle of the bay on its floor; the fan faces +X
+  sketch tray_plan on xy { tray = rect(66, 60, corner: 4) }
+  tray = extrude(tray_plan, 3)
+  sketch block_plan on xy { block = rect(40, 20, center: [-4, 0], corner: 2) }
+  block = extrude(block_plan, 12)
+  sketch head_plan on xy(8) {
+    head = rect(36, 9, center: [-4, 10], corner: 3)
+    head2 = rect(36, 9, center: [-4, -10], corner: 3)
+  }
+  heads = extrude(head_plan, 8)
+  sketch filter_plan on xy(12) { filter = circle(d: 21, center: [-6, 0]) }
+  filter = extrude(filter_plan, 9)
+  filter_rim = fillet(edges(filter.top, filter.sides), 1.6)
+  sketch nut_plan on filter.top { nut = circle(d: 5, center: [-6, 0]) }
+  nut = extrude(nut_plan, 2.4)
+  sketch radiator_plan on xy { radiator = rect(5, 48, center: [28, 0], corner: 1) }
+  radiator = extrude(radiator_plan, 15)
+  sketch battery_plan on xy { battery = rect(15, 12, center: [16, 22], corner: 1.5) }
+  battery = extrude(battery_plan, 13)
+  sketch poles_plan on battery.top { poles = repeat(circle(d: 3), at: [[12, 22], [20, 22]]) }
+  poles = extrude(poles_plan, 2)
+  hose = tube(along: [[27, -14, 10], [18, -14, 14], [6, -20, 12], [-24, -22, 12]], d: 4, bend: 4)
+  sketch bottle_plan on xy { bottle = rect(14, 10, center: [14, -24], corner: 3) }
+  bottle = extrude(bottle_plan, 11)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,9 @@
+partdown 2
+part "Loose wire" {
+  material "PLA"
+  made by print
+  color "#c8382f"
+  // Origin where the wire leaves the board
+  wire = tube(along: spline([[0, 0, 0], [2, 6, 16], [16, 16, 20], [34, 12, 10], [46, 24, 4]]), d: 4.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Safe lock box" {
+  material "PLA"
+  made by print
+  color "#5e625e"
+  // Origin: middle of its bottom. Holds the status lamp on top of the safe
+  body = sculpt([
+    slab(rect(30, 20, corner: 3), 7, on: xy, round: 2, at: [0, 0, 3]),
+    raise(slab(rect(9, 3), 3, on: xy, at: [-8, -4, 6.5]), by: 0.7, blend: 0.8),
+    raise(slab(rect(9, 3), 3, on: xy, at: [-8, 1, 6.5]), by: 0.7, blend: 0.8),
+    raise(slab(rect(9, 3), 3, on: xy, at: [-8, 6, 6.5]), by: 0.7, blend: 0.8)
+  ], blend: 0.8, detail: 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

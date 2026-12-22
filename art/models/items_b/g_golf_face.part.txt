@@ -1,0 +1,10 @@
+partdown 2
+part "Golf iron grooves and sole" {
+  material "PLA"
+  made by print
+  color "#e6edf1"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch plan on xy(3) { grooves = polygon([[90.6, 7], [94.2, 5.6], [105, 33], [101.4, 34.6]], corner: 1) + polygon([[84.6, 10], [88.2, 8.6], [98.4, 35.4], [94.8, 36.8]], corner: 1) + polygon([[96.6, 3.4], [100.2, 2], [110.6, 29], [107, 31]], corner: 1) }
+  grooves = extrude(plan, 3.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

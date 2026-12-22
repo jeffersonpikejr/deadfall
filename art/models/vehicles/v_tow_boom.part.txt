@@ -1,0 +1,25 @@
+partdown 2
+part "Tow boom" {
+  material "PLA"
+  made by print
+  color "#b8902f"
+  // The lifting boom: two beams meet at a pulley over the tail, on a braced mast. Same origin as the cab
+  arm = tube(along: [[-28, -34, 62], [-150, -5, 116]], d: 11)
+  arm2 = tube(along: [[-28, 34, 62], [-150, 5, 116]], d: 11)
+  mast = tube(along: [[-86, -30, 56], [-84, -20, 88]], d: 9)
+  mast2 = tube(along: [[-86, 30, 56], [-84, 20, 88]], d: 9)
+  tie = tube(along: [[-84, -22, 88], [-84, 22, 88]], d: 8)
+  tie2 = tube(along: [[-122, -12, 104], [-122, 12, 104]], d: 7)
+  sketch foot_plan on xy(57) {
+    foot = rect(20, 16, center: [-86, -30], corner: 2)
+    foot2 = rect(20, 16, center: [-86, 30], corner: 2)
+    foot3 = rect(20, 16, center: [-30, -34], corner: 2)
+    foot4 = rect(20, 16, center: [-30, 34], corner: 2)
+  }
+  feet = extrude(foot_plan, 6)
+  sketch head_plan on xz(-10) { cheek = slot(from: [-146, 114], to: [-160, 118], width: 18) }
+  cheeks = extrude(head_plan, 20)
+  sketch gap_plan on xz(4) { slit = circle(d: 26, center: [-160, 118]) }
+  sheave_gap = cut(gap_plan, depth: 8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

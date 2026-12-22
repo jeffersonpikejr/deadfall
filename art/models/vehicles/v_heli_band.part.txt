@@ -1,0 +1,14 @@
+partdown 2
+part "Helicopter tail band" {
+  material "PLA"
+  made by print
+  color "#d0cabb"
+  // White band and rear plane of the tail. Same origin as the helicopter body
+  sketch low on xz(-138) { outline = circle(d: 39.6, center: [0, 80]) }
+  sketch high on xz(-256) { outline = circle(d: 28.4, center: [0, 86.4]) }
+  band = loft([low, high])
+  sketch plane_plan on xy(86) { plane = polygon([[-58, 292], [-58, 270], [-10, 262], [10, 262], [58, 270], [58, 292]], corner: 4) }
+  plane = extrude(plane_plan, 6)
+  link = tube(along: [[0, 240, 86], [0, 275, 89]], d: 20)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "Patch sewn on a sleeve" {
+  material "PLA"
+  made by print
+  color "#a5583e"
+  // The origin is the shoulder; the elbow is at z -18. The left arm: its outside is +x
+  solid = sculpt([
+    limb([[0, 0, 0.2], [1, 0, -7], [0.2, 0, -18]], d: [15, 14.2, 12]),
+    keep(slab(polygon([[-5.4, 3.6], [4.4, 5], [5.6, -6.4], [-4, -7.6]], corner: 0.8), 24, on: xz, at: [0.8, -12, -2.6]), blend: 0.2),
+    raise(slab(polygon([[-4.2, 2.4], [3.2, 3.6], [4.2, -5.2], [-2.8, -6.2]], corner: 0.8), 40, on: xz, at: [0.8, -10, -2.6]), by: 0.5, blend: 0.5),
+    raise(ball([0, 0, -4], d: [40, 40, 40]), by: 0.3, rough: 1.6)
+  ], blend: 1, detail: 0.34)
+}

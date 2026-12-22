@@ -1,0 +1,19 @@
+partdown 2
+part "Camper counter" {
+  material "PLA"
+  made by print
+  color "#8a6a48"
+  // The drop-down counter in front of the hatch, on two brackets. Same origin as the camper body
+  sketch top_plan on xy(39) { board = rect(62, 25, center: [-12, -31], corner: 2) }
+  board = extrude(top_plan, 3.4)
+  sketch seams_plan on board.top { seams = repeat(rect(62, 1.2), at: [[-12, -35], [-12, -27]]) }
+  seams = cut(seams_plan, depth: 1)
+  sketch leg_plan on xz(18) {
+    leg = polygon([[-38, 40], [-34, 40], [-34, 24], [-38, 24]])
+    leg2 = polygon([[10, 40], [14, 40], [14, 24], [10, 24]])
+  }
+  legs = extrude(leg_plan, 4)
+  brace = tube(along: [[-36, -20, 26], [-36, -40, 40]], d: 3)
+  brace2 = tube(along: [[12, -20, 26], [12, -40, 40]], d: 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Shovel worn edge" {
+  material "PLA"
+  made by print
+  color "#d3dce1"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch plan on xy(-2.2) {
+    outer = path([82, -18.4], line([82, 18.4]), spline([[92, 15.4], [99, 8.6], [105.5, 0], [99, -8.6], [92, -15.4], [82, -18.4]]))
+    inner = path([80, -15.6], line([80, 15.6]), spline([[90, 12.4], [96, 7], [100.5, 0], [96, -7], [90, -12.4], [80, -15.6]]))
+    rim = outer - inner
+  }
+  rim = extrude(plan, 5.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

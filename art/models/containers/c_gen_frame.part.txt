@@ -1,0 +1,26 @@
+partdown 2
+part "Generator frame" {
+  material "PLA"
+  made by print
+  color "#5c6064"
+  // Origin: floor, middle. A bent-tube cradle on rubber feet
+  body = sculpt([
+    limb([[-42, -24, 5], [-42, -26, 30], [-42, -24, 58]], d: 5),
+    limb([[-42, 26, 5], [-42, 28, 30], [-42, 26, 58]], d: 5),
+    limb([[-42, -24, 60], [-42, 26, 60]], d: 5.4),
+    limb([[-42, -24, 5], [-42, 26, 5]], d: 5),
+    limb([[42, -24, 5], [42, -26, 30], [42, -24, 58]], d: 5),
+    limb([[42, 26, 5], [42, 28, 30], [42, 26, 58]], d: 5),
+    limb([[42, -24, 60], [42, 26, 60]], d: 5.4),
+    limb([[42, -24, 5], [42, 26, 5]], d: 5),
+    limb([[-42, -25, 60], [42, -25, 60]], d: 5.4),
+    limb([[-42, 27, 60], [42, 27, 60]], d: 5.4),
+    limb([[-42, -25, 6], [42, -25, 6]], d: 5),
+    limb([[-42, 27, 6], [42, 27, 6]], d: 5),
+    slab(circle(d: 9), 6, on: xy, round: 1.5, at: [-40, -22, 3]),
+    slab(circle(d: 9), 6, on: xy, round: 1.5, at: [-40, 24, 3]),
+    slab(circle(d: 9), 6, on: xy, round: 1.5, at: [40, -22, 3]),
+    slab(circle(d: 9), 6, on: xy, round: 1.5, at: [40, 24, 3])
+  ], blend: 1.2, detail: 0.75)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

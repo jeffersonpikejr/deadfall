@@ -1,0 +1,14 @@
+partdown 2
+part "Fire axe bright edge" {
+  material "PLA"
+  made by print
+  color "#d6dde2"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch plan on xy(-3) {
+    bit = path([61, 25], arc([106, 25], through: [84, 29]), line([108, 32]), arc([58, 32], through: [84, 39.5]))
+    poll = rect(19, 4, center: [84, -20.5], corner: 1)
+  }
+  edge = extrude(plan, 6)
+  soft = chamfer(edges(edge.end + edge.start, edge.sides), 1.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

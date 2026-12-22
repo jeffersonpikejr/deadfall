@@ -1,0 +1,14 @@
+partdown 2
+part "Bathtub" {
+  material "PLA"
+  made by print
+  color "#c0beb2"
+  // A roll-top tub, 112 by 68 mm and 52 tall; the origin is the floor under its middle
+  enamel = sculpt([
+    slab(rect(104, 60, corner: 26), 42, on: xy, round: 12, at: [0, 0, 29]),
+    slab(rect(112, 68, corner: 30) - rect(97, 53, corner: 25), 7, on: xy, round: 6, at: [0, 0, 49]),
+    cut(slab(rect(97, 53, corner: 25), 60, on: xy, round: 18, at: [0, 0, 44]), blend: 1.4),
+    raise(ball([0, 0, 30], d: [200, 200, 100]), by: 0.3, rough: 12)
+  ], blend: 1.6, detail: 0.85)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

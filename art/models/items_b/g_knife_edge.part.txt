@@ -1,0 +1,10 @@
+partdown 2
+part "Kitchen knife ground edge" {
+  material "PLA"
+  made by print
+  color "#e4eaee"
+  // Origin where the hand grips it, handle along x, head toward +x, lying flat
+  sketch plan on xy(-3) { outline = path([101.8, -5], spline([[90, -11], [74, -15.6], [54, -18.6], [34, -20]]), line([30.4, -19]), line([30.6, -13]), spline([[54, -11.6], [74, -8.4], [101.8, -5]])) }
+  edge = extrude(plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

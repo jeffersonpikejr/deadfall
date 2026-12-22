@@ -1,0 +1,19 @@
+partdown 2
+part "Equipment box" {
+  material "PLA"
+  made by print
+  color "#7a8a7c"
+  // Origin: floor, middle. A vented steel cabinet with a sloped lid
+  body = sculpt([
+    slab(rect(46, 34, corner: 2), 46, on: xy, round: 2, at: [0, 0, 24]),
+    slab(rect(50, 40, corner: 2), 4, on: xy, round: 1.5, at: [0, -1, 49], turn: [4 deg, 0, 0]),
+    cut(slab(rect(14, 1.6), 4, on: xz, at: [-10, -17.4, 30]), blend: 0.3),
+    cut(slab(rect(14, 1.6), 4, on: xz, at: [-10, -17.4, 34]), blend: 0.3),
+    cut(slab(rect(14, 1.6), 4, on: xz, at: [-10, -17.4, 38]), blend: 0.3),
+    cut(slab(rect(0.9, 40), 3, on: xz, at: [2, -17.2, 24]), blend: 0.3),
+    slab(rect(3, 8, corner: 0.6), 3, on: xz, round: 0.8, at: [6, -18, 26]),
+    cut(slab(rect(38, 1.2), 3, on: xy, at: [0, -8, 51]), blend: 0.4),
+    cut(slab(rect(38, 1.2), 3, on: xy, at: [0, 6, 51]), blend: 0.4)
+  ], blend: 0.8, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

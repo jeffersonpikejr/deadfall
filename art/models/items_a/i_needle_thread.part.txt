@@ -1,0 +1,9 @@
+partdown 2
+part "Loose thread through a needle" {
+  material "PLA"
+  made by print
+  color "#c23a3a"
+  // Origin at the needle's middle
+  thread_tail = tube(along: spline([[37, 0, 0], [46, 6, 3], [50, 18, 0], [40, 26, -2], [30, 20, -2]]), d: 3.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

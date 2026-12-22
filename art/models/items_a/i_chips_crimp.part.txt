@@ -1,0 +1,15 @@
+partdown 2
+part "Crimped seams of a crisp bag" {
+  material "PLA"
+  made by print
+  color "#c8443a"
+  // Origin at the middle of the bag, standing up
+  sketch plan on xz {
+    strip = rect(68, 11, center: [0, 44]) + rect(68, 11, center: [0, -44])
+    teeth = repeat(polygon([[-3, 4], [3, 4], [0, -4]]), at: row(from: [-31, 49], to: [31, 49], count: 11))
+    low_teeth = repeat(polygon([[-3, -4], [3, -4], [0, 4]]), at: row(from: [-31, -49], to: [31, -49], count: 11))
+    outline = strip - teeth - low_teeth
+  }
+  strips = extrude(plan, 7, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

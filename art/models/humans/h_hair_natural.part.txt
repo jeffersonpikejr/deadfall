@@ -1,0 +1,14 @@
+partdown 2
+part "Short natural hair" {
+  material "PLA"
+  made by print
+  color "#4c3d34"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    ball([0, 2, 17.4], d: [21.4, 23.2, 21]),
+    cut(ball([0, -13.8, 11], d: [25, 20, 20.5]), blend: 1),
+    cut(ball([0, -1, 0], d: [44, 44, 20]), blend: 1),
+    raise(ball([0, 0, 16], d: [40, 40, 40]), by: 0.3, blend: 1),
+    raise(ball([0, 0, 16], d: [40, 40, 40]), by: 1.1, rough: 1.5)
+  ], blend: 1.2, detail: 0.3)
+}

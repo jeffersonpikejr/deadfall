@@ -1,0 +1,13 @@
+partdown 2
+part "Spill c" {
+  material "PLA"
+  made by print
+  color "#5a1418"
+  // A flat splash of liquid on the ground, about 100 mm across
+  body = sculpt([
+    ball([-30, 0, 0], d: [40, 26, 4]), ball([-6, 2, 0], d: [38, 20, 4]), ball([18, -1, 0], d: [30, 15, 4]),
+    limb([[-30, 0, 0], [0, 4, 0], [48, 3, 0]], d: [[14, 11, 5]]), limb([[-20, -4, 0], [8, -11, 0], [38, -13, 0]], d: [[10, 6, 4]]), limb([[-20, 8, 0], [4, 14, 0], [28, 18, 0]], d: [[9, 5, 5]]),
+    raise(ball([0, 0, 0], d: [130, 90, 20]), by: 0.8, rough: 8)
+  ], blend: 5, detail: 1.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

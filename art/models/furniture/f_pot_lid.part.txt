@@ -1,0 +1,10 @@
+partdown 2
+part "Pot lid" {
+  material "PLA"
+  made by print
+  color "#9a9a94"
+  // A domed lid with a knob, 30 mm across; the origin is the middle of its rim
+  sketch half on xz { profile = path([0, 0], line([15, 0]), line([15, 1.4]), arc([2.6, 4.4], radius: 30, way: ccw), line([2, 6]), line([3.6, 8]), line([2.6, 9.4]), line([0, 9.6])) }
+  lid = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

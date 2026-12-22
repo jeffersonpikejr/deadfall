@@ -1,0 +1,13 @@
+partdown 2
+part "Rolled jeans cuffs" {
+  material "PLA"
+  made by print
+  color "#a9c6e4"
+  // Origin at the middle, lying flat, face up, neck or waist toward +y
+  cuffs = sculpt([
+    slab(rect(22, 11, corner: 3), 16, on: xy, round: 6, turn: [0, 0, -9 deg], at: [-22, -39, 7.5]),
+    slab(rect(22, 11, corner: 3), 16, on: xy, round: 6, turn: [0, 0, 19 deg], at: [29, -36, 7.5]),
+    raise(ball([0, -38, 8], d: [90, 30, 40]), by: 0.8, rough: 5)
+  ], blend: 1, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Lamp lens" {
+  material "PLA"
+  made by print
+  color "#7ab08a"
+  // Origin: center of its base. A 12 mm glass dome
+  body = sculpt([
+    slab(circle(d: 12), 4, on: xy, round: 1, at: [0, 0, 2]),
+    ball([0, 0, 3.5], d: [11.4, 11.4, 9])
+  ], blend: 0.8, detail: 0.3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

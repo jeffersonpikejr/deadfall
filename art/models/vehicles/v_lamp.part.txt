@@ -1,0 +1,13 @@
+partdown 2
+part "Square lamp" {
+  material "PLA"
+  made by print
+  color "#d8d2b8"
+  // Faces +X. The origin is the middle of its outer face. Used for headlamps and tail lamps
+  sketch lens_plan on yz(-7) { lens = rect(15, 8, corner: 2) }
+  lens = extrude(lens_plan, 7)
+  soft = fillet(edges(lens.end, lens.sides), 1.4)
+  sketch ribs_plan on yz { ribs = repeat(rect(0.9, 7), at: [[-3.6, 0], [0, 0], [3.6, 0]]) }
+  ribs = cut(ribs_plan, depth: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

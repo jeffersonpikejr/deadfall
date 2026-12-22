@@ -1,0 +1,17 @@
+partdown 2
+part "Sneaker sole and toe cap" {
+  material "PLA"
+  made by print
+  color "#d6d2c6"
+  // The origin is the knee; the ankle is at z -22 and the ground at z -28
+  shape = sculpt([
+    slab(polygon([[-5.4, 8], [5.4, 8], [5.6, -2], [6.4, -9], [3.6, -15], [-3.6, -15], [-6.4, -9], [-5.6, -2]], corner: 2.8), 3, on: xy, round: 1.2, at: [0, 0, -26.5]),
+    ball([0, -11.6, -25.6], d: [10.4, 7.6, 5], blend: 0.8),
+    cut(slab(rect(60, 60), 4, on: xy, at: [0, 0, -30.2]), blend: 0.3),
+    raise(limb([[-7, 5.4, -28.2], [0, 4, -28.2], [7, 5.4, -28.2]], d: 1.6), by: -0.9, blend: 0.5),
+    raise(limb([[-7, 2.2, -28.2], [0, 0.8, -28.2], [7, 2.2, -28.2]], d: 1.6), by: -0.9, blend: 0.5),
+    raise(limb([[-7, -4.4, -28.2], [0, -5.8, -28.2], [7, -4.4, -28.2]], d: 1.6), by: -0.9, blend: 0.5),
+    raise(limb([[-7, -7.6, -28.2], [0, -9, -28.2], [7, -7.6, -28.2]], d: 1.6), by: -0.9, blend: 0.5),
+    raise(limb([[-7, -10.8, -28.2], [0, -12.2, -28.2], [7, -10.8, -28.2]], d: 1.6), by: -0.9, blend: 0.5)
+  ], blend: 0.6, detail: 0.33)
+}

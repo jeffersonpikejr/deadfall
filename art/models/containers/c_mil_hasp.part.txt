@@ -1,0 +1,13 @@
+partdown 2
+part "Crate catch" {
+  material "PLA"
+  made by print
+  color "#8a8a84"
+  // Origin: on the front face, at the lid seam. It sticks out toward -Y
+  body = sculpt([
+    slab(rect(9, 15, corner: 1), 2.6, on: xz, round: 1, at: [0, -1, -1]),
+    limb([[-3.4, -3, -5], [3.4, -3, -5]], d: 3),
+    slab(rect(5, 7, corner: 1), 2.4, on: xz, round: 1, at: [0, -3, 3])
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

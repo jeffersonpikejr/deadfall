@@ -1,0 +1,11 @@
+partdown 2
+part "Flush lever" {
+  material "PLA"
+  made by print
+  color "#a8acac"
+  // The chrome lever on the front of the tank, in the toilet's place
+  sketch pivot_plan on xz(-24) { pivot = circle(d: 6, center: [-20, 71]) }
+  pivot = extrude(pivot_plan, 5)
+  arm = tube(along: [[-21, 20, 71], [-6, 19, 69]], d: 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "Cans" {
+  material "PLA"
+  made by print
+  color "#9aa0a0"
+  // Six cans in two rows, 34 wide, two of them stacked; the origin is the middle underneath
+  let low = [[-11.4, -5.8], [0, -5.6], [11.4, -5.4], [-11.2, 5.8], [0.2, 6], [11.4, 6]]
+  sketch can_plan on xy { cans = repeat(circle(d: 10.6), at: low) }
+  cans = extrude(can_plan, 14)
+  can_rims = fillet(edges(cans.top, cans.sides), 0.8)
+  sketch dish_plan on xy(14) { dishes = repeat(circle(d: 8), at: low) }
+  dishes = cut(dish_plan, depth: 0.8)
+  sketch upper_plan on xy(13) { upper = repeat(circle(d: 10.6), at: [[-5.4, 5.8], [6, 5.6]]) }
+  upper = extrude(upper_plan, 14.6)
+  upper_rims = fillet(edges(upper.top, upper.sides), 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

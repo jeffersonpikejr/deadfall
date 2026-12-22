@@ -1,0 +1,11 @@
+partdown 2
+part "Tow truck tail bar" {
+  material "PLA"
+  made by print
+  color "#b8902f"
+  // The rear bar with its warning stripes, modeled along X so that the stripes cross it. The origin is the middle of the bar
+  sketch bar_plan on xy { bar = rect(122, 14, corner: 3) }
+  bar = extrude(bar_plan, 13, both: true)
+  soft = fillet(edges(bar.end, bar.sides), 1.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

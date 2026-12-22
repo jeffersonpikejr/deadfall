@@ -1,0 +1,20 @@
+partdown 2
+part "Stitches round a patch" {
+  material "PLA"
+  made by print
+  color "#f0e6c8"
+  // Origin at the patch's middle, on the floor
+  stitches = sculpt([
+    limb([[-19, -24, 7.6], [-13, -17, 7.6]], d: 3.6),
+    limb([[-6, -24, 7.6], [0, -17, 7.6]], d: 3.6),
+    limb([[7, -24, 8.6], [13, -17, 8.6]], d: 3.6),
+    limb([[-19, 17, 7.6], [-13, 24, 7.6]], d: 3.6),
+    limb([[-6, 17, 7.6], [0, 24, 7.6]], d: 3.6),
+    limb([[7, 17, 7.6], [13, 24, 7.6]], d: 3.6),
+    limb([[-26, -9, 7.6], [-19, -3, 7.6]], d: 3.6),
+    limb([[-26, 5, 7.6], [-19, 11, 7.6]], d: 3.6),
+    limb([[19, -9, 8.6], [26, -3, 8.6]], d: 3.6),
+    limb([[19, 5, 7.6], [26, 11, 7.6]], d: 3.6)
+  ], blend: 0.2, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "Wardrobe rail" {
+  material "PLA"
+  made by print
+  color "#9a968c"
+  // Origin: middle of the rail, which runs along X
+  body = sculpt([
+    limb([[-42, 0, 0], [42, 0, 0]], d: 4)
+  ], blend: 0.8, detail: 0.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

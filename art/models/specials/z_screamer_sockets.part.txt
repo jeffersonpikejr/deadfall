@@ -1,0 +1,10 @@
+partdown 2
+part "Shadow in the eye sockets" {
+  material "PLA"
+  made by print
+  color "#625a57"
+  // Fills the bottom of each socket; origin at the base of the neck
+  sockets = sculpt([
+    ball([4, -8.6, 15.8], d: [5, 3.8, 4.2], pair: true)
+  ], blend: 0.2, detail: 0.3)
+}

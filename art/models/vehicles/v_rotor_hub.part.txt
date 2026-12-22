@@ -1,0 +1,20 @@
+partdown 2
+part "Rotor hub" {
+  material "PLA"
+  made by print
+  color "#9a9890"
+  // The rotor head with its four arms and dampers. The origin is the hub, the shaft runs along Z
+  body = sculpt([
+    slab(circle(d: 34), 12, on: xy, round: 5, at: [0, 0, 4]),
+    slab(circle(d: 17), 22, on: xy, round: 5, at: [0, 0, 8]),
+    limb([[12, 0, 3], [44, 0, 3]], d: [[13, 13, 10], [16, 16, 8]]),
+    limb([[0, 12, 3], [0, 44, 3]], d: [[13, 13, 10], [16, 16, 8]]),
+    limb([[-12, 0, 3], [-44, 0, 3]], d: [[13, 13, 10], [16, 16, 8]]),
+    limb([[0, -12, 3], [0, -44, 3]], d: [[13, 13, 10], [16, 16, 8]]),
+    limb([[16, 9, 8], [38, 9, 8]], d: 5),
+    limb([[-9, 16, 8], [-9, 38, 8]], d: 5),
+    limb([[-16, -9, 8], [-38, -9, 8]], d: 5),
+    limb([[9, -16, 8], [9, -38, 8]], d: 5)
+  ], blend: 1.6, detail: 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

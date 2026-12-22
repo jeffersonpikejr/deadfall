@@ -1,0 +1,14 @@
+partdown 2
+part "Water surface" {
+  material "PLA"
+  made by print
+  color "#5a7a86"
+  // A square of rippled water, 460 mm; its surface is about z 0
+  let wave = formula(y, a, is: limb([[-240, y, 0], [-120, y + a, 0], [0, y - a, 0], [120, y + a, 0], [240, y, 0]], d: [[30, 26, 7]]))
+  body = sculpt([
+    slab(rect(460, 460), 14, on: xy, at: [0, 0, -7]),
+    wave(-200, 9), wave(-150, -12), wave(-104, 8), wave(-52, -10), wave(0, 12), wave(48, -8), wave(100, 11), wave(152, -9), wave(204, 10),
+    raise(ball([0, 0, 0], d: [900, 900, 60]), by: 1.2, rough: 26)
+  ], blend: 14, detail: 4.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

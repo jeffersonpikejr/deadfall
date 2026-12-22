@@ -1,0 +1,11 @@
+partdown 2
+part "Clear face shield" {
+  material "PLA"
+  made by print
+  color "#b6dcec"
+  // Origin at the middle of the base, front toward -y
+  visor = sculpt([
+    group([limb([[0, 2, 14], [0, 2, 30], [0, 3, 44]], d: [[78, 92, 40], [80, 95, 40], [76, 90, 40]]), keep(slab(rect(120, 70), 48, on: xy, round: 3, at: [0, -45, 27]), blend: 1)])
+  ], blend: 1, detail: 1)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Footlocker hasp" {
+  material "PLA"
+  made by print
+  color "#a8a8a2"
+  // Origin: on the front face, at the lid seam. It sticks out toward -Y
+  body = sculpt([
+    slab(rect(12, 20, corner: 1.5), 2.6, on: xz, round: 1, at: [0, -1, 0]),
+    limb([[-3, -3, -5], [0, -6, -5], [3, -3, -5]], d: 2.4)
+  ], blend: 0.8, detail: 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

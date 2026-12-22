@@ -1,0 +1,13 @@
+partdown 2
+part "Snack bags" {
+  material "PLA"
+  made by print
+  color "#b08c3c"
+  // Three puffed bags that stand in a row, 34 wide, 22 tall; the origin is the middle underneath
+  let bag = formula(x, y, t, r, is: group([slab(polygon([[-6, 0], [6, 0], [5.4, 11], [6.2, 22], [-6.2, 22], [-5.4, 11]], corner: 0.8), 8.6, on: xz, round: 8), limb([[-5.6, 0, 20.6], [5.6, 0, 20.6]], d: [[1.4, 1.6, 3], [1.4, 1.6, 3]])], at: [x, y, 0], turn: [t, 0, r]))
+  bags = sculpt([
+    bag(-11.4, 0, -7 deg, 4 deg), bag(0.4, -1, -12 deg, -5 deg), bag(12, 1, -4 deg, 8 deg),
+    raise(ball([0, 0, 10], d: [60, 40, 50]), by: 0.5, rough: 3)
+  ], blend: 0.4, detail: 0.35)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

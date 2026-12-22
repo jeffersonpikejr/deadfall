@@ -1,0 +1,14 @@
+partdown 2
+part "Minivan windows" {
+  material "PLA"
+  made by print
+  color "#5a6a74"
+  // Same origin as the minivan body. The windscreen slopes 47 degrees; the open doorway has no glass
+  sketch s0 on xy(47) { outline = rect(188, 77, center: [-20, 0], corner: 9) }
+  sketch s1 on xy(83) { outline = rect(138, 64, center: [-34, 0], corner: 9) }
+  glass = loft([s0, s1])
+  // The open doorway
+  sketch door_plan on xz(50) { door = rect(44, 80, center: [-2, 55]) }
+  door = cut(door_plan, depth: 34)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,16 @@
+partdown 2
+part "Knitted beanie" {
+  material "PLA"
+  made by print
+  color "#b08a3c"
+  // The origin is the neck joint; the face looks toward -y
+  solid = sculpt([
+    ball([0, 1.4, 18.6], d: [21, 23.4, 22]),
+    cut(ball([0, 0, 3.6], d: [44, 44, 20]), blend: 0.6),
+    limb([[0, 1.2, 14.6], [0, 1.2, 17.8]], d: [[22.4, 24.6, 3], [22.4, 24.6, 3]], blend: 0.6),
+    raise(group([slab(rect(1.3, 30), 40, on: xz, at: [0, 0, 20]), slab(rect(1.3, 30), 40, on: xz, turn: [0 deg, 0 deg, 22.5 deg], at: [0, 0, 20]), slab(rect(1.3, 30), 40, on: xz, turn: [0 deg, 0 deg, 45 deg], at: [0, 0, 20]), slab(rect(1.3, 30), 40, on: xz, turn: [0 deg, 0 deg, 67.5 deg], at: [0, 0, 20]), slab(rect(1.3, 30), 40, on: xz, turn: [0 deg, 0 deg, 90 deg], at: [0, 0, 20]), slab(rect(1.3, 30), 40, on: xz, turn: [0 deg, 0 deg, 112.5 deg], at: [0, 0, 20]), slab(rect(1.3, 30), 40, on: xz, turn: [0 deg, 0 deg, 135 deg], at: [0, 0, 20]), slab(rect(1.3, 30), 40, on: xz, turn: [0 deg, 0 deg, 157.5 deg], at: [0, 0, 20])]), by: -0.7, blend: 0.8),
+    ball([0.4, 2, 30.4], d: 6, blend: 0.6),
+    raise(ball([0.4, 2, 30.4], d: 9), by: 0.7, rough: 1.4),
+    raise(ball([0, 0, 18], d: [44, 44, 44]), by: 0.25, rough: 1.6)
+  ], blend: 1, detail: 0.34)
+}
