@@ -1,0 +1,12 @@
+partdown 2
+part "Spit, mouth ajar" {
+  material "PLA"
+  made by print
+  color "#c4d66e"
+  // Pools in the jaw and runs over it; the origin is the base of the neck
+  spit = sculpt([
+    ball([1, -11, 2.5], d: [17, 11, 3.2]),
+    ball([-6.4, -9, 2.9], d: [6, 8, 3], blend: 1.4),
+    limb([[4.4, -13, 2.4], [5.6, -17.54, 4], [6, -21.07, 1.2]], d: [[4, 4, 2.4], [3, 3, 2.4], 2], blend: 0.8)
+  ], blend: 1, detail: 0.36)
+}

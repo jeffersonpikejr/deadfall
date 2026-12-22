@@ -1,0 +1,14 @@
+partdown 2
+part "Broken yellow nails" {
+  material "PLA"
+  made by print
+  color "#c8bc90"
+  // Fit the hand; the origin is the elbow
+  nails = sculpt([
+    ball([-14.52, -1.4, -46.4], d: [3.84, 3.1, 4.96], turn: [-24 deg, 0, 0]),
+    ball([-4.94, -1.4, -49.8], d: [4.34, 3.5, 5.6], turn: [-24 deg, 0, 0]),
+    ball([5.14, -1.4, -49.4], d: [4.22, 3.4, 5.44], turn: [-24 deg, 0, 0]),
+    ball([14.93, -1.4, -45.6], d: [3.72, 3, 4.8], turn: [-24 deg, 0, 0]),
+    ball([-16.7, -1, -37.4], d: [3.4, 3, 4.4], turn: [-20 deg, 0, 0])
+  ], blend: 0.2, detail: 0.34)
+}

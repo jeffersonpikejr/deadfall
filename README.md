@@ -70,7 +70,7 @@ Left stick move · right stick aim · `RT` attack · `A` use · `B` dodge · `X`
 
 Zero dependencies — one self-contained `index.html` (canvas rendering with cached tile chunks and a ray-cast visibility polygon, Web Audio synth SFX, `localStorage` saves). Deployed via GitHub Pages.
 
-**Art.** Every character, prop, building piece, ground surface and most item icons are 3D models, built in 3D Builds and rendered to sprite sheets that are embedded in `index.html`. The models, scenes and tools are in [`art/`](art/README.md). Firearms, ammunition, bladed weapons, traps and explosives are the exception: they are drawn in code.
+**Art.** Every character, prop, building piece, ground surface and most item icons are 3D models, built in 3D Builds and rendered to sprite sheets that are embedded in `index.html`. The models, scenes and tools are in [`art/`](art/README.md). Firearms, ammunition, bladed weapons, traps, explosives and the army's gun vehicles are the exception: they are drawn in code.
 
 ## Local development
 

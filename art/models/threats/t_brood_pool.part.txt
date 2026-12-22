@@ -1,0 +1,15 @@
+partdown 2
+part "Spilled slime" {
+  material "PLA"
+  made by print
+  color "#a8b85c"
+  // Fills the burst sac. Lies along z; the origin is the middle of the hips
+  slime = sculpt([
+    ball([1, 2.6, -21], d: [42, 7, 48]),
+    ball([9, 3.2, -12], d: [12, 8, 9], blend: 2),
+    ball([-6, 1.6, -13], d: [12, 8, 10], blend: 2),
+    ball([7, 1.8, -27], d: [11, 8, 13], blend: 2),
+    ball([-4, 1.4, -31], d: [9, 8, 8], blend: 2),
+    raise(ball([0, 0, 20], d: [200, 200, 200]), by: 0.6, rough: 4)
+  ], blend: 1.5, detail: 0.5)
+}

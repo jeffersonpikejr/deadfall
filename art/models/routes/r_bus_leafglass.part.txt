@@ -1,0 +1,13 @@
+partdown 2
+part "Folding door glass" {
+  material "PLA"
+  made by print
+  color "#5a6a74"
+  // Two panes for one door leaf, with the same origin
+  sketch panes_plan on xz(0.2) {
+    pane_a = rect(13, 35, center: [9.2, 91], corner: 2)
+    pane_b = rect(13, 31, center: [9.2, 54], corner: 2)
+  }
+  panes = extrude(panes_plan, 1.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

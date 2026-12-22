@@ -69,7 +69,7 @@ Every sprite the game used to draw with canvas shapes is now rendered from a 3D 
 
 ---
 
-## ✅ Phase 7 — More Ways Out (2026-11-13)
+## ✅ Phase 7 — More Ways Out (built 2026-11-13, joined with the modeled art 2026-12-22)
 Ships most of candidate **F (more ways out)** with pieces of **H** and **I**. The new routes are chosen on a third random stream: towns, people and the Peddler are unchanged for every seed, about two seeds in five now roll one of the new routes, and saves written before this phase keep the route they started with.
 
 - **The Last Bus** — a school bus parked near the school needs fuel and its keys, and it will not leave empty: at least two survivors must be following you or settled at your safehouse. Sound the horn, hold while everyone boards, drive. The first route built on the people rather than on parts.
@@ -79,6 +79,7 @@ Ships most of candidate **F (more ways out)** with pieces of **H** and **I**. Th
 - **The Howler** — from day 3. Everything near it moves a third faster while it stands; killing it staggers the pack.
 - **The Brood Mother** — a second boss that takes turns with the Alpha: slow, births crawlers and spits in threes.
 - **Also** — two origins (Bus Driver, Sentry) unlocked by escaping on the new routes; the hold/siege banner no longer overlaps the clock.
+- **Modeled** — the Howler, the Brood Mother, the school bus (parked, then running with its door open) and the signal pyre (the ring, the stack, the fire) are 3D models like the rest. The army column carries a gun, so it is still drawn in code.
 
 ---
 

@@ -1,0 +1,14 @@
+partdown 2
+part "School bus windows" {
+  material "PLA"
+  made by print
+  color "#5a6a74"
+  // Same origin as the bus body, 3 mm inside its walls. The corner behind the folding door is open
+  sketch side_view on xz { outline = polygon([[-168, 78], [-165, 120], [72, 120], [101, 78]]) }
+  glass = extrude(side_view, 160, both: true)
+  sketch end_view on yz { outline = polygon([[-68.5, 78], [-57.5, 120], [57.5, 120], [68.5, 78]]) }
+  sides = cut(end_view, outside: true)
+  sketch entry_plan on xz(90) { entry = rect(42, 60, center: [73, 100]) }
+  entry = cut(entry_plan, depth: 56)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

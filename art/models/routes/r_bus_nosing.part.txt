@@ -1,0 +1,14 @@
+partdown 2
+part "Step edges" {
+  material "PLA"
+  made by print
+  color "#a8803a"
+  // Same origin as the bus body: the worn nosing of each tread and the grab rail beside them
+  sketch side_view on yz(55) {
+    a = rect(4, 6, center: [-70.2, 29.4], corner: 0.8)
+    b = rect(4, 6, center: [-58.2, 44.4], corner: 0.8)
+    c = rect(4, 6, center: [-47.2, 59.4], corner: 0.8)
+  }
+  edges_run = extrude(side_view, 36)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "Ash and charcoal" {
+  material "PLA"
+  made by print
+  color "#9a948a"
+  // Same origin as the scorched ground: a drift of pale ash
+  body = sculpt([
+    ball([-6, 4, 2.4], d: [34, 24, 5]),
+    ball([10, -6, 2.4], d: [26, 20, 5]),
+    ball([14, 12, 2], d: [16, 12, 4]),
+    ball([-20, -12, 1.6], d: [14, 10, 4]),
+    raise(ball([0, 0, 3], d: [80, 80, 14]), by: 1.1, rough: 5)
+  ], blend: 2, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,16 @@
+partdown 2
+part "Rough plank, split end" {
+  material "PLA"
+  made by print
+  color "#8a6c4a"
+  // The grain runs along X. The origin is the middle; the foot is at x -54 and the split end at x 54
+  body = sculpt([
+    slab(polygon([[-54, -8.5], [-52, 8.5], [40, 9], [54, 6], [45, 3], [52, -1], [42, -3.5], [48, -9]], corner: 0.8), 6, on: xy, round: 1.6),
+    raise(limb([[-50, 3, 3], [-10, 4.4, 3], [30, 2.4, 3], [50, 3, 3]], d: 2.6), by: -1.4, blend: 1.4),
+    raise(limb([[-46, -3.6, 3], [0, -4.6, 3], [40, -3.4, 3]], d: 2.2), by: -1, blend: 1.4),
+    cut(ball([-44, 0, 3], d: [4, 4, 6]), blend: 0.6),
+    cut(ball([20, -5, 3], d: [3.6, 3.6, 6]), blend: 0.6),
+    raise(ball([0, 0, 0], d: [200, 60, 30]), by: 0.5, rough: 7)
+  ], blend: 0.8, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,8 +1,8 @@
 # CLAUDE.md — DEADFALL
 
-Deadfall is a single-file, top-down survival-horror roguelite. Each run builds a town from a seed, hides one of three ways out (The Signal, The Long Road, The Line), and scores the run. It is playable on desktop (keyboard + mouse), touch (mobile, landscape) and gamepad. Live at https://jeffersonpikejr.github.io/deadfall/ (GitHub Pages, served from `main`).
+Deadfall is a single-file, top-down survival-horror roguelite. Each run builds a town from a seed, hides one of five ways out (The Signal, The Long Road, The Line, The Last Bus, The Sweep), and scores the run. It is playable on desktop (keyboard + mouse), touch (mobile, landscape) and gamepad. Live at https://jeffersonpikejr.github.io/deadfall/ (GitHub Pages, served from `main`).
 
-Read [README.md](README.md) for the player-facing feature list and controls, and [ROADMAP.md](ROADMAP.md) for shipped phases and the open Phase 7 candidates. Do not repeat them here or in commits.
+Read [README.md](README.md) for the player-facing feature list and controls, and [ROADMAP.md](ROADMAP.md) for shipped phases and the open Phase 8 candidates. Do not repeat them here or in commits.
 
 ## Layout
 

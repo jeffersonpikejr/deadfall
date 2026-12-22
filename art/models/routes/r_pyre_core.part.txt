@@ -1,0 +1,15 @@
+partdown 2
+part "Flame hearts" {
+  material "PLA"
+  made by print
+  color "#d8b860"
+  // Same origin as r_pyre_flame: the bright hearts, set toward the viewer so they show
+  body = sculpt([
+    limb([[0, -4, 14], [-1, 0, 30], [2, 8, 52]], d: [[14, 12, 14], [9, 8, 14], 1.8]),
+    limb([[-18, -5, 12], [-20, -2, 24], [-19, 5, 40]], d: [[9.6, 9, 10], [6.4, 6, 10], 1.8]),
+    limb([[17, -4, 12], [19, 0, 25], [22, 8, 42]], d: [[9.6, 9, 10], [6.4, 6, 10], 1.8]),
+    limb([[-7, -20, 10], [-9, -18, 18], [-7, -13, 29]], d: [[8, 7.4, 8], [5.4, 5, 8], 1.8]),
+    limb([[12, -20, 10], [13, -18, 17], [15, -13, 27]], d: [[7.4, 7, 7.4], [5, 4.8, 7.4], 1.8])
+  ], blend: 1.2, detail: 0.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

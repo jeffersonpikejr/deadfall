@@ -1,0 +1,10 @@
+partdown 2
+part "Tongue, mouth half shut" {
+  material "PLA"
+  made by print
+  color "#a05a58"
+  // The origin is the base of the neck
+  tongue = sculpt([
+    limb([[0, -3.19, 8.03], [0.4, -8.45, 7.86], [1, -12.46, 5.86]], d: [[6.6, 4.4, 4.4], [6.6, 3.8, 3.8], [4, 3, 3]])
+  ], blend: 0.6, detail: 0.35)
+}

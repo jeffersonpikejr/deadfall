@@ -1,0 +1,10 @@
+partdown 2
+part "Flower hearts on the sac" {
+  material "PLA"
+  made by print
+  color "#b8a860"
+  // Printed on the housecoat. Lie along z; the origin is the middle of the hips
+  hearts = sculpt([
+    ball([-39.44, 24.65, -27.14], d: [3.8, 2.6, 3.8])
+  ], blend: 0.3, detail: 0.45)
+}

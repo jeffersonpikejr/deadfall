@@ -1,0 +1,23 @@
+partdown 2
+part "Thin glowing skin" {
+  material "PLA"
+  made by print
+  color "#c4d66e"
+  // Fills the openings of the sac. Lies along z; the origin is the middle of the hips
+  glow = sculpt([
+    ball([17, 35.75, -10], d: [21.42, 8, 15.79], turn: [0, -24 deg, 0], blend: 1.5),
+    ball([25.32, 35.75, -10.24], d: [12.75, 8, 13.59], turn: [0, -74 deg, 0], blend: 1.5),
+    ball([8.52, 32.25, -10.62], d: [11.22, 8, 11.38], turn: [0, 6 deg, 0], blend: 1.5),
+    ball([-19, 27.75, -29], d: [17.99, 8, 14.91], turn: [0, 30 deg, 0], blend: 1.5),
+    ball([-11.84, 28.75, -29.21], d: [10.71, 8, 12.83], turn: [0, -20 deg, 0], blend: 1.5),
+    ball([-26.18, 27.5, -28], d: [9.42, 8, 10.75], turn: [0, 60 deg, 0], blend: 1.5),
+    ball([7, 35.5, -37], d: [14.57, 8, 11.4], turn: [0, -70 deg, 0], blend: 1.5),
+    ball([11.19, 35.5, -33.1], d: [8.67, 8, 9.81], turn: [0, -120 deg, 0], blend: 1.5),
+    ball([3.18, 33, -41.4], d: [7.63, 8, 8.22], turn: [0, -40 deg, 0], blend: 1.5),
+    ball([-23, 34, 1], d: [11.14, 8, 9.65], turn: [0, -10 deg, 0], blend: 1.5),
+    ball([-19.54, 33.5, 3.84], d: [6.63, 8, 8.3], turn: [0, -60 deg, 0], blend: 1.5),
+    ball([-26.79, 33.25, -1.46], d: [5.83, 8, 6.96], turn: [0, 20 deg, 0], blend: 1.5),
+    ball([30, 21.25, -36], d: [10.28, 8, 8.77], turn: [0, -50 deg, 0], blend: 1.5),
+    ball([-3, 17.75, -52], d: [8.57, 8, 7.02], turn: [0, 0, 0], blend: 1.5)
+  ], blend: 0.3, detail: 0.5)
+}

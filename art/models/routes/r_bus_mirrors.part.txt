@@ -1,0 +1,22 @@
+partdown 2
+part "School bus mirrors" {
+  material "PLA"
+  made by print
+  color "#5c5a56"
+  // Same origin as the bus body: round cross-view mirrors on the fenders and tall ones by the windscreen
+  body = sculpt([
+    limb([[150, 46, 66], [168, 60, 84], [175, 66, 90]], d: 4),
+    limb([[158, 56, 60], [170, 62, 80], [175, 66, 90]], d: 3.4),
+    ball([176, 67, 92], d: [13, 19, 19], blend: 1),
+    limb([[150, -46, 66], [168, -60, 84], [175, -66, 90]], d: 4),
+    limb([[158, -56, 60], [170, -62, 80], [175, -66, 90]], d: 3.4),
+    ball([176, -67, 92], d: [13, 19, 19], blend: 1),
+    limb([[97, 62, 96], [106, 80, 100]], d: 4),
+    limb([[97, 60, 110], [106, 80, 106]], d: 3.4),
+    slab(rect(15, 26, corner: 4), 7, on: yz, round: 3, at: [107, 84, 102], turn: [0, -18 deg, 0]),
+    limb([[99, -66, 96], [108, -80, 100]], d: 4),
+    limb([[98, -62, 110], [108, -80, 106]], d: 3.4),
+    slab(rect(15, 26, corner: 4), 7, on: yz, round: 3, at: [109, -84, 102], turn: [0, -18 deg, 0])
+  ], blend: 1.5, detail: 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

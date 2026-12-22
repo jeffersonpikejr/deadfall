@@ -1,0 +1,19 @@
+partdown 2
+part "Flower hearts on the shoulders" {
+  material "PLA"
+  made by print
+  color "#b8a860"
+  // Printed on the housecoat. Lie along z; the origin is the middle of the hips
+  hearts = sculpt([
+    ball([11.8, 29.15, 22.63], d: [3.8, 2.6, 3.8]),
+    ball([23.03, 22.15, 41.77], d: [3.8, 2.6, 3.8]),
+    ball([-21.17, 22.65, 41.13], d: [3.8, 2.6, 3.8]),
+    ball([-29.13, 19.9, 24.11], d: [3.8, 2.6, 3.8]),
+    ball([-13.31, 28.9, 27.32], d: [3.8, 2.6, 3.8]),
+    ball([25.9, 10.9, 17.23], d: [3.8, 2.6, 3.8]),
+    ball([-14.6, 24.15, 12.27], d: [3.8, 2.6, 3.8]),
+    ball([-4.26, 22.15, 41.16], d: [3.8, 2.6, 3.8]),
+    ball([38.15, 19.15, 37.84], d: [3.8, 2.6, 3.8]),
+    ball([-38.56, 19.4, 35.4], d: [3.8, 2.6, 3.8])
+  ], blend: 0.3, detail: 0.45)
+}

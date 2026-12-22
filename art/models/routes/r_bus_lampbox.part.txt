@@ -1,0 +1,12 @@
+partdown 2
+part "Warning lamp housing" {
+  material "PLA"
+  made by print
+  color "#5a5854"
+  // Faces +Z and holds two round lamps along Y. The origin is the middle of its foot
+  sketch plan on xy { plate = rect(20, 36, corner: 9) }
+  plate = extrude(plan, 4)
+  sketch hood_plan on plate.top { hoods = rect(20, 36, corner: 9) - circle(d: 15.5, center: [0, 8.6]) - circle(d: 15.5, center: [0, -8.6]) }
+  hoods = extrude(hood_plan, 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

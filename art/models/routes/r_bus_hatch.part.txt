@@ -1,0 +1,19 @@
+partdown 2
+part "Roof escape hatch" {
+  material "PLA"
+  made by print
+  color "#a39f92"
+  // The origin is the middle of its foot. The hinge is on the +X side and the handle on the -X side
+  sketch curb_plan on xy { curb = rect(40, 44, corner: 4) }
+  curb = extrude(curb_plan, 4)
+  sketch lid_plan on xy(4) { lid = rect(34, 38, corner: 6) }
+  lid = extrude(lid_plan, 5)
+  soft = fillet(edges(lid.top, lid.sides), 2.4)
+  sketch dish_plan on lid.top { dish = rect(20, 24, corner: 4) }
+  dish = cut(dish_plan, depth: 1.8)
+  sketch hinge_plan on xz { pins = circle(d: 5, center: [18, 6]) }
+  hinge = extrude(hinge_plan, 26, both: true)
+  sketch grip_plan on xy(4) { grip = rect(5, 12, center: [-18.5, 0], corner: 1.5) }
+  grip = extrude(grip_plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,18 @@
+partdown 2
+part "Big flowers on the fallen cloth" {
+  material "PLA"
+  made by print
+  color "#c08a8a"
+  // Lie along z; the origin is the middle of the hips
+  flowers = sculpt([
+    ball([-37.23, 11.8, -5.76], d: [5.8, 3, 5.8]),
+    ball([-41.57, 8.55, -8.14], d: [5.8, 3, 5.8]),
+    ball([-40.65, 7.3, -13], d: [5.8, 3, 5.8]),
+    ball([-35.74, 10.55, -13.63], d: [5.8, 3, 5.8]),
+    ball([-29.65, 11.05, -37.36], d: [5.8, 3, 5.8]),
+    ball([-33.76, 10.55, -35.26], d: [5.8, 3, 5.8]),
+    ball([-37.03, 8.8, -38.52], d: [5.8, 3, 5.8]),
+    ball([-34.94, 8.3, -42.64], d: [5.8, 3, 5.8]),
+    ball([-30.37, 9.8, -41.92], d: [5.8, 3, 5.8])
+  ], blend: 0.3, detail: 0.5)
+}

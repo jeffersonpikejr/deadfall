@@ -1,0 +1,10 @@
+partdown 2
+part "Entry steps" {
+  material "PLA"
+  made by print
+  color "#c89a5a"
+  // Same origin as the bus body: three treads rising inside the doorway and the wall behind them
+  sketch side_view on yz(54.5) { outline = polygon([[-71, 26], [-71, 31], [-59, 31], [-59, 46], [-48, 46], [-48, 61], [-36, 61], [-36, 114], [-34, 114], [-34, 26]]) }
+  steps = extrude(side_view, 37)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

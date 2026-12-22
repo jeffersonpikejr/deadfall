@@ -1,0 +1,11 @@
+partdown 2
+part "Flower hearts on the fallen cloth" {
+  material "PLA"
+  made by print
+  color "#b8a860"
+  // Lie along z; the origin is the middle of the hips
+  hearts = sculpt([
+    ball([-37.76, 11.4, -9.94], d: [3.8, 2.6, 3.8]),
+    ball([-33.15, 10.65, -39.14], d: [3.8, 2.6, 3.8])
+  ], blend: 0.3, detail: 0.45)
+}
